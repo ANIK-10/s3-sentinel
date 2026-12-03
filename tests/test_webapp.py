@@ -281,11 +281,32 @@ def test_tailscale_mode_finds_its_address_and_says_plainly_when_tailscale_is_mis
     with pytest.raises(SystemExit) as e:                                    # not with --internet: the tunnel needs 127.0.0.1, which it does not listen on
         S.main(["--tailscale", "--internet"])
     assert e.value.code == 2 and "--tailscale works on its own" in capsys.readouterr().err
-    s = S.make_server(0, lan=True, ip="127.0.0.1", bind="127.0.0.1", via="tailscale")
+    fake.write_text('import json; print(json.dumps({"Self": {"DNSName": "My-Laptop.tail1234.ts.net."}}))')
+    assert S.tailscale_name([sys.executable, "-I", str(fake)]) == "my-laptop.tail1234.ts.net"
+    fake.write_text("print('not json')")
+    assert S.tailscale_name([sys.executable, "-I", str(fake)]) is None
+    s = S.make_server(0, lan=True, ip="127.0.0.1", bind="127.0.0.1", via="tailscale", names=["my-laptop.tail1234.ts.net"])
+    s.trust_loopback = False
+    threading.Thread(target=s.serve_forever, daemon=True).start()
     try:
+        port = s.server_port
         assert s.access["via"] == "tailscale" and s.access["mode"] == "lan"
+        # a friend may reach a shared machine at another 100.x address, or by its Tailscale name: both are this console
+        for host in [f"100.101.102.103:{port}", f"100.64.0.7:{port}", f"my-laptop.tail1234.ts.net:{port}"]:
+            assert raw(port, "/", {"Host": host})[0] == 401, host                 # recognised, then asks for the key
+        for host in [f"evil.example:{port}", f"100.101.102.103:{port + 1}", f"10.0.0.7:{port}", f"100.128.0.1:{port}",
+                     f"my-laptop.tail1234.ts.net.evil.example:{port}"]:
+            assert raw(port, "/", {"Host": host})[0] == 421, host                 # DNS rebinding and look-alikes
     finally:
+        s.shutdown()
         s.server_close()
+    w = S.make_server(0, lan=True, ip="127.0.0.1", bind="127.0.0.1")           # Wi-Fi mode does not accept Tailscale addresses
+    threading.Thread(target=w.serve_forever, daemon=True).start()
+    try:
+        assert raw(w.server_port, "/", {"Host": f"100.101.102.103:{w.server_port}"})[0] == 421
+    finally:
+        w.shutdown()
+        w.server_close()
 
 
 @pytest.mark.skipif(os.name == "nt", reason="Windows uses the Recycle Bin (checked by hand, see README)")
@@ -298,3 +319,36 @@ def test_on_linux_a_deleted_report_goes_to_a_folder_it_can_be_restored_from(tmp_
     kept = sorted(os.listdir(tmp_path / "deleted_reports"))
     assert len(kept) == 3 and "A.pdf" in kept and all(k.endswith(".pdf") for k in kept)      # same name again: every copy is kept
     assert sorted((tmp_path / "deleted_reports" / k).read_bytes() for k in kept) == [b"%PDF-1.4 copy " + str(i).encode() for i in range(3)]
+
+
+def test_friends_with_the_key_can_download_the_datasets_and_nothing_else(tmp_path, monkeypatch):
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import pack_datasets, tarfile
+    data = tmp_path / "raw"
+    for rel, content in [("base.json", b"[1]"), ("botsv3/a.json.gz", b"gz"), ("_dl/botsv3.tgz", b"original download")]:
+        (data / rel).parent.mkdir(parents=True, exist_ok=True)
+        (data / rel).write_bytes(content)
+    out = tmp_path / "shared" / "s3sentinel-datasets.tgz"
+    monkeypatch.setattr(S, "DATASETS_FILE", str(out))
+    monkeypatch.setattr(S, "KEY_FILE", str(tmp_path / ".lan_key"))
+    s = S.make_server(0, lan=True, ip="127.0.0.1", bind="127.0.0.1", via="tailscale")
+    s.trust_loopback = False                                                 # treat the test client like a friend's laptop
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    try:
+        port, url = s.server_port, "/datasets/s3sentinel-datasets.tgz"
+        cookie = {"Cookie": raw(port, "/?key=" + s.key)[2]["set-cookie"].split(";")[0]}
+        assert json.loads(raw(port, "/api/status", cookie)[1])["datasets"] is None
+        assert raw(port, url, cookie)[0] == 404                              # not packed yet: said plainly
+        n, size, sha = pack_datasets.pack(raw=str(data), out=str(out))
+        with tarfile.open(out) as t:
+            assert sorted(t.getnames()) == ["raw/base.json", "raw/botsv3/a.json.gz"]      # the original downloads stay out
+        st = json.loads(raw(port, "/api/status", cookie)[1])["datasets"]
+        assert n == 2 and st["size"] == size == out.stat().st_size and st["sha256"] == sha
+        assert raw(port, url)[0] == 401                                      # no key: no datasets
+        code, body, h = raw(port, url, cookie)
+        assert code == 200 and body == out.read_bytes() and h["content-disposition"] == 'attachment; filename="s3sentinel-datasets.tgz"'
+        for other in ["/datasets/s3sentinel-datasets.tgz.sha256", "/datasets/..%2F.lan_key", "/datasets/", "/shared/s3sentinel-datasets.tgz"]:
+            assert raw(port, other, cookie)[0] == 404, other
+    finally:
+        s.shutdown()
+        s.server_close()

@@ -4,15 +4,18 @@ S3 Sentinel learns how each user of an AWS account normally uses S3 and alerts w
 the console and how decisions are made). This page is for everyone who changes the code or trains models.
 
 ## Getting access
-Send the project owner:
-1. your **GitHub username**: you get an invitation to this private repository (accept it from the email or github.com/notifications);
-2. if you will use the shared server, your **SSH public key**. Make one if you have none: `ssh-keygen -t ed25519` (same command in
-   Windows PowerShell, macOS and Linux; press Enter at every question), then send the one line in `~/.ssh/id_ed25519.pub`.
-   Never send the file without `.pub`: that is your private key.
-3. For the server, also install **Tailscale** (tailscale.com/download) and accept the owner's invitation or shared machine.
+1. Send the project owner your **GitHub username**: you get an invitation to this private repository (accept it from the email or
+   github.com/notifications).
+2. Install **Tailscale** (tailscale.com/download), log in with any account, and accept the owner's share invitation (it comes by email).
+   The owner then sends you the console's link, which contains its key: keep it to yourself, do not post it anywhere.
+3. Only if the group has a shared server (docs/SERVER.md): send the owner your **SSH public key**. Make one if you have none:
+   `ssh-keygen -t ed25519` (same command in Windows PowerShell, macOS and Linux; press Enter at every question), then send the one
+   line in `~/.ssh/id_ed25519.pub`. Never send the file without `.pub`: that is your private key.
 
 ## Where to work
-**On the shared server (easiest: the datasets are already there).** In VS Code, install the *Remote - SSH* extension, then
+**On your own computer** (the usual way). See "On your own laptop" below, then get the datasets (see Datasets).
+
+**On a shared server, if the group has one (the datasets are already there).** In VS Code, install the *Remote - SSH* extension, then
 "Connect to Host" `yourname@<server name>`. In its terminal, once:
 ```
 gh auth login                                 # your own GitHub account; choose HTTPS and "Login with a web browser"
@@ -32,7 +35,7 @@ cd s3-sentinel
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
-Without datasets the tests that need them are skipped; copy them from the server if you need them (see Datasets).
+Without datasets the tests that need them are skipped, and there is nothing to train on: get them next (see Datasets).
 
 ## Every change: branch, test, pull request
 ```
@@ -69,11 +72,19 @@ Before you commit, run `git status` and read the list: nothing from the "never c
 `.gitignore` already keeps all of these out; do not force them in with `git add -f`.
 
 ## Datasets
-On the shared server they are in `/srv/s3sentinel/data`, linked into your copy as `raw/`. Everyone can read them and add new ones;
+**From the owner's console** (with Tailscale running and the owner's laptop on): open the console link, Overview tab, **Download the
+datasets** (about 18 MB). Then, in your project folder (Windows PowerShell, macOS and Linux):
+```
+tar -xzf $HOME/Downloads/s3sentinel-datasets.tgz      # makes raw/ ; Windows PowerShell: tar -xzf $HOME\Downloads\s3sentinel-datasets.tgz
+```
+To check the download first, compare its SHA-256 with the one shown above the button (`Get-FileHash file` in PowerShell, `sha256sum file`
+on Linux, `shasum -a 256 file` on macOS). The datasets have their own licences (docs/DATASETS.md names the sources): they are shared inside
+the group only, never publish them.
+
+**On a shared server** they are in `/srv/s3sentinel/data`, linked into your copy as `raw/`. Everyone can read them and add new ones;
 only whoever added a file can delete or replace it. When you add a dataset, write its source and licence in
-`/srv/s3sentinel/data/SOURCES.md`, and add it to `configs/datasets.json` in a pull request. To copy them to your laptop:
-`scp -r yourname@<server name>:/srv/s3sentinel/data/* raw/` (make the `raw` folder first).
+`/srv/s3sentinel/data/SOURCES.md`, and add it to `configs/datasets.json` in a pull request.
 
 ## The console
-`./start_console.sh` (Windows: `start_console.bat`) runs it on your own computer. On the server, the owner runs one shared console
-that only devices in the group's Tailscale network can reach; ask for its link (it contains the key: do not post it anywhere).
+`./start_console.sh` (Windows: `start_console.bat`) runs it on your own computer. The owner also runs one console for the group that only
+devices in the group's Tailscale network can reach (README, "Friends anywhere: Tailscale"); its link contains the key: do not post it anywhere.

@@ -17,7 +17,8 @@ training builds the same counters from CloudTrail logs; the scoring Lambda compu
 The code is on GitHub (private: github.com/ANIK-10/s3-sentinel). Everyone works on a branch and opens a pull request; GitHub runs
 every test on it (the **tests** check), and only `main` counts. **CONTRIBUTING.md** is the page for anyone who changes code or trains
 models: setup on Windows, macOS or Linux, the pull-request routine, the rules that keep results honest, and what must never be committed.
-**docs/SERVER.md** sets up one shared Linux server (Ubuntu 24.04) for the group: everyone gets their own login, the datasets live in
+The free setup in use: this laptop is the hub (console and datasets download over Tailscale, below: "Friends anywhere: Tailscale"),
+and everyone trains on their own computer. **docs/SERVER.md** is the step up, one shared Linux server (Ubuntu 24.04) for the group: everyone gets their own login, the datasets live in
 one place (`/srv/s3sentinel/data`), and only devices in the group's Tailscale network can reach it, including the console
 (`./start_console.sh --tailscale`). The scripts it uses are tested on a fresh Ubuntu machine by the **server setup** check.
 
@@ -70,6 +71,30 @@ and the Overview tab on this computer shows it too.
 * How it stays safe: cloudflared reaches the console from 127.0.0.1 like a local browser would, so the console counts a request as "this computer"
   only when it comes from 127.0.0.1, uses a local host name and carries no proxy headers. Tunnel requests carry the tunnel's host name and
   Cloudflare's headers, so they always need the key (tested). Only the address of the tunnel that this console started is accepted.
+
+### Friends anywhere: Tailscale (free; this laptop is the hub)
+Friends reach the console and download the datasets through a private Tailscale network, and train on their own computers
+(CONTRIBUTING.md). Nothing is opened to the internet, and nothing costs money. Once:
+1. Install Tailscale (`winget install --id Tailscale.Tailscale`) and log in (the icon near the clock, **Log in**).
+2. In the Tailscale admin console, **Access controls**: replace the policy with the one below. Without it, a friend you share this
+   laptop with can reach *every* port on it; with it, only the console's port.
+   ```
+   {
+     "grants": [
+       // you and your own devices: everything
+       {"src": ["autogroup:member"], "dst": ["*"], "ip": ["*"]},
+       // friends you share a machine with: only the S3 Sentinel console
+       {"src": ["autogroup:shared"], "dst": ["*"], "ip": ["8765"]}
+     ]
+   }
+   ```
+3. **Machines**, this laptop's "..." menu, **Share**: invite each friend by email. They install Tailscale, log in with any account and accept.
+4. `.venv\Scripts\python scripts\pack_datasets.py` packs `raw/` (without `_dl`) into `webapp/shared/s3sentinel-datasets.tgz` (about 18 MB,
+   not in git); run it again after adding a dataset. The Overview tab then offers **Download the datasets**, with its SHA-256.
+Each time: double-click `start_console_tailscale.bat`. It prints the link with the key (`http://100.x.y.z:8765/?key=...`, and the same by
+Tailscale name) and opens it here; send it to your friends privately. It listens only on the Tailscale address, so the Wi-Fi and the internet
+cannot reach it, and the key is still needed. It works while this laptop is on and awake: for long sessions, set Settings > System > Power >
+"When plugged in, put my device to sleep after" to Never. To lock someone out: revoke their share in Tailscale and delete `webapp/.lan_key`.
 
 ## Steps
 1. **Existing Behaviour Detector Lambda** - add (per S3 data event):
@@ -283,7 +308,10 @@ silently wrong vector.
   its schedule; times in the past or over 5 years ahead are refused; a due delete that fails stays scheduled and is retried; a report removed
   by hand just leaves the schedule; the tests never touch the real Recycle Bin; on Linux a deleted report lands in `webapp/deleted_reports/` and
   a second report of the same name never overwrites the first. Tailscale mode finds the server's Tailscale address, says plainly when Tailscale
-  is missing, and refuses `--internet`; on Linux the key file is readable by its owner only. Only the 4 tests that analyse the BOTSv3 demo
+  is missing, and refuses `--internet`; it answers at its Tailscale name and any Tailscale address (a shared machine can get another one in a
+  friend's network) but not at look-alike names, other ports or other networks; on Linux the key file is readable by its owner only. The datasets
+  download needs the key, leaves out the original downloads, and serves nothing but its one file. A refused request is answered after its
+  body is read, so the browser shows the reason instead of a reset connection (this made one test fail now and then on Windows). Only the 4 tests that analyse the BOTSv3 demo
   need the datasets; the rest also run on GitHub, where `raw/` does not exist.
 * Contract 1.4: folders fold dates and IDs together; presigned requests counted from CloudTrail and access logs; places written within the key cap;
   older models score identically; the where-features never call a stranger new; laboratory attacks land in the victim's own folders; v3 scores the same

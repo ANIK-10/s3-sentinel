@@ -29,3 +29,4 @@ webapp/scheduled_deletes.json*
 .aws/
 credentials
 .claude/settings.local.json
+webapp/shared/

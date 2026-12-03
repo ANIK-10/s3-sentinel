@@ -14,7 +14,7 @@ connects from 127.0.0.1, so "this computer" means a loopback connection with a l
 It answers only to its own host names (no DNS rebinding), and every request that changes something must carry the header
 X-Sentinel: 1 (a page on another site cannot send it). Uploaded logs stay in webapp/uploads until you remove them.
 --lan is plain HTTP: use it only on a network you trust. Pages seen through the tunnel pass through Cloudflare. Nothing here contacts AWS."""
-import argparse, hmac, http.server, json, os, re, secrets, shutil, socket, subprocess, sys, threading, time, traceback, uuid, webbrowser
+import argparse, hmac, http.server, ipaddress, json, os, re, secrets, shutil, socket, subprocess, sys, threading, time, traceback, uuid, webbrowser
 from urllib.parse import parse_qs, unquote, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +30,7 @@ TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".png": "image/png", ".ico": "image/x-icon", ".pdf": "application/pdf"}
 JOBS, LIVE, LOCK = {}, {}, threading.Lock()
 KEY_FILE = os.path.join(HERE, ".lan_key")
+DATASETS_FILE = os.path.join(HERE, "shared", "s3sentinel-datasets.tgz")    # made by scripts/pack_datasets.py, offered as a download; not in git
 COOKIE = "sentinel_key"
 TUNNEL_URL = re.compile(r"https://(?!api\.)[a-z0-9-]+\.trycloudflare\.com")
 PROXY_HEADERS = ("Cf-Connecting-Ip", "Cf-Ray", "Cf-Warp-Tag-Id", "X-Forwarded-For", "X-Forwarded-Host", "Forwarded")
@@ -69,17 +70,46 @@ def lan_key():
     return k
 
 
+def _tailscale_cmd():
+    exe = shutil.which("tailscale")
+    if not exe and os.name == "nt":                         # the Windows installer does not always put it on PATH for running programs
+        p = os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Tailscale", "tailscale.exe")
+        exe = p if os.path.isfile(p) else None
+    return [exe]
+
+
 def tailscale_ip(cmd=None):
     """This machine's Tailscale address (100.x.y.z), or None when Tailscale is not installed or not connected.
     `cmd` is the program to run (a list); the tests pass a stand-in."""
-    cmd = cmd or [shutil.which("tailscale")]
+    cmd = cmd or _tailscale_cmd()
     if not cmd[0]:
         return None
     try:
         out = subprocess.run(cmd + ["ip", "-4"], capture_output=True, text=True, timeout=15).stdout.split()
     except (OSError, subprocess.SubprocessError):
         return None
-    return out[0] if out and re.fullmatch(r"100\.\d{1,3}\.\d{1,3}\.\d{1,3}", out[0]) else None
+    return out[0] if out and tailnet_ip(out[0]) else None
+
+
+def tailscale_name(cmd=None):
+    """This machine's Tailscale name (MagicDNS), like my-laptop.tail1234.ts.net, or None."""
+    cmd = cmd or _tailscale_cmd()
+    if not cmd[0]:
+        return None
+    try:
+        out = subprocess.run(cmd + ["status", "--json", "--peers=false"], capture_output=True, text=True, timeout=15).stdout
+        name = str((json.loads(out).get("Self") or {}).get("DNSName") or "").rstrip(".").lower()
+    except (OSError, subprocess.SubprocessError, ValueError, AttributeError):
+        return None
+    return name if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", name) else None
+
+
+def tailnet_ip(text):
+    """True for a Tailscale address (100.64.0.0/10)."""
+    try:
+        return ipaddress.ip_address(text) in ipaddress.ip_network("100.64.0.0/10")
+    except ValueError:
+        return False
 
 
 def find_cloudflared(given=None):
@@ -114,6 +144,20 @@ def start_tunnel(srv, cmd, say=print):
         say(f"cloudflared stopped (exit code {code}): the internet link no longer works. Restart the console to get a new one.")
     threading.Thread(target=watch, daemon=True).start()
     return proc
+
+
+def datasets_info():
+    """The datasets download, if scripts/pack_datasets.py has made one: name, size, time and SHA-256 (to check the download)."""
+    try:
+        st = os.stat(DATASETS_FILE)
+    except OSError:
+        return None
+    try:
+        with open(DATASETS_FILE + ".sha256", encoding="ascii") as f:
+            sha = f.read().split()[0]
+    except (OSError, IndexError):
+        sha = None
+    return dict(name=os.path.basename(DATASETS_FILE), size=st.st_size, modified=int(st.st_mtime), sha256=sha)
 
 
 def reports():
@@ -332,7 +376,13 @@ class Handler(http.server.BaseHTTPRequestHandler):
         return bool(self.server.tunnel_host) and self._host() == self.server.tunnel_host
 
     def _host_ok(self):
-        return self._host() in self.server.hosts or self._via_tunnel()
+        return self._host() in self.server.hosts or self._via_tunnel() or self._tailnet_host()
+
+    def _tailnet_host(self):
+        """--tailscale: any Tailscale address of this machine with our port. A shared machine can get another 100.x address in a friend's
+        network; a web page elsewhere cannot make a browser send a bare 100.x address as the host name (DNS rebinding sends a name)."""
+        host, _, port = self._host().rpartition(":")
+        return self.server.access.get("via") == "tailscale" and port == str(self.server.server_port) and tailnet_ip(host)
 
     def _same(self, given):
         return bool(given) and hmac.compare_digest(given.encode("utf-8", "replace"), self.server.key.encode())
@@ -380,6 +430,31 @@ class Handler(http.server.BaseHTTPRequestHandler):
         with open(path, "rb") as f:
             self._send(200, f.read(), TYPES.get(ext, "application/octet-stream"))
 
+    def _download(self, path):
+        """A big file sent in pieces as a download (the datasets are about 180 MB), never read into memory whole."""
+        try:
+            f = open(path, "rb")
+        except OSError:
+            return self._err(404, "no datasets file here yet: on the computer that runs the console, run scripts/pack_datasets.py")
+        with f:
+            self.send_response(200)
+            self.send_header("Content-Type", "application/gzip")
+            self.send_header("Content-Length", str(os.fstat(f.fileno()).st_size))
+            self.send_header("Content-Disposition", f'attachment; filename="{os.path.basename(path)}"')
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.end_headers()
+            shutil.copyfileobj(f, self.wfile, 1024 * 1024)
+
+    def _drain(self, limit=1024 * 1024):
+        """Read and drop a small request body that is being refused, so the refusal reaches the browser: closing a connection
+        with unread data resets it (Windows), and the browser then shows a network error instead of our message."""
+        n = int(self.headers.get("Content-Length") or 0)
+        if 0 < n <= limit:
+            self.rfile.read(n)
+        elif n > limit:
+            self.close_connection = True
+
     def _body(self, limit=1024 * 1024):
         n = int(self.headers.get("Content-Length") or 0)
         if n > limit:
@@ -418,10 +493,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 folder, _, name = p[len("/reports/"):].partition("/")
                 path = report_path(folder, name)
                 return self._file(path) if path else self._err(404, "not found")
+            if p == "/datasets/" + os.path.basename(DATASETS_FILE):          # one fixed name: nothing else can be fetched this way
+                return self._download(DATASETS_FILE)
             if p == "/api/status":
                 models, others = G.models_info()
                 return self._send(200, G.jsonable(dict(models=models, baselines=others, demos=G.demos_info(), reports=reports(), uploads=upload_batches(),
-                                                       contract=G.C.CONTRACT_VERSION, trash=TRASH_NAME,
+                                                       contract=G.C.CONTRACT_VERSION, trash=TRASH_NAME, datasets=datasets_info(),
                                                        access=dict(self.server.access, upload_limit=self._upload_limit()))))
             if p.startswith("/api/jobs/"):
                 job = JOBS.get(p[len("/api/jobs/"):])
@@ -442,14 +519,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     # ---- POST / DELETE: only from this console's own page
     def _guard(self):
-        if not self._host_ok():
-            self._err(421, "this console answers only at its own addresses")
-            return False
-        if not self._key_ok():
-            self._err(401, "open the console with its full link (the one that ends in ?key=...)")
-            return False
-        if self.headers.get("X-Sentinel") != "1":
-            self._err(403, "missing X-Sentinel header")
+        refusal = (None if self._host_ok() else (421, "this console answers only at its own addresses")) or \
+                  (None if self._key_ok() else (401, "open the console with its full link (the one that ends in ?key=...)")) or \
+                  (None if self.headers.get("X-Sentinel") == "1" else (403, "missing X-Sentinel header"))
+        if refusal:
+            self._drain()
+            self._err(*refusal)
             return False
         return True
 
@@ -462,12 +537,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 name = os.path.basename(unquote(self.headers.get("X-Filename") or ""))
                 name = re.sub(r"[^A-Za-z0-9._-]", "_", name)[:120]
                 if not name or name.startswith(".") or not name.lower().endswith((".json", ".jsonl", ".gz", ".zip", ".log", ".txt", ".csv", ".ndjson")):
+                    self._drain()
                     return self._err(400, "upload CloudTrail or S3 access logs: .json, .jsonl, .gz, .zip, .log, .txt or .csv")
                 token = self.headers.get("X-Upload-Token") or uuid.uuid4().hex[:12]
                 if not re.fullmatch(r"[0-9a-f]{12}", token):
+                    self._drain()
                     return self._err(400, "bad upload token")
                 n, limit = int(self.headers.get("Content-Length") or 0), self._upload_limit()
                 if n <= 0 or n > limit:
+                    self._drain()
                     return self._err(413, f"a file must be between 1 byte and {limit // 1024 ** 2} MB" + (" over the internet link" if self._via_tunnel() else ""))
                 d = os.path.join(UPLOADS, token)
                 os.makedirs(d, exist_ok=True)
@@ -550,7 +628,7 @@ class Server(http.server.ThreadingHTTPServer):
         super().server_bind()
 
 
-def make_server(port=8765, verbose=False, lan=False, ip=None, bind=None, internet=False, via="wifi"):
+def make_server(port=8765, verbose=False, lan=False, ip=None, bind=None, internet=False, via="wifi", names=()):
     """lan=False: 127.0.0.1 only. lan=True: every interface, the Wi-Fi address accepted as a host name, and a key for other devices.
     internet=True: a key for other devices, and the tunnel's host name accepted once start_tunnel learns it (still 127.0.0.1 only).
     `bind` overrides the listening address: --tailscale listens on the Tailscale address only (the tests use it so they never open a
@@ -563,7 +641,7 @@ def make_server(port=8765, verbose=False, lan=False, ip=None, bind=None, interne
     srv.verbose, srv.trust_loopback = verbose, True
     srv.key = lan_key() if (lan or internet) else None
     srv.local_hosts = {f"127.0.0.1:{srv.server_port}", f"localhost:{srv.server_port}"}
-    srv.hosts = srv.local_hosts | ({f"{ip.lower()}:{srv.server_port}"} if lan else set())
+    srv.hosts = srv.local_hosts | ({f"{ip.lower()}:{srv.server_port}"} if lan else set()) | {f"{n.lower()}:{srv.server_port}" for n in names if n}
     srv.tunnel_host = None
     srv.share = f"http://{ip}:{srv.server_port}/?key={srv.key}" if lan else None
     srv.access = dict(mode="internet" if internet else "lan" if lan else "local", host=f"{ip if lan else '127.0.0.1'}:{srv.server_port}",
@@ -584,14 +662,16 @@ def main(argv=None):
     ap.add_argument("--open", action="store_true", help="open the console in your browser")
     ap.add_argument("--verbose", action="store_true", help="print every request")
     a = ap.parse_args(argv)
-    bind = None
+    bind, ts_name = None, None
     if a.tailscale:
         if a.internet or a.ip:
             ap.error("--tailscale works on its own: Tailscale already reaches your group from anywhere, and finds its own address")
         ip = tailscale_ip()
         if not ip:
-            raise SystemExit("Tailscale is not connected on this machine. Install it and run 'sudo tailscale up' (docs/SERVER.md), then try again.")
+            raise SystemExit("Tailscale is not connected on this machine. Log in to Tailscale (on Windows: the icon near the clock; on Linux: "
+                             "'sudo tailscale up', docs/SERVER.md), then try again.")
         a.lan, a.ip, bind = True, ip, ip
+        ts_name = tailscale_name()
     exe = None
     if a.internet:
         exe = find_cloudflared(a.cloudflared)
@@ -599,13 +679,16 @@ def main(argv=None):
             raise SystemExit("cloudflared was not found. Put cloudflared.exe in the tools folder (README, 'From anywhere'), or install it with\n"
                              "  winget install --id Cloudflare.cloudflared\nand run this again.")
     try:
-        srv = make_server(a.port, a.verbose, a.lan, a.ip, bind=bind, internet=a.internet, via="tailscale" if a.tailscale else "wifi")
+        srv = make_server(a.port, a.verbose, a.lan, a.ip, bind=bind, internet=a.internet, via="tailscale" if a.tailscale else "wifi",
+                          names=[ts_name] if ts_name else [])
     except OSError as e:
         raise SystemExit(f"Port {a.port} is in use ({e.strerror}). Is the console already running in another window? Close it, or add --port 8766.")
     url = srv.share if a.tailscale else f"http://127.0.0.1:{srv.server_port}"
     say = lambda s: print(s, flush=True)
     if a.tailscale:
         say(f"S3 Sentinel console (Ctrl+C to stop)\n  on devices in your Tailscale network:  {srv.share}")
+        if ts_name:
+            say(f"  or by name:                            http://{ts_name}:{srv.server_port}/?key={srv.key}")
         say("Only devices in your Tailscale network can reach it, and they need this link with the key. Delete webapp/.lan_key to make a new key.")
     elif a.lan or a.internet:
         say(f"S3 Sentinel console (Ctrl+C or close this window to stop)\n  on this computer:                     {url}")

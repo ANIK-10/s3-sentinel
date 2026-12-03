@@ -150,6 +150,14 @@ function renderOverview() {
       el("button", { class: "btn", type: "button", text: "Open the live monitor", onclick: () => go("live") })),
     el("div", { class: "card" }, el("h2", { text: "3. Try your own logs" }), el("p", { class: "muted small", text: "Upload CloudTrail S3 data events or S3 access logs. They are read here and never sent anywhere." }),
       el("button", { class: "btn ghost", type: "button", text: "Upload logs", onclick: () => { go("analyse"); $("#an-source").value = "upload"; onSource(); } })));
+  if (s.datasets) {
+    const mb = Math.round(s.datasets.size / 1048576);
+    start.append(el("div", { class: "card" }, el("h2", { text: "4. Train on your own computer" }),
+      el("p", { class: "muted small", text: "Every dataset the models were trained and tested on, in one file. Unpack it into the raw folder of your copy of the "
+        + "project (CONTRIBUTING.md, \"Datasets\")." }),
+      s.datasets.sha256 ? el("p", { class: "muted small mono breakall", text: `SHA-256 ${s.datasets.sha256}` }) : null,
+      el("a", { class: "btn ghost", href: `/datasets/${encodeURIComponent(s.datasets.name)}`, download: s.datasets.name, text: `Download the datasets (${mb} MB)` })));
+  }
   const rows = s.models.filter((m) => m.f7).map((m) => ({ name: m.name + (m.recommended ? " (recommended)" : ""), ...m.f7 }));
   for (const [k, n] of [["old_recipe", "Old recipe (trained from scratch on the account)"], ["rules_only", "Rules alone"]]) if (s.baselines[k]) rows.push({ name: n, ...s.baselines[k] });
   const t = $("#ov-table");
