@@ -1,0 +1,1512 @@
+{
+ "data": {
+  "ariel": {
+   "accounts": 2,
+   "sequences": 6,
+   "real_rows": [
+    98,
+    1084
+   ]
+  },
+  "botsv3": {
+   "accounts": 1,
+   "sequences": 1,
+   "real_rows": [
+    118,
+    529
+   ]
+  },
+  "sans": {
+   "accounts": 1,
+   "sequences": 0,
+   "real_rows": [
+    0,
+    0
+   ]
+  },
+  "invictus": {
+   "accounts": 1,
+   "sequences": 1,
+   "real_rows": [
+    0,
+    0
+   ]
+  },
+  "small": {
+   "accounts": 0,
+   "sequences": 14,
+   "real_rows": [
+    0,
+    0
+   ]
+  },
+  "lab_f5": {
+   "accounts": 4,
+   "sequences": 42,
+   "real_rows": [
+    806,
+    3253
+   ]
+  },
+  "lab_dev": {
+   "accounts": 4,
+   "sequences": 42,
+   "real_rows": [
+    787,
+    3209
+   ]
+  },
+  "lab_f6": {
+   "accounts": 4,
+   "sequences": 64,
+   "real_rows": [
+    1040,
+    3623
+   ]
+  }
+ },
+ "virtual_rows": [
+  110259,
+  84392
+ ],
+ "s0.0": {
+  "ariel": {
+   "fa": {
+    "later_blocks": 0.1951219512195122,
+    "later_blocks_new_identity": 0.21951219512195122,
+    "ariel_test_without_user1": 0.002178649237472767
+   },
+   "det": {
+    "learned_user": 0.7,
+    "new_identity": 0.92,
+    "ariel_test": 0.9
+   },
+   "ariel_test_flagged": 27,
+   "ariel_test_scored": 487,
+   "before_fix": {
+    "fa": {
+     "later_blocks": 0.1951219512195122,
+     "later_blocks_new_identity": 0.21951219512195122,
+     "ariel_test_without_user1": 0.002178649237472767
+    },
+    "det": {
+     "learned_user": 0.7,
+     "new_identity": 0.92,
+     "ariel_test": 0.9
+    }
+   }
+  },
+  "botsv3": {
+   "fa": {
+    "named_users": 0.0
+   },
+   "det": {
+    "bucket_opened": 1.0
+   },
+   "raw": {
+    "learned_windows": 42,
+    "attack_windows": 1,
+    "attack_flagged": 1,
+    "anonymous_windows": 7,
+    "anonymous_flagged": 7,
+    "normal_windows": 102,
+    "normal_flagged": 0
+   }
+  },
+  "sans": {
+   "fa": {},
+   "det": {},
+   "raw": {
+    "learned_windows": 1060,
+    "windows": 3089,
+    "delivery_windows": 3089,
+    "scored_windows": 0,
+    "flagged": 0,
+    "model_alone_on_delivery": 0,
+    "owner_bulk_download": {
+     "windows": 2,
+     "flagged": 2
+    }
+   }
+  },
+  "invictus": {
+   "fa": {
+    "terraform_and_others": 0.6666666666666666
+   },
+   "det": {
+    "attack_steps": 1.0
+   },
+   "raw": {
+    "steps": [
+     {
+      "call": "PutBucketLifecycle",
+      "at": "2023-07-10T12:00:35Z",
+      "flags": [
+       "fast_expiry"
+      ],
+      "flagged": true
+     },
+     {
+      "call": "PutBucketPolicy",
+      "at": "2023-07-10T12:22:41Z",
+      "flags": [
+       "external_policy"
+      ],
+      "flagged": true
+     }
+    ],
+    "normal_windows": 6,
+    "normal_flagged": 4
+   }
+  },
+  "small": {
+   "fa": {},
+   "det": {
+    "mean_of_sets": 0.6087777777777776
+   },
+   "raw": {
+    "ec2_proxy_exfil": [
+     0,
+     5
+    ],
+    "splunk_exfil": [
+     1,
+     1
+    ],
+    "splunk_kms_reencrypt": [
+     0,
+     1
+    ],
+    "splunk_bucket_delete": [
+     2,
+     2
+    ],
+    "splunk_datasync_exfil": [
+     1,
+     3
+    ],
+    "splunk_bucket_versioning": [
+     1,
+     1
+    ],
+    "splunk_public_bucket": [
+     1,
+     5
+    ],
+    "splunk_lifecycle": [
+     4,
+     4
+    ],
+    "honeybucket": [
+     278,
+     294
+    ]
+   }
+  },
+  "lab_f5": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.873,
+    "intruder": 0.8413
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      26,
+      36
+     ],
+     "cp_recursive": [
+      20,
+      36
+     ],
+     "enumerate": [
+      27,
+      36
+     ],
+     "fast_threads": [
+      33,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      33,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      36,
+      36
+     ],
+     "slow_drip": [
+      16,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      32,
+      36
+     ],
+     "version_wipe": [
+      33,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      7
+     ],
+     "analyst": [
+      0,
+      23
+     ],
+     "backup": [
+      0,
+      5
+     ],
+     "cleanup": [
+      0,
+      17
+     ],
+     "deploy": [
+      0,
+      18
+     ],
+     "etl": [
+      0,
+      159
+     ],
+     "webapp": [
+      0,
+      2459
+     ]
+    }
+   }
+  },
+  "lab_dev": {
+   "fa": {
+    "pooled": 0.0004,
+    "mean_of_users": 0.0001
+   },
+   "det": {
+    "learned_users": 0.9101,
+    "intruder": 0.8016
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      32,
+      36
+     ],
+     "cp_recursive": [
+      24,
+      36
+     ],
+     "enumerate": [
+      34,
+      36
+     ],
+     "fast_threads": [
+      34,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      33,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      35,
+      36
+     ],
+     "slow_drip": [
+      10,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      28,
+      36
+     ],
+     "version_wipe": [
+      35,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      6
+     ],
+     "analyst": [
+      0,
+      40
+     ],
+     "backup": [
+      0,
+      3
+     ],
+     "cleanup": [
+      0,
+      14
+     ],
+     "deploy": [
+      0,
+      9
+     ],
+     "etl": [
+      0,
+      132
+     ],
+     "webapp": [
+      1,
+      2567
+     ]
+    }
+   }
+  },
+  "lab_f6": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.809,
+    "intruder": 0.6979
+   },
+   "raw": {
+    "by_attack": {
+     "batch_delete": [
+      41,
+      48
+     ],
+     "bursts": [
+      17,
+      48
+     ],
+     "foreign_key": [
+      48,
+      48
+     ],
+     "guess_names": [
+      39,
+      48
+     ],
+     "head_then_grab": [
+      43,
+      48
+     ],
+     "logging_off_then_read": [
+      48,
+      48
+     ],
+     "many_buckets": [
+      32,
+      48
+     ],
+     "objects_public": [
+      48,
+      48
+     ],
+     "one_folder": [
+      25,
+      48
+     ],
+     "open_bucket": [
+      48,
+      48
+     ],
+     "presigned_harvest": [
+      20,
+      48
+     ],
+     "s3cmd_del": [
+      45,
+      48
+     ],
+     "s3cmd_get": [
+      29,
+      48
+     ],
+     "s3fs_ransom": [
+      48,
+      48
+     ],
+     "versions_one_by_one": [
+      40,
+      48
+     ],
+     "wiper": [
+      29,
+      48
+     ]
+    },
+    "by_user": {
+     "archiver": [
+      0,
+      30
+     ],
+     "compliance": [
+      0,
+      18
+     ],
+     "dashboard": [
+      0,
+      253
+     ],
+     "dev": [
+      0,
+      15
+     ],
+     "infra": [
+      0,
+      9
+     ],
+     "ml_train": [
+      0,
+      38
+     ],
+     "mobile_backend": [
+      0,
+      264
+     ],
+     "nightly_export": [
+      0,
+      9
+     ],
+     "reports": [
+      0,
+      23
+     ],
+     "support": [
+      0,
+      25
+     ]
+    }
+   }
+  },
+  "seconds": 439
+ },
+ "s0.15 without ariel": {
+  "ariel": {
+   "fa": {
+    "later_blocks": 0.1951219512195122,
+    "later_blocks_new_identity": 0.21951219512195122,
+    "ariel_test_without_user1": 0.002178649237472767
+   },
+   "det": {
+    "learned_user": 0.7,
+    "new_identity": 0.92,
+    "ariel_test": 0.9
+   },
+   "ariel_test_flagged": 27,
+   "ariel_test_scored": 487,
+   "before_fix": {
+    "fa": {
+     "later_blocks": 0.1951219512195122,
+     "later_blocks_new_identity": 0.21951219512195122,
+     "ariel_test_without_user1": 0.002178649237472767
+    },
+    "det": {
+     "learned_user": 0.7,
+     "new_identity": 0.92,
+     "ariel_test": 0.9
+    }
+   }
+  },
+  "seconds": 69
+ },
+ "s0.15 without botsv3": {
+  "botsv3": {
+   "fa": {
+    "named_users": 0.0
+   },
+   "det": {
+    "bucket_opened": 1.0
+   },
+   "raw": {
+    "learned_windows": 42,
+    "attack_windows": 1,
+    "attack_flagged": 1,
+    "anonymous_windows": 7,
+    "anonymous_flagged": 7,
+    "normal_windows": 102,
+    "normal_flagged": 0
+   }
+  },
+  "seconds": 65
+ },
+ "s0.15 without sans": {
+  "sans": {
+   "fa": {},
+   "det": {},
+   "raw": {
+    "learned_windows": 1060,
+    "windows": 3089,
+    "delivery_windows": 3089,
+    "scored_windows": 0,
+    "flagged": 0,
+    "model_alone_on_delivery": 0,
+    "owner_bulk_download": {
+     "windows": 2,
+     "flagged": 2
+    }
+   }
+  },
+  "seconds": 99
+ },
+ "s0.15 without invictus": {
+  "invictus": {
+   "fa": {
+    "terraform_and_others": 0.6666666666666666
+   },
+   "det": {
+    "attack_steps": 1.0
+   },
+   "raw": {
+    "steps": [
+     {
+      "call": "PutBucketLifecycle",
+      "at": "2023-07-10T12:00:35Z",
+      "flags": [
+       "fast_expiry"
+      ],
+      "flagged": true
+     },
+     {
+      "call": "PutBucketPolicy",
+      "at": "2023-07-10T12:22:41Z",
+      "flags": [
+       "external_policy"
+      ],
+      "flagged": true
+     }
+    ],
+    "normal_windows": 6,
+    "normal_flagged": 4
+   }
+  },
+  "seconds": 120
+ },
+ "s0.15 without small": {
+  "small": {
+   "fa": {},
+   "det": {
+    "mean_of_sets": 0.6087777777777776
+   },
+   "raw": {
+    "ec2_proxy_exfil": [
+     0,
+     5
+    ],
+    "splunk_exfil": [
+     1,
+     1
+    ],
+    "splunk_kms_reencrypt": [
+     0,
+     1
+    ],
+    "splunk_bucket_delete": [
+     2,
+     2
+    ],
+    "splunk_datasync_exfil": [
+     1,
+     3
+    ],
+    "splunk_bucket_versioning": [
+     1,
+     1
+    ],
+    "splunk_public_bucket": [
+     1,
+     5
+    ],
+    "splunk_lifecycle": [
+     4,
+     4
+    ],
+    "honeybucket": [
+     278,
+     294
+    ]
+   }
+  },
+  "seconds": 138
+ },
+ "s0.15 without lab_f5": {
+  "lab_f5": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.918,
+    "intruder": 0.9206
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      26,
+      36
+     ],
+     "cp_recursive": [
+      33,
+      36
+     ],
+     "enumerate": [
+      32,
+      36
+     ],
+     "fast_threads": [
+      36,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      33,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      36,
+      36
+     ],
+     "slow_drip": [
+      18,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      36,
+      36
+     ],
+     "version_wipe": [
+      33,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      7
+     ],
+     "analyst": [
+      0,
+      23
+     ],
+     "backup": [
+      0,
+      5
+     ],
+     "cleanup": [
+      0,
+      17
+     ],
+     "deploy": [
+      0,
+      18
+     ],
+     "etl": [
+      0,
+      159
+     ],
+     "webapp": [
+      0,
+      2459
+     ]
+    }
+   }
+  },
+  "seconds": 216
+ },
+ "s0.15 without lab_dev": {
+  "lab_dev": {
+   "fa": {
+    "pooled": 0.0004,
+    "mean_of_users": 0.0001
+   },
+   "det": {
+    "learned_users": 0.9233,
+    "intruder": 0.9048
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      33,
+      36
+     ],
+     "cp_recursive": [
+      29,
+      36
+     ],
+     "enumerate": [
+      35,
+      36
+     ],
+     "fast_threads": [
+      36,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      33,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      35,
+      36
+     ],
+     "slow_drip": [
+      11,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      36,
+      36
+     ],
+     "version_wipe": [
+      35,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      6
+     ],
+     "analyst": [
+      0,
+      40
+     ],
+     "backup": [
+      0,
+      3
+     ],
+     "cleanup": [
+      0,
+      14
+     ],
+     "deploy": [
+      0,
+      9
+     ],
+     "etl": [
+      0,
+      132
+     ],
+     "webapp": [
+      1,
+      2567
+     ]
+    }
+   }
+  },
+  "seconds": 225
+ },
+ "s0.15 without lab_f6": {
+  "lab_f6": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.8212,
+    "intruder": 0.7031
+   },
+   "raw": {
+    "by_attack": {
+     "batch_delete": [
+      41,
+      48
+     ],
+     "bursts": [
+      17,
+      48
+     ],
+     "foreign_key": [
+      48,
+      48
+     ],
+     "guess_names": [
+      39,
+      48
+     ],
+     "head_then_grab": [
+      43,
+      48
+     ],
+     "logging_off_then_read": [
+      48,
+      48
+     ],
+     "many_buckets": [
+      23,
+      48
+     ],
+     "objects_public": [
+      48,
+      48
+     ],
+     "one_folder": [
+      26,
+      48
+     ],
+     "open_bucket": [
+      48,
+      48
+     ],
+     "presigned_harvest": [
+      28,
+      48
+     ],
+     "s3cmd_del": [
+      45,
+      48
+     ],
+     "s3cmd_get": [
+      32,
+      48
+     ],
+     "s3fs_ransom": [
+      48,
+      48
+     ],
+     "versions_one_by_one": [
+      37,
+      48
+     ],
+     "wiper": [
+      37,
+      48
+     ]
+    },
+    "by_user": {
+     "archiver": [
+      0,
+      30
+     ],
+     "compliance": [
+      0,
+      18
+     ],
+     "dashboard": [
+      0,
+      253
+     ],
+     "dev": [
+      0,
+      15
+     ],
+     "infra": [
+      0,
+      9
+     ],
+     "ml_train": [
+      0,
+      38
+     ],
+     "mobile_backend": [
+      0,
+      264
+     ],
+     "nightly_export": [
+      0,
+      9
+     ],
+     "reports": [
+      0,
+      23
+     ],
+     "support": [
+      0,
+      25
+     ]
+    }
+   }
+  },
+  "seconds": 192
+ },
+ "s0.35 without ariel": {
+  "ariel": {
+   "fa": {
+    "later_blocks": 0.1951219512195122,
+    "later_blocks_new_identity": 0.21951219512195122,
+    "ariel_test_without_user1": 0.002178649237472767
+   },
+   "det": {
+    "learned_user": 0.7,
+    "new_identity": 0.92,
+    "ariel_test": 0.9
+   },
+   "ariel_test_flagged": 27,
+   "ariel_test_scored": 487,
+   "before_fix": {
+    "fa": {
+     "later_blocks": 0.1951219512195122,
+     "later_blocks_new_identity": 0.21951219512195122,
+     "ariel_test_without_user1": 0.002178649237472767
+    },
+    "det": {
+     "learned_user": 0.7,
+     "new_identity": 0.92,
+     "ariel_test": 0.9
+    }
+   }
+  },
+  "seconds": 94
+ },
+ "s0.35 without botsv3": {
+  "botsv3": {
+   "fa": {
+    "named_users": 0.0
+   },
+   "det": {
+    "bucket_opened": 1.0
+   },
+   "raw": {
+    "learned_windows": 42,
+    "attack_windows": 1,
+    "attack_flagged": 1,
+    "anonymous_windows": 7,
+    "anonymous_flagged": 7,
+    "normal_windows": 102,
+    "normal_flagged": 0
+   }
+  },
+  "seconds": 104
+ },
+ "s0.35 without sans": {
+  "sans": {
+   "fa": {},
+   "det": {},
+   "raw": {
+    "learned_windows": 1060,
+    "windows": 3089,
+    "delivery_windows": 3089,
+    "scored_windows": 0,
+    "flagged": 0,
+    "model_alone_on_delivery": 0,
+    "owner_bulk_download": {
+     "windows": 2,
+     "flagged": 2
+    }
+   }
+  },
+  "seconds": 103
+ },
+ "s0.35 without invictus": {
+  "invictus": {
+   "fa": {
+    "terraform_and_others": 0.6666666666666666
+   },
+   "det": {
+    "attack_steps": 1.0
+   },
+   "raw": {
+    "steps": [
+     {
+      "call": "PutBucketLifecycle",
+      "at": "2023-07-10T12:00:35Z",
+      "flags": [
+       "fast_expiry"
+      ],
+      "flagged": true
+     },
+     {
+      "call": "PutBucketPolicy",
+      "at": "2023-07-10T12:22:41Z",
+      "flags": [
+       "external_policy"
+      ],
+      "flagged": true
+     }
+    ],
+    "normal_windows": 6,
+    "normal_flagged": 4
+   }
+  },
+  "seconds": 82
+ },
+ "s0.35 without small": {
+  "small": {
+   "fa": {},
+   "det": {
+    "mean_of_sets": 0.6087777777777776
+   },
+   "raw": {
+    "ec2_proxy_exfil": [
+     0,
+     5
+    ],
+    "splunk_exfil": [
+     1,
+     1
+    ],
+    "splunk_kms_reencrypt": [
+     0,
+     1
+    ],
+    "splunk_bucket_delete": [
+     2,
+     2
+    ],
+    "splunk_datasync_exfil": [
+     1,
+     3
+    ],
+    "splunk_bucket_versioning": [
+     1,
+     1
+    ],
+    "splunk_public_bucket": [
+     1,
+     5
+    ],
+    "splunk_lifecycle": [
+     4,
+     4
+    ],
+    "honeybucket": [
+     278,
+     294
+    ]
+   }
+  },
+  "seconds": 66
+ },
+ "s0.35 without lab_f5": {
+  "lab_f5": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.9206,
+    "intruder": 0.9286
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      26,
+      36
+     ],
+     "cp_recursive": [
+      34,
+      36
+     ],
+     "enumerate": [
+      32,
+      36
+     ],
+     "fast_threads": [
+      36,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      33,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      36,
+      36
+     ],
+     "slow_drip": [
+      19,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      36,
+      36
+     ],
+     "version_wipe": [
+      33,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      7
+     ],
+     "analyst": [
+      0,
+      23
+     ],
+     "backup": [
+      0,
+      5
+     ],
+     "cleanup": [
+      0,
+      17
+     ],
+     "deploy": [
+      0,
+      18
+     ],
+     "etl": [
+      0,
+      159
+     ],
+     "webapp": [
+      0,
+      2459
+     ]
+    }
+   }
+  },
+  "seconds": 168
+ },
+ "s0.35 without lab_dev": {
+  "lab_dev": {
+   "fa": {
+    "pooled": 0.0011,
+    "mean_of_users": 0.0002
+   },
+   "det": {
+    "learned_users": 0.9418,
+    "intruder": 0.9286
+   },
+   "raw": {
+    "by_attack": {
+     "copy_out": [
+      34,
+      36
+     ],
+     "cp_recursive": [
+      34,
+      36
+     ],
+     "enumerate": [
+      35,
+      36
+     ],
+     "fast_threads": [
+      36,
+      36
+     ],
+     "lifecycle_nuke": [
+      36,
+      36
+     ],
+     "mv_bucket": [
+      34,
+      36
+     ],
+     "policy_backdoor": [
+      36,
+      36
+     ],
+     "ransom_classic": [
+      36,
+      36
+     ],
+     "rm_recursive": [
+      35,
+      36
+     ],
+     "slow_drip": [
+      14,
+      36
+     ],
+     "ssec_inplace": [
+      36,
+      36
+     ],
+     "suspend_then_delete": [
+      36,
+      36
+     ],
+     "sync_down": [
+      36,
+      36
+     ],
+     "version_wipe": [
+      35,
+      36
+     ]
+    },
+    "by_user": {
+     "admin": [
+      0,
+      6
+     ],
+     "analyst": [
+      0,
+      40
+     ],
+     "backup": [
+      0,
+      3
+     ],
+     "cleanup": [
+      0,
+      14
+     ],
+     "deploy": [
+      0,
+      9
+     ],
+     "etl": [
+      0,
+      132
+     ],
+     "webapp": [
+      3,
+      2567
+     ]
+    }
+   }
+  },
+  "seconds": 148
+ },
+ "s0.35 without lab_f6": {
+  "lab_f6": {
+   "fa": {
+    "pooled": 0.0,
+    "mean_of_users": 0.0
+   },
+   "det": {
+    "learned_users": 0.8542,
+    "intruder": 0.7448
+   },
+   "raw": {
+    "by_attack": {
+     "batch_delete": [
+      42,
+      48
+     ],
+     "bursts": [
+      17,
+      48
+     ],
+     "foreign_key": [
+      48,
+      48
+     ],
+     "guess_names": [
+      39,
+      48
+     ],
+     "head_then_grab": [
+      43,
+      48
+     ],
+     "logging_off_then_read": [
+      48,
+      48
+     ],
+     "many_buckets": [
+      36,
+      48
+     ],
+     "objects_public": [
+      48,
+      48
+     ],
+     "one_folder": [
+      29,
+      48
+     ],
+     "open_bucket": [
+      48,
+      48
+     ],
+     "presigned_harvest": [
+      29,
+      48
+     ],
+     "s3cmd_del": [
+      47,
+      48
+     ],
+     "s3cmd_get": [
+      34,
+      48
+     ],
+     "s3fs_ransom": [
+      48,
+      48
+     ],
+     "versions_one_by_one": [
+      40,
+      48
+     ],
+     "wiper": [
+      39,
+      48
+     ]
+    },
+    "by_user": {
+     "archiver": [
+      0,
+      30
+     ],
+     "compliance": [
+      0,
+      18
+     ],
+     "dashboard": [
+      0,
+      253
+     ],
+     "dev": [
+      0,
+      15
+     ],
+     "infra": [
+      0,
+      9
+     ],
+     "ml_train": [
+      0,
+      38
+     ],
+     "mobile_backend": [
+      0,
+      264
+     ],
+     "nightly_export": [
+      0,
+      9
+     ],
+     "reports": [
+      0,
+      23
+     ],
+     "support": [
+      0,
+      25
+     ]
+    }
+   }
+  },
+  "seconds": 107
+ },
+ "scores": {
+  "s0.0": {
+   "false_alarm_score": 0.13430904419882977,
+   "detection_score": 0.8450325396825397
+  },
+  "s0.15": {
+   "false_alarm_score": 0.13430904419882977,
+   "detection_score": 0.8634682539682539
+  },
+  "s0.35": {
+   "false_alarm_score": 0.13437571086549646,
+   "detection_score": 0.8725825396825397
+  }
+ },
+ "choice": 0.35,
+ "scores_before_fix": {
+  "s0.0": {
+   "false_alarm_score": 0.13430904419882977,
+   "detection_score": 0.8450325396825397
+  },
+  "s0.15": {
+   "false_alarm_score": 0.13430904419882977,
+   "detection_score": 0.8634682539682539
+  },
+  "s0.35": {
+   "false_alarm_score": 0.13437571086549646,
+   "detection_score": 0.8725825396825397
+  }
+ },
+ "choice_before_fix": 0.35
+}

@@ -1,0 +1,31 @@
+# Python and tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+tools/
+
+# Datasets: too big for git (raw/ is about 750 MB). On the shared server they live in /srv/s3sentinel/data (docs/SERVER.md).
+raw/
+raw_aws/
+
+# Anything trained on or written about a real AWS account stays on the machine that made it
+reports_my_account/
+artifacts/my_account*/
+artifacts/trained/my_account*/
+
+# Console: secrets and per-machine state
+webapp/.lan_key
+webapp/uploads/
+webapp/deleted_reports/
+webapp/scheduled_deletes.json*
+
+# Secrets that must never be committed
+.env
+.env.*
+*.pem
+*.key
+.aws/
+credentials
+.claude/settings.local.json

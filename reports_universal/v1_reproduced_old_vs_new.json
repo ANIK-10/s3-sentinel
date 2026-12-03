@@ -1,0 +1,295 @@
+{
+ "source_files_matching_freeze": 16,
+ "universal_v1": {
+  "ariel_test": {
+   "attacks_caught": 36,
+   "attacks": 40,
+   "recall": 0.9,
+   "attack_days": 1,
+   "stage1_recall": 0.0,
+   "recall_ci95": null,
+   "false_alarms": 208,
+   "benign": 772,
+   "fpr": 0.2694,
+   "precision": 0.148,
+   "same_user": {
+    "caught": 34,
+    "attacks": 38,
+    "false_alarms": 26,
+    "benign": 43
+   },
+   "rule_hits_on_attacks": 22,
+   "by_attack": {
+    "AnonymousS3Calls": [
+     2,
+     2
+    ],
+    "AnonymousS3PentestWeirdAPIs": [
+     1,
+     1
+    ],
+    "FullPersistenceCreationChain": [
+     1,
+     1
+    ],
+    "MassDeleteMultipleBuckets": [
+     3,
+     3
+    ],
+    "MassDeleteSingleBucket": [
+     2,
+     2
+    ],
+    "MassGetMultipleBuckets": [
+     11,
+     12
+    ],
+    "MassGetSingleBucket": [
+     2,
+     2
+    ],
+    "MassPutMultipleBuckets": [
+     11,
+     12
+    ],
+    "MassPutSingleBucket": [
+     3,
+     5
+    ]
+   }
+  },
+  "clock": {
+   "caught": {
+    "as_recorded": 36,
+    "+1d": 36,
+    "+2d": 36,
+    "+3d": 36,
+    "+4d": 36,
+    "+5d": 36,
+    "+6d": 36,
+    "+6h": 36,
+    "+12h": 36,
+    "+18h": 36
+   },
+   "alarms": {
+    "as_recorded": 208,
+    "+1d": 208,
+    "+2d": 208,
+    "+3d": 208,
+    "+4d": 208,
+    "+5d": 208,
+    "+6d": 208,
+    "+6h": 208,
+    "+12h": 208,
+    "+18h": 208
+   },
+   "stable": true
+  },
+  "identity": {
+   "as_recorded": 0.895,
+   "known_mean": 0.79,
+   "new_identity": 0.895,
+   "fpr": 0.2694,
+   "fpr_new_identity": 0.2694,
+   "stable": true,
+   "tested": true
+  },
+  "false_alarms_by_user": {
+   "assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": 117,
+   "assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": 65,
+   "user/user1": 26
+  },
+  "normal_by_user": {
+   "cloudtrail.amazonaws.com": 285,
+   "assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": 228,
+   "assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": 208,
+   "user/user1": 28,
+   "assumed-role/AWSServiceRoleForResourceExplorer": 13,
+   "assumed-role/CloudEnvironmentStack-CustomS3AutoDeleteObjectsCust-fgIPdiydnfB9": 3
+  },
+  "small_sets": {
+   "honeybucket": [
+    278,
+    294
+   ],
+   "ec2_proxy_exfil": [
+    0,
+    5
+   ],
+   "splunk_exfil": [
+    0,
+    1
+   ],
+   "splunk_kms_reencrypt": [
+    0,
+    1
+   ],
+   "splunk_bucket_delete": [
+    2,
+    2
+   ],
+   "splunk_datasync_exfil": [
+    1,
+    3
+   ],
+   "splunk_bucket_versioning": [
+    1,
+    1
+   ],
+   "splunk_public_bucket": [
+    1,
+    5
+   ],
+   "splunk_lifecycle": [
+    4,
+    4
+   ]
+  }
+ },
+ "trained_ariel_saved_model": {
+  "ariel_test": {
+   "attacks_caught": 35,
+   "attacks": 40,
+   "recall": 0.875,
+   "attack_days": 1,
+   "stage1_recall": 0.625,
+   "recall_ci95": null,
+   "false_alarms": 27,
+   "benign": 772,
+   "fpr": 0.035,
+   "precision": 0.565,
+   "same_user": {
+    "caught": 33,
+    "attacks": 38,
+    "false_alarms": 25,
+    "benign": 43
+   },
+   "rule_hits_on_attacks": 22,
+   "by_attack": {
+    "AnonymousS3Calls": [
+     2,
+     2
+    ],
+    "AnonymousS3PentestWeirdAPIs": [
+     1,
+     1
+    ],
+    "FullPersistenceCreationChain": [
+     0,
+     1
+    ],
+    "MassDeleteMultipleBuckets": [
+     3,
+     3
+    ],
+    "MassDeleteSingleBucket": [
+     2,
+     2
+    ],
+    "MassGetMultipleBuckets": [
+     11,
+     12
+    ],
+    "MassGetSingleBucket": [
+     2,
+     2
+    ],
+    "MassPutMultipleBuckets": [
+     11,
+     12
+    ],
+    "MassPutSingleBucket": [
+     3,
+     5
+    ]
+   }
+  },
+  "clock": {
+   "caught": {
+    "as_recorded": 35,
+    "+1d": 35,
+    "+2d": 35,
+    "+3d": 35,
+    "+4d": 35,
+    "+5d": 35,
+    "+6d": 35,
+    "+6h": 35,
+    "+12h": 35,
+    "+18h": 35
+   },
+   "alarms": {
+    "as_recorded": 27,
+    "+1d": 27,
+    "+2d": 27,
+    "+3d": 27,
+    "+4d": 27,
+    "+5d": 27,
+    "+6d": 27,
+    "+6h": 27,
+    "+12h": 27,
+    "+18h": 27
+   },
+   "stable": true
+  },
+  "identity": {
+   "as_recorded": 0.842,
+   "known_mean": 0.888,
+   "new_identity": 0.842,
+   "fpr": 0.035,
+   "fpr_new_identity": 0.035,
+   "stable": true,
+   "tested": true
+  },
+  "false_alarms_by_user": {
+   "user/user1": 25,
+   "assumed-role/cdk-hnb659fds-cfn-exec-role-261825123240-us-east-1": 1,
+   "cloudtrail.amazonaws.com": 1
+  },
+  "normal_by_user": {
+   "cloudtrail.amazonaws.com": 285,
+   "assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": 228,
+   "assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": 208,
+   "user/user1": 28,
+   "assumed-role/AWSServiceRoleForResourceExplorer": 13,
+   "assumed-role/CloudEnvironmentStack-CustomS3AutoDeleteObjectsCust-fgIPdiydnfB9": 3
+  },
+  "small_sets": {
+   "honeybucket": [
+    278,
+    294
+   ],
+   "ec2_proxy_exfil": [
+    0,
+    5
+   ],
+   "splunk_exfil": [
+    1,
+    1
+   ],
+   "splunk_kms_reencrypt": [
+    0,
+    1
+   ],
+   "splunk_bucket_delete": [
+    2,
+    2
+   ],
+   "splunk_datasync_exfil": [
+    0,
+    3
+   ],
+   "splunk_bucket_versioning": [
+    1,
+    1
+   ],
+   "splunk_public_bucket": [
+    1,
+    5
+   ],
+   "splunk_lifecycle": [
+    4,
+    4
+   ]
+  }
+ }
+}

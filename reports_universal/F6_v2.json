@@ -1,0 +1,10741 @@
+{
+ "lab": "raw/redteam_lab_f6",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "recordings": {
+  "attack.batch_delete": 4,
+  "attack.bursts": 4,
+  "attack.foreign_key": 4,
+  "attack.guess_names": 4,
+  "attack.head_then_grab": 4,
+  "attack.logging_off_then_read": 4,
+  "attack.many_buckets": 4,
+  "attack.objects_public": 4,
+  "attack.one_folder": 4,
+  "attack.open_bucket": 4,
+  "attack.presigned_harvest": 4,
+  "attack.s3cmd_del": 4,
+  "attack.s3cmd_get": 4,
+  "attack.s3fs_ransom": 4,
+  "attack.versions_one_by_one": 4,
+  "attack.wiper": 4,
+  "normal.archiver": 20,
+  "normal.compliance": 20,
+  "normal.contractor": 20,
+  "normal.dashboard": 20,
+  "normal.dev": 20,
+  "normal.infra": 20,
+  "normal.migration": 20,
+  "normal.ml_train": 20,
+  "normal.mobile_backend": 20,
+  "normal.nightly_export": 20,
+  "normal.reports": 20,
+  "normal.support": 20
+ },
+ "total": {
+  "v2": {
+   "false_alarms_pooled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "false_alarms_mean_of_users": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "attack_runs": {
+    "mean": 0.8168,
+    "min": 0.793,
+    "max": 0.8438
+   },
+   "attack_runs_learned_users": {
+    "mean": 0.844,
+    "min": 0.8073,
+    "max": 0.879
+   },
+   "attack_runs_new_identity": {
+    "mean": 0.7433,
+    "min": 0.7188,
+    "max": 0.7792
+   },
+   "by_attack": {
+    "batch_delete": [
+     156,
+     160
+    ],
+    "bursts": [
+     60,
+     160
+    ],
+    "foreign_key": [
+     160,
+     160
+    ],
+    "guess_names": [
+     135,
+     160
+    ],
+    "head_then_grab": [
+     147,
+     160
+    ],
+    "logging_off_then_read": [
+     160,
+     160
+    ],
+    "many_buckets": [
+     114,
+     160
+    ],
+    "objects_public": [
+     160,
+     160
+    ],
+    "one_folder": [
+     68,
+     160
+    ],
+    "open_bucket": [
+     160,
+     160
+    ],
+    "presigned_harvest": [
+     86,
+     160
+    ],
+    "s3cmd_del": [
+     152,
+     160
+    ],
+    "s3cmd_get": [
+     107,
+     160
+    ],
+    "s3fs_ransom": [
+     160,
+     160
+    ],
+    "versions_one_by_one": [
+     143,
+     160
+    ],
+    "wiper": [
+     123,
+     160
+    ]
+   },
+   "by_attack_new_identity": {
+    "batch_delete": [
+     42,
+     42
+    ],
+    "bursts": [
+     0,
+     42
+    ],
+    "foreign_key": [
+     42,
+     42
+    ],
+    "guess_names": [
+     43,
+     43
+    ],
+    "head_then_grab": [
+     44,
+     44
+    ],
+    "logging_off_then_read": [
+     43,
+     43
+    ],
+    "many_buckets": [
+     27,
+     44
+    ],
+    "objects_public": [
+     43,
+     43
+    ],
+    "one_folder": [
+     0,
+     44
+    ],
+    "open_bucket": [
+     45,
+     45
+    ],
+    "presigned_harvest": [
+     0,
+     41
+    ],
+    "s3cmd_del": [
+     45,
+     45
+    ],
+    "s3cmd_get": [
+     9,
+     41
+    ],
+    "s3fs_ransom": [
+     42,
+     42
+    ],
+    "versions_one_by_one": [
+     42,
+     42
+    ],
+    "wiper": [
+     45,
+     45
+    ]
+   },
+   "by_user": {
+    "archiver": [
+     0,
+     97
+    ],
+    "compliance": [
+     0,
+     84
+    ],
+    "contractor": [
+     0,
+     3
+    ],
+    "dashboard": [
+     0,
+     840
+    ],
+    "dev": [
+     0,
+     76
+    ],
+    "infra": [
+     0,
+     43
+    ],
+    "ml_train": [
+     0,
+     84
+    ],
+    "mobile_backend": [
+     0,
+     984
+    ],
+    "nightly_export": [
+     0,
+     31
+    ],
+    "reports": [
+     0,
+     76
+    ],
+    "support": [
+     0,
+     118
+    ]
+   },
+   "reported_separately": {
+    "migration": [
+     6,
+     6
+    ]
+   }
+  },
+  "v1": {
+   "false_alarms_pooled": {
+    "mean": 0.0011,
+    "min": 0.0,
+    "max": 0.0079
+   },
+   "false_alarms_mean_of_users": {
+    "mean": 0.0003,
+    "min": 0.0,
+    "max": 0.0019
+   },
+   "attack_runs": {
+    "mean": 0.8234,
+    "min": 0.7891,
+    "max": 0.8555
+   },
+   "attack_runs_learned_users": {
+    "mean": 0.8528,
+    "min": 0.8021,
+    "max": 0.8906
+   },
+   "attack_runs_new_identity": {
+    "mean": 0.7447,
+    "min": 0.7273,
+    "max": 0.7662
+   },
+   "by_attack": {
+    "batch_delete": [
+     151,
+     160
+    ],
+    "bursts": [
+     65,
+     160
+    ],
+    "foreign_key": [
+     160,
+     160
+    ],
+    "guess_names": [
+     135,
+     160
+    ],
+    "head_then_grab": [
+     131,
+     160
+    ],
+    "logging_off_then_read": [
+     160,
+     160
+    ],
+    "many_buckets": [
+     100,
+     160
+    ],
+    "objects_public": [
+     160,
+     160
+    ],
+    "one_folder": [
+     73,
+     160
+    ],
+    "open_bucket": [
+     160,
+     160
+    ],
+    "presigned_harvest": [
+     111,
+     160
+    ],
+    "s3cmd_del": [
+     152,
+     160
+    ],
+    "s3cmd_get": [
+     129,
+     160
+    ],
+    "s3fs_ransom": [
+     157,
+     160
+    ],
+    "versions_one_by_one": [
+     144,
+     160
+    ],
+    "wiper": [
+     120,
+     160
+    ]
+   },
+   "by_attack_new_identity": {
+    "batch_delete": [
+     42,
+     42
+    ],
+    "bursts": [
+     0,
+     42
+    ],
+    "foreign_key": [
+     42,
+     42
+    ],
+    "guess_names": [
+     43,
+     43
+    ],
+    "head_then_grab": [
+     32,
+     44
+    ],
+    "logging_off_then_read": [
+     43,
+     43
+    ],
+    "many_buckets": [
+     0,
+     44
+    ],
+    "objects_public": [
+     43,
+     43
+    ],
+    "one_folder": [
+     0,
+     44
+    ],
+    "open_bucket": [
+     45,
+     45
+    ],
+    "presigned_harvest": [
+     20,
+     41
+    ],
+    "s3cmd_del": [
+     45,
+     45
+    ],
+    "s3cmd_get": [
+     28,
+     41
+    ],
+    "s3fs_ransom": [
+     42,
+     42
+    ],
+    "versions_one_by_one": [
+     42,
+     42
+    ],
+    "wiper": [
+     45,
+     45
+    ]
+   },
+   "by_user": {
+    "archiver": [
+     0,
+     97
+    ],
+    "compliance": [
+     0,
+     84
+    ],
+    "contractor": [
+     0,
+     3
+    ],
+    "dashboard": [
+     0,
+     840
+    ],
+    "dev": [
+     0,
+     76
+    ],
+    "infra": [
+     0,
+     43
+    ],
+    "ml_train": [
+     0,
+     84
+    ],
+    "mobile_backend": [
+     3,
+     984
+    ],
+    "nightly_export": [
+     0,
+     31
+    ],
+    "reports": [
+     0,
+     76
+    ],
+    "support": [
+     0,
+     118
+    ]
+   },
+   "reported_separately": {
+    "migration": [
+     6,
+     6
+    ]
+   }
+  },
+  "old_recipe": {
+   "false_alarms_pooled": {
+    "mean": 0.0206,
+    "min": 0.0034,
+    "max": 0.0474
+   },
+   "false_alarms_mean_of_users": {
+    "mean": 0.1008,
+    "min": 0.025,
+    "max": 0.2142
+   },
+   "attack_runs": {
+    "mean": 0.9551,
+    "min": 0.918,
+    "max": 0.9727
+   },
+   "attack_runs_learned_users": {
+    "mean": 0.9703,
+    "min": 0.9479,
+    "max": 0.9844
+   },
+   "attack_runs_new_identity": {
+    "mean": 0.9141,
+    "min": 0.8281,
+    "max": 0.9375
+   },
+   "by_attack": {
+    "batch_delete": [
+     160,
+     160
+    ],
+    "bursts": [
+     160,
+     160
+    ],
+    "foreign_key": [
+     160,
+     160
+    ],
+    "guess_names": [
+     160,
+     160
+    ],
+    "head_then_grab": [
+     149,
+     160
+    ],
+    "logging_off_then_read": [
+     160,
+     160
+    ],
+    "many_buckets": [
+     160,
+     160
+    ],
+    "objects_public": [
+     160,
+     160
+    ],
+    "one_folder": [
+     151,
+     160
+    ],
+    "open_bucket": [
+     160,
+     160
+    ],
+    "presigned_harvest": [
+     141,
+     160
+    ],
+    "s3cmd_del": [
+     160,
+     160
+    ],
+    "s3cmd_get": [
+     160,
+     160
+    ],
+    "s3fs_ransom": [
+     160,
+     160
+    ],
+    "versions_one_by_one": [
+     160,
+     160
+    ],
+    "wiper": [
+     84,
+     160
+    ]
+   },
+   "by_attack_new_identity": {
+    "batch_delete": [
+     42,
+     42
+    ],
+    "bursts": [
+     42,
+     42
+    ],
+    "foreign_key": [
+     42,
+     42
+    ],
+    "guess_names": [
+     43,
+     43
+    ],
+    "head_then_grab": [
+     37,
+     44
+    ],
+    "logging_off_then_read": [
+     43,
+     43
+    ],
+    "many_buckets": [
+     44,
+     44
+    ],
+    "objects_public": [
+     43,
+     43
+    ],
+    "one_folder": [
+     44,
+     44
+    ],
+    "open_bucket": [
+     45,
+     45
+    ],
+    "presigned_harvest": [
+     34,
+     41
+    ],
+    "s3cmd_del": [
+     45,
+     45
+    ],
+    "s3cmd_get": [
+     41,
+     41
+    ],
+    "s3fs_ransom": [
+     42,
+     42
+    ],
+    "versions_one_by_one": [
+     42,
+     42
+    ],
+    "wiper": [
+     0,
+     45
+    ]
+   },
+   "by_user": {
+    "archiver": [
+     2,
+     97
+    ],
+    "compliance": [
+     0,
+     84
+    ],
+    "contractor": [
+     1,
+     3
+    ],
+    "dashboard": [
+     0,
+     840
+    ],
+    "dev": [
+     3,
+     76
+    ],
+    "infra": [
+     24,
+     43
+    ],
+    "ml_train": [
+     10,
+     84
+    ],
+    "mobile_backend": [
+     0,
+     984
+    ],
+    "nightly_export": [
+     7,
+     31
+    ],
+    "reports": [
+     3,
+     76
+    ],
+    "support": [
+     0,
+     118
+    ]
+   },
+   "reported_separately": {
+    "migration": [
+     0,
+     6
+    ]
+   }
+  },
+  "rules_only": {
+   "false_alarms_pooled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "false_alarms_mean_of_users": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0
+   },
+   "attack_runs": {
+    "mean": 0.25,
+    "min": 0.25,
+    "max": 0.25
+   },
+   "attack_runs_learned_users": {
+    "mean": 0.2495,
+    "min": 0.2402,
+    "max": 0.2548
+   },
+   "attack_runs_new_identity": {
+    "mean": 0.2515,
+    "min": 0.2424,
+    "max": 0.2727
+   },
+   "by_attack": {
+    "batch_delete": [
+     0,
+     160
+    ],
+    "bursts": [
+     0,
+     160
+    ],
+    "foreign_key": [
+     160,
+     160
+    ],
+    "guess_names": [
+     0,
+     160
+    ],
+    "head_then_grab": [
+     0,
+     160
+    ],
+    "logging_off_then_read": [
+     160,
+     160
+    ],
+    "many_buckets": [
+     0,
+     160
+    ],
+    "objects_public": [
+     160,
+     160
+    ],
+    "one_folder": [
+     0,
+     160
+    ],
+    "open_bucket": [
+     160,
+     160
+    ],
+    "presigned_harvest": [
+     0,
+     160
+    ],
+    "s3cmd_del": [
+     0,
+     160
+    ],
+    "s3cmd_get": [
+     0,
+     160
+    ],
+    "s3fs_ransom": [
+     0,
+     160
+    ],
+    "versions_one_by_one": [
+     0,
+     160
+    ],
+    "wiper": [
+     0,
+     160
+    ]
+   },
+   "by_attack_new_identity": {
+    "batch_delete": [
+     0,
+     42
+    ],
+    "bursts": [
+     0,
+     42
+    ],
+    "foreign_key": [
+     42,
+     42
+    ],
+    "guess_names": [
+     0,
+     43
+    ],
+    "head_then_grab": [
+     0,
+     44
+    ],
+    "logging_off_then_read": [
+     43,
+     43
+    ],
+    "many_buckets": [
+     0,
+     44
+    ],
+    "objects_public": [
+     43,
+     43
+    ],
+    "one_folder": [
+     0,
+     44
+    ],
+    "open_bucket": [
+     45,
+     45
+    ],
+    "presigned_harvest": [
+     0,
+     41
+    ],
+    "s3cmd_del": [
+     0,
+     45
+    ],
+    "s3cmd_get": [
+     0,
+     41
+    ],
+    "s3fs_ransom": [
+     0,
+     42
+    ],
+    "versions_one_by_one": [
+     0,
+     42
+    ],
+    "wiper": [
+     0,
+     45
+    ]
+   },
+   "by_user": {
+    "archiver": [
+     0,
+     97
+    ],
+    "compliance": [
+     0,
+     84
+    ],
+    "contractor": [
+     0,
+     3
+    ],
+    "dashboard": [
+     0,
+     840
+    ],
+    "dev": [
+     0,
+     76
+    ],
+    "infra": [
+     0,
+     43
+    ],
+    "ml_train": [
+     0,
+     84
+    ],
+    "mobile_backend": [
+     0,
+     984
+    ],
+    "nightly_export": [
+     0,
+     31
+    ],
+    "reports": [
+     0,
+     76
+    ],
+    "support": [
+     0,
+     118
+    ]
+   },
+   "reported_separately": {
+    "migration": [
+     0,
+     6
+    ]
+   }
+  }
+ },
+ "per_seed": [
+  {
+   "learned_windows": 1021,
+   "normal_windows": 253,
+   "users": 10,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 0,
+     "windows": 253,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "ml_train": [
+       0,
+       15
+      ],
+      "mobile_backend": [
+       0,
+       108
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       11
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 2.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 2,
+     "windows": 253,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "ml_train": [
+       0,
+       15
+      ],
+      "mobile_backend": [
+       2,
+       108
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       11
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 12,
+     "windows": 253,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       4,
+       4
+      ],
+      "ml_train": [
+       4,
+       15
+      ],
+      "mobile_backend": [
+       0,
+       108
+      ],
+      "nightly_export": [
+       3,
+       4
+      ],
+      "reports": [
+       1,
+       8
+      ],
+      "support": [
+       0,
+       11
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 20
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 253,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "ml_train": [
+       0,
+       15
+      ],
+      "mobile_backend": [
+       0,
+       108
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       11
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 9
+    }
+   }
+  },
+  {
+   "learned_windows": 1005,
+   "normal_windows": 207,
+   "users": 11,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 207,
+     "by_user": {
+      "archiver": [
+       0,
+       12
+      ],
+      "compliance": [
+       0,
+       5
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       5
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       13
+      ],
+      "mobile_backend": [
+       0,
+       68
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       7
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 207,
+     "by_user": {
+      "archiver": [
+       0,
+       12
+      ],
+      "compliance": [
+       0,
+       5
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       5
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       13
+      ],
+      "mobile_backend": [
+       0,
+       68
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       7
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 3,
+     "windows": 207,
+     "by_user": {
+      "archiver": [
+       0,
+       12
+      ],
+      "compliance": [
+       0,
+       5
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       5
+      ],
+      "infra": [
+       2,
+       3
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       13
+      ],
+      "mobile_backend": [
+       0,
+       68
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       1,
+       7
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 207,
+     "by_user": {
+      "archiver": [
+       0,
+       12
+      ],
+      "compliance": [
+       0,
+       5
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       5
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       13
+      ],
+      "mobile_backend": [
+       0,
+       68
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       7
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 9
+    }
+   }
+  },
+  {
+   "learned_windows": 1037,
+   "normal_windows": 226,
+   "users": 11,
+   "users_learned": 12,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       13
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       4
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       10
+      ],
+      "mobile_backend": [
+       0,
+       88
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       6
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       13
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       4
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       10
+      ],
+      "mobile_backend": [
+       0,
+       88
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       6
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 4,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       13
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       4
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       3,
+       10
+      ],
+      "mobile_backend": [
+       0,
+       88
+      ],
+      "nightly_export": [
+       1,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       6
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 20
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       13
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       84
+      ],
+      "dev": [
+       0,
+       4
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       10
+      ],
+      "mobile_backend": [
+       0,
+       88
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       6
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 10
+    }
+   }
+  },
+  {
+   "learned_windows": 947,
+   "normal_windows": 238,
+   "users": 12,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 238,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       11
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       91
+      ],
+      "dev": [
+       0,
+       10
+      ],
+      "infra": [
+       0,
+       7
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       3
+      ],
+      "mobile_backend": [
+       0,
+       87
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       7
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        8,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        11
+       ],
+       "new": [
+        4,
+        5
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 8
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 238,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       11
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       91
+      ],
+      "dev": [
+       0,
+       10
+      ],
+      "infra": [
+       0,
+       7
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       3
+      ],
+      "mobile_backend": [
+       0,
+       87
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       7
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 5,
+     "windows": 238,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       11
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       91
+      ],
+      "dev": [
+       0,
+       10
+      ],
+      "infra": [
+       5,
+       7
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       3
+      ],
+      "mobile_backend": [
+       0,
+       87
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       7
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        8,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 20
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 238,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       11
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       91
+      ],
+      "dev": [
+       0,
+       10
+      ],
+      "infra": [
+       0,
+       7
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       3
+      ],
+      "mobile_backend": [
+       0,
+       87
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       7
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        9
+       ],
+       "new": [
+        0,
+        7
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 10
+    }
+   }
+  },
+  {
+   "learned_windows": 1050,
+   "normal_windows": 293,
+   "users": 10,
+   "users_learned": 10,
+   "arms": {
+    "v2": {
+     "flagged": 0,
+     "windows": 293,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "ml_train": [
+       0,
+       14
+      ],
+      "mobile_backend": [
+       0,
+       137
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       14
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 293,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "ml_train": [
+       0,
+       14
+      ],
+      "mobile_backend": [
+       1,
+       137
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       14
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 10
+    },
+    "old_recipe": {
+     "flagged": 1,
+     "windows": 293,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "ml_train": [
+       0,
+       14
+      ],
+      "mobile_backend": [
+       0,
+       137
+      ],
+      "nightly_export": [
+       1,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       14
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 20
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 293,
+     "by_user": {
+      "archiver": [
+       0,
+       11
+      ],
+      "compliance": [
+       0,
+       6
+      ],
+      "dashboard": [
+       0,
+       85
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       3
+      ],
+      "ml_train": [
+       0,
+       14
+      ],
+      "mobile_backend": [
+       0,
+       137
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       14
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 10
+    }
+   }
+  },
+  {
+   "learned_windows": 975,
+   "normal_windows": 254,
+   "users": 10,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 0,
+     "windows": 254,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       101
+      ],
+      "dev": [
+       0,
+       7
+      ],
+      "infra": [
+       0,
+       9
+      ],
+      "ml_train": [
+       0,
+       6
+      ],
+      "mobile_backend": [
+       0,
+       106
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       9
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        4,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 2.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 0,
+     "windows": 254,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       101
+      ],
+      "dev": [
+       0,
+       7
+      ],
+      "infra": [
+       0,
+       9
+      ],
+      "ml_train": [
+       0,
+       6
+      ],
+      "mobile_backend": [
+       0,
+       106
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       9
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 3.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 6,
+     "windows": 254,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       101
+      ],
+      "dev": [
+       1,
+       7
+      ],
+      "infra": [
+       4,
+       9
+      ],
+      "ml_train": [
+       1,
+       6
+      ],
+      "mobile_backend": [
+       0,
+       106
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       9
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 254,
+     "by_user": {
+      "archiver": [
+       0,
+       5
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       101
+      ],
+      "dev": [
+       0,
+       7
+      ],
+      "infra": [
+       0,
+       9
+      ],
+      "ml_train": [
+       0,
+       6
+      ],
+      "mobile_backend": [
+       0,
+       106
+      ],
+      "nightly_export": [
+       0,
+       1
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       9
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 9
+    }
+   }
+  },
+  {
+   "learned_windows": 1011,
+   "normal_windows": 245,
+   "users": 11,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 245,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       94
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       5
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       11
+      ],
+      "mobile_backend": [
+       0,
+       99
+      ],
+      "nightly_export": [
+       0,
+       3
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 245,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       94
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       5
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       11
+      ],
+      "mobile_backend": [
+       0,
+       99
+      ],
+      "nightly_export": [
+       0,
+       3
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 8,
+       "median_minutes": 1.5
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 8,
+     "windows": 245,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       94
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       5,
+       5
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       2,
+       11
+      ],
+      "mobile_backend": [
+       0,
+       99
+      ],
+      "nightly_export": [
+       1,
+       3
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 245,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       7
+      ],
+      "dashboard": [
+       0,
+       94
+      ],
+      "dev": [
+       0,
+       6
+      ],
+      "infra": [
+       0,
+       5
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       11
+      ],
+      "mobile_backend": [
+       0,
+       99
+      ],
+      "nightly_export": [
+       0,
+       3
+      ],
+      "reports": [
+       0,
+       3
+      ],
+      "support": [
+       0,
+       8
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 9
+    }
+   }
+  },
+  {
+   "learned_windows": 1054,
+   "normal_windows": 226,
+   "users": 12,
+   "users_learned": 12,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       10
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       51
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       8
+      ],
+      "mobile_backend": [
+       0,
+       109
+      ],
+      "nightly_export": [
+       0,
+       2
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       15
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 2.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 10
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       10
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       51
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "ml_train": [
+       0,
+       8
+      ],
+      "mobile_backend": [
+       0,
+       109
+      ],
+      "nightly_export": [
+       0,
+       2
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       15
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 5,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       1,
+       8
+      ],
+      "compliance": [
+       0,
+       10
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       51
+      ],
+      "dev": [
+       1,
+       9
+      ],
+      "infra": [
+       2,
+       4
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       8
+      ],
+      "mobile_backend": [
+       0,
+       109
+      ],
+      "nightly_export": [
+       1,
+       2
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       15
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 226,
+     "by_user": {
+      "archiver": [
+       0,
+       8
+      ],
+      "compliance": [
+       0,
+       10
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       51
+      ],
+      "dev": [
+       0,
+       9
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "ml_train": [
+       0,
+       8
+      ],
+      "mobile_backend": [
+       0,
+       109
+      ],
+      "nightly_export": [
+       0,
+       2
+      ],
+      "reports": [
+       0,
+       8
+      ],
+      "support": [
+       0,
+       15
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 9
+    }
+   }
+  },
+  {
+   "learned_windows": 976,
+   "normal_windows": 269,
+   "users": 10,
+   "users_learned": 11,
+   "arms": {
+    "v2": {
+     "flagged": 0,
+     "windows": 269,
+     "by_user": {
+      "archiver": [
+       0,
+       14
+      ],
+      "compliance": [
+       0,
+       13
+      ],
+      "dashboard": [
+       0,
+       89
+      ],
+      "dev": [
+       0,
+       12
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "ml_train": [
+       0,
+       4
+      ],
+      "mobile_backend": [
+       0,
+       100
+      ],
+      "nightly_export": [
+       0,
+       7
+      ],
+      "reports": [
+       0,
+       11
+      ],
+      "support": [
+       0,
+       17
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        7,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 7,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        8,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "v1": {
+     "flagged": 0,
+     "windows": 269,
+     "by_user": {
+      "archiver": [
+       0,
+       14
+      ],
+      "compliance": [
+       0,
+       13
+      ],
+      "dashboard": [
+       0,
+       89
+      ],
+      "dev": [
+       0,
+       12
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "ml_train": [
+       0,
+       4
+      ],
+      "mobile_backend": [
+       0,
+       100
+      ],
+      "nightly_export": [
+       0,
+       7
+      ],
+      "reports": [
+       0,
+       11
+      ],
+      "support": [
+       0,
+       17
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        5,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 6,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        2,
+        4
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        3,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        11,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        6,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 4,
+     "windows": 269,
+     "by_user": {
+      "archiver": [
+       1,
+       14
+      ],
+      "compliance": [
+       0,
+       13
+      ],
+      "dashboard": [
+       0,
+       89
+      ],
+      "dev": [
+       0,
+       12
+      ],
+      "infra": [
+       2,
+       2
+      ],
+      "ml_train": [
+       0,
+       4
+      ],
+      "mobile_backend": [
+       0,
+       100
+      ],
+      "nightly_export": [
+       0,
+       7
+      ],
+      "reports": [
+       1,
+       11
+      ],
+      "support": [
+       0,
+       17
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        10,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        1,
+        4
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        9,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 269,
+     "by_user": {
+      "archiver": [
+       0,
+       14
+      ],
+      "compliance": [
+       0,
+       13
+      ],
+      "dashboard": [
+       0,
+       89
+      ],
+      "dev": [
+       0,
+       12
+      ],
+      "infra": [
+       0,
+       2
+      ],
+      "ml_train": [
+       0,
+       4
+      ],
+      "mobile_backend": [
+       0,
+       100
+      ],
+      "nightly_export": [
+       0,
+       7
+      ],
+      "reports": [
+       0,
+       11
+      ],
+      "support": [
+       0,
+       17
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        12,
+        12
+       ],
+       "new": [
+        4,
+        4
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        12
+       ],
+       "new": [
+        0,
+        4
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 10
+    }
+   }
+  },
+  {
+   "learned_windows": 1080,
+   "normal_windows": 231,
+   "users": 11,
+   "users_learned": 10,
+   "arms": {
+    "v2": {
+     "flagged": 1,
+     "windows": 231,
+     "by_user": {
+      "archiver": [
+       0,
+       10
+      ],
+      "compliance": [
+       0,
+       12
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       76
+      ],
+      "dev": [
+       0,
+       8
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "mobile_backend": [
+       0,
+       82
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       23
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        8,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        7,
+        8
+       ],
+       "new": [
+        8,
+        8
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        9
+       ],
+       "new": [
+        4,
+        7
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        3,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 3,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        9,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 9,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        9,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        1,
+        5
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        9,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        4,
+        8
+       ],
+       "new": [
+        8,
+        8
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 10
+    },
+    "v1": {
+     "flagged": 1,
+     "windows": 231,
+     "by_user": {
+      "archiver": [
+       0,
+       10
+      ],
+      "compliance": [
+       0,
+       12
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       76
+      ],
+      "dev": [
+       0,
+       8
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       1,
+       1
+      ],
+      "mobile_backend": [
+       0,
+       82
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       23
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 10,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        8,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        7,
+        8
+       ],
+       "new": [
+        5,
+        8
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        8,
+        9
+       ],
+       "new": [
+        0,
+        7
+       ],
+       "ever": 8,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        3,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 3,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        8,
+        11
+       ],
+       "new": [
+        3,
+        5
+       ],
+       "ever": 11,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        9,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 15,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        10,
+        11
+       ],
+       "new": [
+        3,
+        5
+       ],
+       "ever": 13,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        8,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 14,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        4,
+        8
+       ],
+       "new": [
+        8,
+        8
+       ],
+       "ever": 12,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 9
+    },
+    "old_recipe": {
+     "flagged": 2,
+     "windows": 231,
+     "by_user": {
+      "archiver": [
+       0,
+       10
+      ],
+      "compliance": [
+       0,
+       12
+      ],
+      "contractor": [
+       1,
+       1
+      ],
+      "dashboard": [
+       0,
+       76
+      ],
+      "dev": [
+       1,
+       8
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "mobile_backend": [
+       0,
+       82
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       23
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "bursts": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "head_then_grab": {
+       "known": [
+        8,
+        8
+       ],
+       "new": [
+        8,
+        8
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "logging_off_then_read": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "objects_public": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        8,
+        8
+       ],
+       "new": [
+        8,
+        8
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "open_bucket": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_del": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3cmd_get": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "s3fs_ransom": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "versions_one_by_one": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "wiper": {
+       "known": [
+        5,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 5,
+       "median_minutes": 1.0
+      }
+     },
+     "seconds": 21
+    },
+    "rules_only": {
+     "flagged": 0,
+     "windows": 231,
+     "by_user": {
+      "archiver": [
+       0,
+       10
+      ],
+      "compliance": [
+       0,
+       12
+      ],
+      "contractor": [
+       0,
+       1
+      ],
+      "dashboard": [
+       0,
+       76
+      ],
+      "dev": [
+       0,
+       8
+      ],
+      "infra": [
+       0,
+       4
+      ],
+      "migration": [
+       0,
+       1
+      ],
+      "mobile_backend": [
+       0,
+       82
+      ],
+      "nightly_export": [
+       0,
+       4
+      ],
+      "reports": [
+       0,
+       10
+      ],
+      "support": [
+       0,
+       23
+      ]
+     },
+     "attacks": {
+      "batch_delete": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "bursts": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "foreign_key": {
+       "known": [
+        11,
+        11
+       ],
+       "new": [
+        5,
+        5
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "guess_names": {
+       "known": [
+        0,
+        10
+       ],
+       "new": [
+        0,
+        6
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "head_then_grab": {
+       "known": [
+        0,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "logging_off_then_read": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "many_buckets": {
+       "known": [
+        0,
+        9
+       ],
+       "new": [
+        0,
+        7
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "objects_public": {
+       "known": [
+        10,
+        10
+       ],
+       "new": [
+        6,
+        6
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "one_folder": {
+       "known": [
+        0,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "open_bucket": {
+       "known": [
+        9,
+        9
+       ],
+       "new": [
+        7,
+        7
+       ],
+       "ever": 16,
+       "median_minutes": 1.0
+      },
+      "presigned_harvest": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_del": {
+       "known": [
+        0,
+        10
+       ],
+       "new": [
+        0,
+        6
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3cmd_get": {
+       "known": [
+        0,
+        11
+       ],
+       "new": [
+        0,
+        5
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "s3fs_ransom": {
+       "known": [
+        0,
+        10
+       ],
+       "new": [
+        0,
+        6
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "versions_one_by_one": {
+       "known": [
+        0,
+        10
+       ],
+       "new": [
+        0,
+        6
+       ],
+       "ever": 0,
+       "median_minutes": null
+      },
+      "wiper": {
+       "known": [
+        0,
+        8
+       ],
+       "new": [
+        0,
+        8
+       ],
+       "ever": 0,
+       "median_minutes": null
+      }
+     },
+     "seconds": 10
+    }
+   }
+  }
+ ]
+}

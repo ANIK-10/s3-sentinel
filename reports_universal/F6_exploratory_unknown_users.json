@@ -1,0 +1,128 @@
+{
+ "v2": {
+  "dashboard": [
+   0,
+   253
+  ],
+  "ml_train": [
+   24,
+   38
+  ],
+  "mobile_backend": [
+   6,
+   264
+  ],
+  "archiver": [
+   17,
+   30
+  ],
+  "infra": [
+   3,
+   9
+  ],
+  "support": [
+   0,
+   25
+  ],
+  "reports": [
+   0,
+   23
+  ],
+  "nightly_export": [
+   7,
+   9
+  ],
+  "compliance": [
+   14,
+   18
+  ],
+  "dev": [
+   4,
+   15
+  ]
+ },
+ "v1": {
+  "dashboard": [
+   0,
+   253
+  ],
+  "ml_train": [
+   24,
+   38
+  ],
+  "mobile_backend": [
+   26,
+   264
+  ],
+  "archiver": [
+   13,
+   30
+  ],
+  "infra": [
+   0,
+   9
+  ],
+  "support": [
+   0,
+   25
+  ],
+  "reports": [
+   0,
+   23
+  ],
+  "nightly_export": [
+   7,
+   9
+  ],
+  "compliance": [
+   0,
+   18
+  ],
+  "dev": [
+   4,
+   15
+  ]
+ },
+ "old_recipe": {
+  "dashboard": [
+   237,
+   253
+  ],
+  "ml_train": [
+   28,
+   38
+  ],
+  "mobile_backend": [
+   250,
+   264
+  ],
+  "archiver": [
+   30,
+   30
+  ],
+  "infra": [
+   7,
+   9
+  ],
+  "support": [
+   16,
+   25
+  ],
+  "reports": [
+   19,
+   23
+  ],
+  "nightly_export": [
+   9,
+   9
+  ],
+  "compliance": [
+   5,
+   18
+  ],
+  "dev": [
+   6,
+   15
+  ]
+ }
+}

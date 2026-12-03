@@ -1,0 +1,31 @@
+{
+  "datasets": [
+    {
+      "name": "ariel_cloud_log_sampling",
+      "paths": [
+        "raw/base.json",
+        "raw/train_labeled.json"
+      ],
+      "label_field": "should_sample",
+      "attack_field": "attack_name",
+      "benign_only": true,
+      "test_paths": [
+        "raw/merged_cloudtrail.json"
+      ],
+      "split": "blocks"
+    },
+    {
+      "_comment": "flaws.cloud (summitroute): 76,117 unique S3 events (87,991 with duplicates), 2017-2020, 11,944 windows. Object-level data events were never enabled on that trail, so put/get/delete are ZERO in all benign windows. WARNING: that makes the SIMULATED attacks trivially separable (a get+put+delete>0 threshold separates 97.3% of them with zero false positives), so supervised models and OC-SVM score 1.0 here and those numbers are MEANINGLESS. Use this dataset for recon_count / denied_ratio / admin_count on real traffic, and read only the REAL-label table. Training on it also sets anonymous_ok=True, which disables the RULE anonymous critical rule - see docs/DATASETS.md.",
+      "name": "flaws_cloud_recon",
+      "paths": [
+        "raw/flaws/s3_events.json.gz"
+      ],
+      "test_paths": [
+        "raw/honeybucket/events.json"
+      ],
+      "label_field": "label",
+      "attack_field": "attack_name",
+      "split": "blocks"
+    }
+  ]
+}

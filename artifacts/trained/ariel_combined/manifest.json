@@ -1,0 +1,556 @@
+{
+ "anonymous_ok": false,
+ "baselines": {
+  "global": [
+   1.6094379124341003,
+   1.0986122886681098,
+   0.0,
+   0.0,
+   0.33647223662121295,
+   0.4054651081081645,
+   0.0,
+   0.0
+  ],
+  "habits": {
+   "global": {
+    "mad": [
+     0.0,
+     0.0,
+     0.2876820724517808,
+     0.0
+    ],
+    "med": [
+     0.0,
+     0.0,
+     1.0986122886681098,
+     0.6931471805599453
+    ],
+    "mix": [
+     0.592943834796481,
+     0.17855570914483304,
+     0.002582985310674842,
+     3.3869372603741884e-05,
+     0.13873372766877298,
+     0.08714987370663434
+    ],
+    "share": [
+     0.7880844645550528,
+     0.33710407239819007,
+     0.003770739064856712,
+     0.0022624434389140274,
+     0.2737556561085973,
+     0.011312217194570135,
+     0.11236802413273002
+    ]
+   },
+   "principal": {
+    "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": {
+     "mad": [
+      0.0,
+      0.0,
+      0.47000362924573547,
+      0.0
+     ],
+     "med": [
+      0.0,
+      0.0,
+      1.6094379124341003,
+      0.6931471805599453
+     ],
+     "mix": [
+      0.5191891441891442,
+      0.4808108558108557,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "share": [
+      0.924,
+      0.86,
+      0.004,
+      0.004,
+      0.004,
+      0.004,
+      0.004
+     ]
+    },
+    "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": {
+     "mad": [
+      0.0,
+      0.0,
+      0.4054651081081645,
+      0.0
+     ],
+     "med": [
+      0.0,
+      0.0,
+      1.0986122886681098,
+      0.6931471805599453
+     ],
+     "mix": [
+      0.0,
+      0.5050287356321839,
+      0.0,
+      0.0,
+      0.0,
+      0.49497126436781613
+     ],
+     "share": [
+      0.004273504273504274,
+      0.9957264957264957,
+      0.004273504273504274,
+      0.004273504273504274,
+      0.004273504273504274,
+      0.004273504273504274,
+      0.004273504273504274
+     ]
+    },
+    "service:cloudtrail.amazonaws.com": {
+     "mad": [
+      0.0,
+      0.0,
+      0.2876820724517808,
+      0.0
+     ],
+     "med": [
+      0.0,
+      0.0,
+      1.3862943611198906,
+      1.0986122886681098
+     ],
+     "mix": [
+      0.9772648848735807,
+      0.0,
+      0.0,
+      0.0,
+      0.022735115126419483,
+      0.0
+     ],
+     "share": [
+      0.9980314960629921,
+      0.001968503937007874,
+      0.001968503937007874,
+      0.001968503937007874,
+      0.08070866141732283,
+      0.001968503937007874,
+      0.001968503937007874
+     ]
+    },
+    "service:delivery.logs.amazonaws.com": {
+     "mad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "med": [
+      0.0,
+      1.0986122886681098,
+      1.0986122886681098,
+      0.6931471805599453
+     ],
+     "mix": [
+      0.5090702947845804,
+      0.0,
+      0.0,
+      0.0,
+      0.4909297052154195,
+      0.0
+     ],
+     "share": [
+      0.9966216216216216,
+      0.0033783783783783786,
+      0.0033783783783783786,
+      0.0033783783783783786,
+      0.9966216216216216,
+      0.0033783783783783786,
+      0.5033783783783784
+     ]
+    }
+   },
+   "ptype": {}
+  },
+  "hours": {
+   "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    30,
+    28,
+    54,
+    7,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    7,
+    27,
+    25,
+    51,
+    6,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "service:cloudtrail.amazonaws.com": [
+    36,
+    41,
+    37,
+    36,
+    52,
+    45,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4
+   ],
+   "service:delivery.logs.amazonaws.com": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ]
+  },
+  "principal": {
+   "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-AppASGInstanceRole01A78F3E-J9PV1YK3aO3S": [
+    1.7005986908310775,
+    1.0986122886681098,
+    1.0986122886681098,
+    0.0,
+    0.37884285084875824,
+    0.4054651081081645,
+    0.4054651081081645,
+    0.0
+   ],
+   "arn:aws:sts::913103946805:assumed-role/CloudEnvironmentStack-ProcessingLambdaServiceRole1A-YmshN45BBwx8": [
+    1.6094379124341003,
+    0.0,
+    1.0986122886681098,
+    0.0,
+    0.5108256237659905,
+    0.0,
+    0.4054651081081645,
+    0.0
+   ],
+   "service:cloudtrail.amazonaws.com": [
+    1.3862943611198906,
+    1.3862943611198906,
+    0.0,
+    0.0,
+    0.2876820724517808,
+    0.2876820724517808,
+    0.0,
+    0.0
+   ],
+   "service:delivery.logs.amazonaws.com": [
+    1.6094379124341003,
+    1.0986122886681098,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ptype": {}
+ },
+ "contract_version": "1.2",
+ "default_budget_pct": 1.0,
+ "feat_mad": [
+  0.35761653021913065,
+  0.30245946479842595,
+  0.0,
+  0.0,
+  0.0033783783783783994,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.29870917572874756,
+  0.33538312588834895,
+  0.0,
+  0.0,
+  0.37047728409447256,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.5335513051126717,
+  0.0,
+  0.0,
+  0.5,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "feat_med": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0033783783783783994,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.32144429085516696,
+  0.37197388211636234,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6969170954651518,
+  0.0,
+  0.0,
+  0.5,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "features": [
+  "z_total",
+  "z_put",
+  "z_get",
+  "z_delete",
+  "nov_put",
+  "nov_get",
+  "nov_delete",
+  "nov_list",
+  "nov_recon",
+  "nov_admin",
+  "nov_denied",
+  "mix_shift",
+  "mix_shift_vol",
+  "z_list",
+  "z_recon",
+  "z_keys",
+  "z_buckets",
+  "seq_read_write",
+  "seq_read_delete",
+  "seq_look_then_act",
+  "seq_admin_then_act",
+  "pressure_t15",
+  "sse_c_ratio",
+  "denied_ratio",
+  "put_ratio",
+  "get_ratio",
+  "delete_ratio",
+  "recon_ratio"
+ ],
+ "model_sha256": "4e66e9a64ba2c94147b68a1b86ea5b660142fb013da3525a23256518918dd0dd",
+ "model_version": "ariel_combined",
+ "quality": {
+  "active_days": 5,
+  "anonymous_benign_windows": 0,
+  "attack": 16,
+  "bad_records": 0,
+  "benign": 662,
+  "blind_to": [],
+  "clock_stable": true,
+  "counters": {
+   "admin_count": 23,
+   "delete_count": 316,
+   "delete_version_count": 0,
+   "denied_count": 144,
+   "get_count": 1068,
+   "list_count": 18,
+   "put_count": 1892,
+   "recon_count": 458,
+   "sse_c_count": 0,
+   "total": 4070
+  },
+  "deployable": false,
+  "duplicates": 2,
+  "fittable": true,
+  "identity_stable": false,
+  "principals": 10,
+  "ptypes": {
+   "anonymous": 1,
+   "assumedrole": 253,
+   "iamuser": 24,
+   "service": 400
+  },
+  "reasons": [
+   "only 662 normal windows (want 2000+ for stable thresholds)",
+   "only 5 active days (want 14+)",
+   "only 5 of 7 weekdays seen"
+  ],
+  "records": 20711,
+  "role": "normal",
+  "s3_events": 4070,
+  "simulation_valid": true,
+  "trained_by": "training/pipeline.py",
+  "trivially_separable": 0.007,
+  "unreadable_lines": 0,
+  "verdict": "EXPERIMENTAL",
+  "weekdays": 5,
+  "windows": 678
+ },
+ "raw_med": {
+  "bucket_diversity": 0.25,
+  "delete_count": 0.0,
+  "delete_ratio": 0.0,
+  "delete_version_count": 0.0,
+  "denied_count": 0.0,
+  "get_count": 0.0,
+  "get_ratio": 0.0,
+  "key_diversity": 1.0,
+  "list_count": 0.0,
+  "put_count": 2.0,
+  "put_ratio": 0.5,
+  "recon_count": 0.0,
+  "recon_ratio": 0.0,
+  "sse_c_ratio": 0.0,
+  "total": 4.0,
+  "unique_buckets": 1.0,
+  "unique_keys": 2.0
+ },
+ "rule_limits": {
+  "admin_count": 5.0,
+  "delete_count": 217.0,
+  "delete_version_count": 10.0,
+  "get_count": 25.0,
+  "list_count": 25.0,
+  "put_count": 113.0,
+  "recon_count": 36.0,
+  "sse_c_count": 0.0,
+  "total": 223.0
+ },
+ "stage2": {
+  "default_budget_pct": 1.0,
+  "kind": "forest",
+  "max_numpy_vs_sklearn_diff": 4.440892098500626e-16,
+  "n_inputs": 29,
+  "thresholds": {
+   "0.1": 0.9987344874991896,
+   "0.25": 0.9961084689751948,
+   "0.5": 0.996080140363297,
+   "1": 0.9626845885654138,
+   "10": 0.24718784786856268,
+   "2": 0.780111968399922,
+   "3": 0.5043737972736254,
+   "5": 0.4050230524839866
+  },
+  "trained_on": {
+   "attack_windows": 5285,
+   "behaviours": [
+    "bulk_read",
+    "bulk_write",
+    "encrypt_in_place",
+    "bulk_delete",
+    "read_then_delete",
+    "read_write_delete",
+    "look_then_read",
+    "probe",
+    "tamper_then_destroy",
+    "slow_read",
+    "slow_write",
+    "slow_delete"
+   ],
+   "benign_windows": 662,
+   "note": "attacks are SYNTHETIC behaviours carried out by known and new identities at normal times; thresholds from out-of-fold normal windows, including identity dropout",
+   "per_behaviour": 40,
+   "real_attack_rows": 1758,
+   "seed": 7
+  }
+ },
+ "thresholds": {
+  "0.1": 0.6941574626891851,
+  "0.25": 0.6856402665254104,
+  "0.5": 0.662080852469322,
+  "1": 0.6554102760896013,
+  "10": 0.5615385350815947,
+  "2": 0.6114545335758075,
+  "3": 0.6022097321075768,
+  "5": 0.5904103165523136
+ },
+ "training": {
+  "first_window": 1771404660,
+  "last_window": 1777356120,
+  "max_numpy_vs_sklearn_diff": 1.1102230246251565e-16,
+  "numpy": "2.5.5",
+  "principals": 8,
+  "python": "3.13.2",
+  "recipe": "behaviour",
+  "sklearn": "1.9.1",
+  "source": "ariel_combined",
+  "trim": 0.0,
+  "windows": 662
+ }
+}

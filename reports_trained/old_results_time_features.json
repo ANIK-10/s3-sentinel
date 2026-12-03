@@ -1,0 +1,1730 @@
+{
+ "datasets": {
+  "ariel": {
+   "quality": {
+    "role": "normal",
+    "records": 20711,
+    "s3_events": 4070,
+    "duplicates": 2,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 678,
+    "benign": 662,
+    "attack": 16,
+    "principals": 10,
+    "ptypes": {
+     "service": 400,
+     "assumedrole": 253,
+     "iamuser": 24,
+     "anonymous": 1
+    },
+    "active_days": 5,
+    "counters": {
+     "total": 4070,
+     "put_count": 1892,
+     "get_count": 1068,
+     "delete_count": 316,
+     "delete_version_count": 0,
+     "list_count": 18,
+     "recon_count": 458,
+     "admin_count": 23,
+     "sse_c_count": 0,
+     "denied_count": 144
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [],
+    "simulation_valid": true,
+    "trivially_separable": 0.007,
+    "reasons": [
+     "only 662 normal windows (want 2000+ for stable thresholds)",
+     "only 5 active days (want 14+)"
+    ],
+    "fittable": true,
+    "verdict": "EXPERIMENTAL"
+   },
+   "note": ""
+  },
+  "ariel_test": {
+   "quality": {
+    "role": "test",
+    "records": 24087,
+    "s3_events": 8866,
+    "duplicates": 4,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 812,
+    "benign": 772,
+    "attack": 40,
+    "principals": 11,
+    "ptypes": {
+     "assumedrole": 463,
+     "service": 285,
+     "iamuser": 62,
+     "anonymous": 2
+    },
+    "active_days": 3,
+    "counters": {
+     "total": 8866,
+     "put_count": 3600,
+     "get_count": 1793,
+     "delete_count": 2467,
+     "delete_version_count": 0,
+     "list_count": 66,
+     "recon_count": 262,
+     "admin_count": 99,
+     "sse_c_count": 0,
+     "denied_count": 14
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [],
+    "simulation_valid": true,
+    "trivially_separable": 0.007,
+    "reasons": [
+     "held out: never trained on"
+    ],
+    "fittable": true,
+    "verdict": "TEST_ONLY"
+   },
+   "note": ""
+  },
+  "flaws": {
+   "quality": {
+    "role": "normal",
+    "records": 87991,
+    "s3_events": 76117,
+    "duplicates": 11874,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 11944,
+    "benign": 11944,
+    "attack": 0,
+    "principals": 62,
+    "ptypes": {
+     "iamuser": 10525,
+     "assumedrole": 973,
+     "root": 235,
+     "external": 133,
+     "anonymous": 78
+    },
+    "active_days": 1199,
+    "counters": {
+     "total": 76117,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 84,
+     "recon_count": 74361,
+     "admin_count": 1562,
+     "sse_c_count": 0,
+     "denied_count": 26415
+    },
+    "anonymous_benign_windows": 78,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "trivially_separable": 0.967,
+    "reasons": [
+     "normal data never contains get_count, put_count, delete_count (S3 data events off?)",
+     "simulated attacks are trivially separable here: stage 2 and simulated scores are meaningless",
+     "public CTF account: much of the 'normal' traffic is attackers"
+    ],
+    "fittable": true,
+    "verdict": "EXPERIMENTAL"
+   },
+   "note": ""
+  },
+  "honeybucket": {
+   "quality": {
+    "role": "attack",
+    "records": 301,
+    "s3_events": 301,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 294,
+    "benign": 0,
+    "attack": 294,
+    "principals": 8,
+    "ptypes": {
+     "anonymous": 278,
+     "external": 16
+    },
+    "active_days": 218,
+    "counters": {
+     "total": 301,
+     "put_count": 4,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 138,
+     "recon_count": 159,
+     "admin_count": 0,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn"
+    ],
+    "fittable": true,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "ec2_proxy_exfil": {
+   "quality": {
+    "role": "attack",
+    "records": 103,
+    "s3_events": 11,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 5,
+    "benign": 0,
+    "attack": 5,
+    "principals": 1,
+    "ptypes": {
+     "assumedrole": 5
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 11,
+     "put_count": 0,
+     "get_count": 2,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 7,
+     "recon_count": 2,
+     "admin_count": 0,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 5 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_exfil": {
+   "quality": {
+    "role": "attack",
+    "records": 100,
+    "s3_events": 100,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 1,
+    "benign": 0,
+    "attack": 1,
+    "principals": 1,
+    "ptypes": {
+     "iamuser": 1
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 100,
+     "put_count": 0,
+     "get_count": 100,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 0,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 1 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_kms_reencrypt": {
+   "quality": {
+    "role": "attack",
+    "records": 2,
+    "s3_events": 2,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 1,
+    "benign": 0,
+    "attack": 1,
+    "principals": 1,
+    "ptypes": {
+     "iamuser": 1
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 2,
+     "put_count": 2,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 0,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 1 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_bucket_delete": {
+   "quality": {
+    "role": "attack",
+    "records": 8,
+    "s3_events": 4,
+    "duplicates": 4,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 2,
+    "benign": 0,
+    "attack": 2,
+    "principals": 1,
+    "ptypes": {
+     "iamuser": 2
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 4,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 4,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 2 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_datasync_exfil": {
+   "quality": {
+    "role": "attack",
+    "records": 5,
+    "s3_events": 3,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 3,
+    "benign": 0,
+    "attack": 3,
+    "principals": 2,
+    "ptypes": {
+     "other": 2,
+     "assumedrole": 1
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 3,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 1,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 3 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_bucket_versioning": {
+   "quality": {
+    "role": "attack",
+    "records": 2,
+    "s3_events": 1,
+    "duplicates": 1,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 1,
+    "benign": 0,
+    "attack": 1,
+    "principals": 1,
+    "ptypes": {
+     "assumedrole": 1
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 1,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 1,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 1 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_public_bucket": {
+   "quality": {
+    "role": "attack",
+    "records": 9,
+    "s3_events": 9,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 5,
+    "benign": 0,
+    "attack": 5,
+    "principals": 2,
+    "ptypes": {
+     "iamuser": 4,
+     "assumedrole": 1
+    },
+    "active_days": 1,
+    "counters": {
+     "total": 9,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 9,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 5 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_lifecycle": {
+   "quality": {
+    "role": "attack",
+    "records": 5,
+    "s3_events": 5,
+    "duplicates": 0,
+    "unreadable_lines": 0,
+    "bad_records": 0,
+    "windows": 4,
+    "benign": 0,
+    "attack": 4,
+    "principals": 2,
+    "ptypes": {
+     "assumedrole": 3,
+     "iamuser": 1
+    },
+    "active_days": 4,
+    "counters": {
+     "total": 5,
+     "put_count": 0,
+     "get_count": 0,
+     "delete_count": 0,
+     "delete_version_count": 0,
+     "list_count": 0,
+     "recon_count": 0,
+     "admin_count": 5,
+     "sse_c_count": 0,
+     "denied_count": 0
+    },
+    "anonymous_benign_windows": 0,
+    "blind_to": [
+     "get_count",
+     "put_count",
+     "delete_count"
+    ],
+    "simulation_valid": false,
+    "reasons": [
+     "attack-only data: there is no normal behaviour in it to learn",
+     "only 4 windows (a model needs at least 50)"
+    ],
+    "fittable": false,
+    "verdict": "ATTACK_ONLY"
+   },
+   "note": ""
+  },
+  "splunk_snapshot_exfil": {
+   "role": "attack",
+   "error": "no S3 events found (S3 DATA events must be enabled in the trail)"
+  }
+ },
+ "models": {
+  "ariel": {
+   "trained": true,
+   "stage2": "forest",
+   "future_false_alarms": {
+    "false_alarms": 13,
+    "benign": 200,
+    "fpr": 0.065
+   },
+   "pin": "a7512d2bbfb470bdd99c737e3d1ec9f35255bb2433e6c0db4a8b7d759c738965",
+   "real_attack_rows": 0,
+   "features": 47,
+   "anonymous_rule": "ON",
+   "tests": {
+    "ariel_test": {
+     "attacks_caught": 36,
+     "attacks": 40,
+     "recall": 0.9,
+     "recall_ci95": [
+      0.769,
+      0.96
+     ],
+     "false_alarms": 27,
+     "benign": 772,
+     "fpr": 0.035,
+     "precision": 0.571,
+     "rule_hits_on_attacks": 21,
+     "by_attack": {
+      "AnonymousS3Calls": [
+       2,
+       2
+      ],
+      "AnonymousS3PentestWeirdAPIs": [
+       1,
+       1
+      ],
+      "FullPersistenceCreationChain": [
+       1,
+       1
+      ],
+      "MassDeleteMultipleBuckets": [
+       3,
+       3
+      ],
+      "MassDeleteSingleBucket": [
+       2,
+       2
+      ],
+      "MassGetMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassGetSingleBucket": [
+       2,
+       2
+      ],
+      "MassPutMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassPutSingleBucket": [
+       3,
+       5
+      ]
+     }
+    }
+   },
+   "attack_sources": {
+    "honeybucket": {
+     "attacks_caught": 279,
+     "attacks": 294,
+     "recall": 0.949,
+     "recall_ci95": [
+      0.918,
+      0.969
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 278,
+     "by_attack": {
+      "honeybucket": [
+       279,
+       294
+      ]
+     }
+    },
+    "ec2_proxy_exfil": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "ec2_proxy_exfil": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_exfil": {
+     "attacks_caught": 1,
+     "attacks": 1,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 1,
+     "by_attack": {
+      "splunk_exfil": [
+       1,
+       1
+      ]
+     }
+    },
+    "splunk_kms_reencrypt": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_kms_reencrypt": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_bucket_delete": {
+     "attacks_caught": 0,
+     "attacks": 2,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_delete": [
+       0,
+       2
+      ]
+     }
+    },
+    "splunk_datasync_exfil": {
+     "attacks_caught": 0,
+     "attacks": 3,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_datasync_exfil": [
+       0,
+       3
+      ]
+     }
+    },
+    "splunk_bucket_versioning": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_versioning": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_public_bucket": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_public_bucket": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_lifecycle": {
+     "attacks_caught": 0,
+     "attacks": 4,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_lifecycle": [
+       0,
+       4
+      ]
+     }
+    }
+   }
+  },
+  "ariel_combined": {
+   "trained": true,
+   "stage2": "forest",
+   "future_false_alarms": {
+    "false_alarms": 13,
+    "benign": 200,
+    "fpr": 0.065
+   },
+   "leave_one_source_out": {
+    "honeybucket": {
+     "attacks_caught": 279,
+     "attacks": 294,
+     "recall": 0.949,
+     "recall_ci95": [
+      0.918,
+      0.969
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 278,
+     "by_attack": {
+      "honeybucket": [
+       279,
+       294
+      ]
+     }
+    },
+    "ec2_proxy_exfil": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "ec2_proxy_exfil": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_exfil": {
+     "attacks_caught": 1,
+     "attacks": 1,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 1,
+     "by_attack": {
+      "splunk_exfil": [
+       1,
+       1
+      ]
+     }
+    },
+    "splunk_kms_reencrypt": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_kms_reencrypt": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_bucket_delete": {
+     "attacks_caught": 0,
+     "attacks": 2,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_delete": [
+       0,
+       2
+      ]
+     }
+    },
+    "splunk_datasync_exfil": {
+     "attacks_caught": 0,
+     "attacks": 3,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_datasync_exfil": [
+       0,
+       3
+      ]
+     }
+    },
+    "splunk_bucket_versioning": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_versioning": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_public_bucket": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_public_bucket": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_lifecycle": {
+     "attacks_caught": 0,
+     "attacks": 4,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_lifecycle": [
+       0,
+       4
+      ]
+     }
+    }
+   },
+   "pin": "f92644cb12e7df0de0b2f35c56435fe1891651b684bbcb6bab0896932edb1aff",
+   "real_attack_rows": 140,
+   "features": 47,
+   "anonymous_rule": "ON",
+   "tests": {
+    "ariel_test": {
+     "attacks_caught": 36,
+     "attacks": 40,
+     "recall": 0.9,
+     "recall_ci95": [
+      0.769,
+      0.96
+     ],
+     "false_alarms": 27,
+     "benign": 772,
+     "fpr": 0.035,
+     "precision": 0.571,
+     "rule_hits_on_attacks": 21,
+     "by_attack": {
+      "AnonymousS3Calls": [
+       2,
+       2
+      ],
+      "AnonymousS3PentestWeirdAPIs": [
+       1,
+       1
+      ],
+      "FullPersistenceCreationChain": [
+       1,
+       1
+      ],
+      "MassDeleteMultipleBuckets": [
+       3,
+       3
+      ],
+      "MassDeleteSingleBucket": [
+       2,
+       2
+      ],
+      "MassGetMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassGetSingleBucket": [
+       2,
+       2
+      ],
+      "MassPutMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassPutSingleBucket": [
+       3,
+       5
+      ]
+     }
+    }
+   }
+  },
+  "flaws": {
+   "trained": true,
+   "stage2": "none",
+   "future_false_alarms": {
+    "false_alarms": 79,
+    "benign": 3583,
+    "fpr": 0.022
+   },
+   "pin": "04583b751b379088e4783777df3329721ae4e36a846f795baab413413d90d3cf",
+   "real_attack_rows": 0,
+   "features": 47,
+   "anonymous_rule": "ON",
+   "tests": {
+    "ariel_test": {
+     "attacks_caught": 9,
+     "attacks": 40,
+     "recall": 0.225,
+     "recall_ci95": [
+      0.123,
+      0.375
+     ],
+     "false_alarms": 23,
+     "benign": 772,
+     "fpr": 0.0298,
+     "precision": 0.281,
+     "rule_hits_on_attacks": 33,
+     "by_attack": {
+      "AnonymousS3Calls": [
+       2,
+       2
+      ],
+      "AnonymousS3PentestWeirdAPIs": [
+       1,
+       1
+      ],
+      "FullPersistenceCreationChain": [
+       0,
+       1
+      ],
+      "MassDeleteMultipleBuckets": [
+       1,
+       3
+      ],
+      "MassDeleteSingleBucket": [
+       1,
+       2
+      ],
+      "MassGetMultipleBuckets": [
+       1,
+       12
+      ],
+      "MassGetSingleBucket": [
+       1,
+       2
+      ],
+      "MassPutMultipleBuckets": [
+       2,
+       12
+      ],
+      "MassPutSingleBucket": [
+       0,
+       5
+      ]
+     }
+    }
+   },
+   "attack_sources": {
+    "honeybucket": {
+     "attacks_caught": 278,
+     "attacks": 294,
+     "recall": 0.946,
+     "recall_ci95": [
+      0.913,
+      0.966
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 278,
+     "by_attack": {
+      "honeybucket": [
+       278,
+       294
+      ]
+     }
+    },
+    "ec2_proxy_exfil": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "ec2_proxy_exfil": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_exfil": {
+     "attacks_caught": 1,
+     "attacks": 1,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 1,
+     "by_attack": {
+      "splunk_exfil": [
+       1,
+       1
+      ]
+     }
+    },
+    "splunk_kms_reencrypt": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_kms_reencrypt": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_bucket_delete": {
+     "attacks_caught": 0,
+     "attacks": 2,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_delete": [
+       0,
+       2
+      ]
+     }
+    },
+    "splunk_datasync_exfil": {
+     "attacks_caught": 0,
+     "attacks": 3,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_datasync_exfil": [
+       0,
+       3
+      ]
+     }
+    },
+    "splunk_bucket_versioning": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_versioning": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_public_bucket": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_public_bucket": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_lifecycle": {
+     "attacks_caught": 0,
+     "attacks": 4,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_lifecycle": [
+       0,
+       4
+      ]
+     }
+    }
+   }
+  },
+  "honeybucket": {
+   "trained": true,
+   "stage2": "none",
+   "pin": "4fb22abfacb912f109e0f41c3449d00e906db898903d8e5259d6a2e3a3c333c4",
+   "real_attack_rows": 0,
+   "features": 47,
+   "anonymous_rule": "ON",
+   "tests": {
+    "ariel_test": {
+     "attacks_caught": 35,
+     "attacks": 40,
+     "recall": 0.875,
+     "recall_ci95": [
+      0.739,
+      0.945
+     ],
+     "false_alarms": 736,
+     "benign": 772,
+     "fpr": 0.9534,
+     "precision": 0.045,
+     "rule_hits_on_attacks": 34,
+     "by_attack": {
+      "AnonymousS3Calls": [
+       2,
+       2
+      ],
+      "AnonymousS3PentestWeirdAPIs": [
+       1,
+       1
+      ],
+      "FullPersistenceCreationChain": [
+       0,
+       1
+      ],
+      "MassDeleteMultipleBuckets": [
+       3,
+       3
+      ],
+      "MassDeleteSingleBucket": [
+       2,
+       2
+      ],
+      "MassGetMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassGetSingleBucket": [
+       2,
+       2
+      ],
+      "MassPutMultipleBuckets": [
+       11,
+       12
+      ],
+      "MassPutSingleBucket": [
+       3,
+       5
+      ]
+     }
+    }
+   },
+   "attack_sources": {
+    "ec2_proxy_exfil": {
+     "attacks_caught": 2,
+     "attacks": 5,
+     "recall": 0.4,
+     "recall_ci95": [
+      0.118,
+      0.769
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "ec2_proxy_exfil": [
+       2,
+       5
+      ]
+     }
+    },
+    "splunk_exfil": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 1,
+     "by_attack": {
+      "splunk_exfil": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_kms_reencrypt": {
+     "attacks_caught": 1,
+     "attacks": 1,
+     "recall": 1.0,
+     "recall_ci95": [
+      0.207,
+      1.0
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_kms_reencrypt": [
+       1,
+       1
+      ]
+     }
+    },
+    "splunk_bucket_delete": {
+     "attacks_caught": 0,
+     "attacks": 2,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.658
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_delete": [
+       0,
+       2
+      ]
+     }
+    },
+    "splunk_datasync_exfil": {
+     "attacks_caught": 0,
+     "attacks": 3,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.562
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_datasync_exfil": [
+       0,
+       3
+      ]
+     }
+    },
+    "splunk_bucket_versioning": {
+     "attacks_caught": 0,
+     "attacks": 1,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.793
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_bucket_versioning": [
+       0,
+       1
+      ]
+     }
+    },
+    "splunk_public_bucket": {
+     "attacks_caught": 0,
+     "attacks": 5,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.434
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_public_bucket": [
+       0,
+       5
+      ]
+     }
+    },
+    "splunk_lifecycle": {
+     "attacks_caught": 0,
+     "attacks": 4,
+     "recall": 0.0,
+     "recall_ci95": [
+      0.0,
+      0.49
+     ],
+     "false_alarms": 0,
+     "benign": 0,
+     "fpr": null,
+     "precision": null,
+     "rule_hits_on_attacks": 0,
+     "by_attack": {
+      "splunk_lifecycle": [
+       0,
+       4
+      ]
+     }
+    }
+   }
+  },
+  "ec2_proxy_exfil": {
+   "trained": false,
+   "why": "5 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_exfil": {
+   "trained": false,
+   "why": "1 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_kms_reencrypt": {
+   "trained": false,
+   "why": "1 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_bucket_delete": {
+   "trained": false,
+   "why": "2 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_datasync_exfil": {
+   "trained": false,
+   "why": "3 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_bucket_versioning": {
+   "trained": false,
+   "why": "1 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_public_bucket": {
+   "trained": false,
+   "why": "5 windows; at least 50 are needed to fit a model"
+  },
+  "splunk_lifecycle": {
+   "trained": false,
+   "why": "4 windows; at least 50 are needed to fit a model"
+  }
+ },
+ "tests": [
+  "ariel_test"
+ ],
+ "attack_sources": [
+  "honeybucket",
+  "ec2_proxy_exfil",
+  "splunk_exfil",
+  "splunk_kms_reencrypt",
+  "splunk_bucket_delete",
+  "splunk_datasync_exfil",
+  "splunk_bucket_versioning",
+  "splunk_public_bucket",
+  "splunk_lifecycle"
+ ],
+ "ablation": [
+  {
+   "features": "contract_1.1",
+   "stage2": "none",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.035,
+   "future_fpr_mean": 0.05
+  },
+  {
+   "features": "contract_1.1",
+   "stage2": "logistic",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.908,
+   "recall_min": 0.9,
+   "recall_max": 0.925,
+   "fpr_mean": 0.1576,
+   "future_fpr_mean": 0.0583
+  },
+  {
+   "features": "contract_1.1",
+   "stage2": "logistic",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.908,
+   "recall_min": 0.9,
+   "recall_max": 0.925,
+   "fpr_mean": 0.1019,
+   "future_fpr_mean": 0.06
+  },
+  {
+   "features": "contract_1.1",
+   "stage2": "forest",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0384,
+   "future_fpr_mean": 0.055
+  },
+  {
+   "features": "contract_1.1",
+   "stage2": "forest",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0359,
+   "future_fpr_mean": 0.055
+  },
+  {
+   "features": "no_time",
+   "stage2": "none",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.45,
+   "recall_min": 0.45,
+   "recall_max": 0.45,
+   "fpr_mean": 0.0311,
+   "future_fpr_mean": 0.045
+  },
+  {
+   "features": "no_time",
+   "stage2": "logistic",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.45,
+   "recall_min": 0.45,
+   "recall_max": 0.45,
+   "fpr_mean": 0.032,
+   "future_fpr_mean": 0.2717
+  },
+  {
+   "features": "no_time",
+   "stage2": "logistic",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.45,
+   "recall_min": 0.45,
+   "recall_max": 0.45,
+   "fpr_mean": 0.032,
+   "future_fpr_mean": 0.3333
+  },
+  {
+   "features": "no_time",
+   "stage2": "forest",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.45,
+   "recall_min": 0.45,
+   "recall_max": 0.45,
+   "fpr_mean": 0.0328,
+   "future_fpr_mean": 0.075
+  },
+  {
+   "features": "no_time",
+   "stage2": "forest",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.45,
+   "recall_min": 0.45,
+   "recall_max": 0.45,
+   "fpr_mean": 0.032,
+   "future_fpr_mean": 0.0617
+  },
+  {
+   "features": "contract_1.0",
+   "stage2": "none",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0337,
+   "future_fpr_mean": 0.055
+  },
+  {
+   "features": "contract_1.0",
+   "stage2": "logistic",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0337,
+   "future_fpr_mean": 0.135
+  },
+  {
+   "features": "contract_1.0",
+   "stage2": "logistic",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0337,
+   "future_fpr_mean": 0.1417
+  },
+  {
+   "features": "contract_1.0",
+   "stage2": "forest",
+   "real_attacks": false,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0346,
+   "future_fpr_mean": 0.0583
+  },
+  {
+   "features": "contract_1.0",
+   "stage2": "forest",
+   "real_attacks": true,
+   "test": "ariel_test",
+   "recall_mean": 0.9,
+   "recall_min": 0.9,
+   "recall_max": 0.9,
+   "fpr_mean": 0.0341,
+   "future_fpr_mean": 0.0567
+  }
+ ]
+}

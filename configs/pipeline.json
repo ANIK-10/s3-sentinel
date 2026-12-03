@@ -1,0 +1,105 @@
+{
+ "datasets": [
+  {
+   "name": "ariel",
+   "role": "normal",
+   "paths": [
+    "raw/base.json",
+    "raw/train_labeled.json"
+   ],
+   "label_field": "should_sample",
+   "attack_field": "attack_name",
+   "combined": true,
+   "ablate": true
+  },
+  {
+   "name": "ariel_test",
+   "role": "test",
+   "paths": [
+    "raw/merged_cloudtrail.json"
+   ],
+   "label_field": "should_sample",
+   "attack_field": "attack_name"
+  },
+  {
+   "name": "flaws",
+   "role": "normal",
+   "paths": [
+    "raw/flaws"
+   ],
+   "trim": 0.01,
+   "stage2": "none",
+   "contaminated": "public CTF account: much of the 'normal' traffic is attackers"
+  },
+  {
+   "name": "honeybucket",
+   "role": "attack",
+   "paths": [
+    "raw/honeybucket/events.json"
+   ]
+  },
+  {
+   "name": "ec2_proxy_exfil",
+   "role": "attack",
+   "paths": [
+    "raw/ec2_proxy_exfil"
+   ]
+  },
+  {
+   "name": "splunk_exfil",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_exfil"
+   ]
+  },
+  {
+   "name": "splunk_kms_reencrypt",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_kms_reencrypt"
+   ]
+  },
+  {
+   "name": "splunk_bucket_delete",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_bucket_delete"
+   ]
+  },
+  {
+   "name": "splunk_datasync_exfil",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_datasync_exfil"
+   ]
+  },
+  {
+   "name": "splunk_bucket_versioning",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_bucket_versioning"
+   ]
+  },
+  {
+   "name": "splunk_public_bucket",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_public_bucket"
+   ]
+  },
+  {
+   "name": "splunk_lifecycle",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_lifecycle"
+   ]
+  },
+  {
+   "name": "splunk_snapshot_exfil",
+   "role": "attack",
+   "paths": [
+    "raw/splunk_snapshot_exfil"
+   ]
+  }
+ ]
+}

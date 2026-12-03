@@ -1,0 +1,18 @@
+{
+  "datasets": [
+    {
+      "name": "ariel_cloud_log_sampling",
+      "paths": [
+        "raw/base.json",
+        "raw/train_labeled.json"
+      ],
+      "label_field": "should_sample",
+      "attack_field": "attack_name",
+      "benign_only": true,
+      "test_paths": [
+        "raw/merged_cloudtrail.json"
+      ],
+      "split": "blocks"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Git stores and checks out every file byte for byte, on every computer: models are pinned by SHA-256 (manifest.json) and
+# reports_universal/FROZEN*.txt and F*_data_sha256.txt fingerprint files, so git must never change line endings.
+# Shell scripts are the exception: always LF, or they do not run on Linux.
+* -text
+*.sh text eol=lf

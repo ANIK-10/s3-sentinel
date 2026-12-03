@@ -1,0 +1,30 @@
+{
+ "s3_events": 22,
+ "windows": 6,
+ "universal_v3": {
+  "attack_windows": 2,
+  "attack_flagged": 0,
+  "attack_by_model": 0,
+  "attack_by_rule": 0,
+  "other_windows": 4,
+  "other_flagged": 4,
+  "other_by_rule": 4,
+  "ptypes": {
+   "anonymous": 4,
+   "assumedrole": 2
+  }
+ },
+ "universal_v2": {
+  "attack_windows": 2,
+  "attack_flagged": 0,
+  "attack_by_model": 0,
+  "attack_by_rule": 0,
+  "other_windows": 4,
+  "other_flagged": 4,
+  "other_by_rule": 4,
+  "ptypes": {
+   "anonymous": 4,
+   "assumedrole": 2
+  }
+ }
+}

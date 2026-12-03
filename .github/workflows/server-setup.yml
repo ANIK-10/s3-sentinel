@@ -1,0 +1,67 @@
+# Checks the shared-server scripts on a fresh Ubuntu 24.04 machine: setup, adding a friend (who then logs in over SSH with their key),
+# the friend's working copy using the shared datasets, and the console starting on Linux. Runs only when those files change.
+name: server setup
+on:
+  push:
+    branches: [main]
+    paths: ["scripts/*.sh", "start_console.sh", "webapp/**", "requirements-*.txt", ".github/workflows/server-setup.yml"]
+  pull_request:
+    paths: ["scripts/*.sh", "start_console.sh", "webapp/**", "requirements-*.txt", ".github/workflows/server-setup.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up the server
+        run: |
+          sudo ./scripts/setup_server.sh
+          test "$(stat -c %a:%G /srv/s3sentinel/data)" = "3775:s3sentinel"
+      - name: Refuse bad input
+        run: |
+          ssh-keygen -q -t ed25519 -N "" -C "friend-laptop" -f "$RUNNER_TEMP/friend"
+          if sudo ./scripts/add_friend.sh "Bad Name" "$(cat "$RUNNER_TEMP/friend.pub")"; then exit 1; fi
+          if sudo ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend")"; then exit 1; fi    # the private key: refused
+          if ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend.pub")"; then exit 1; fi     # without sudo: refused
+      - name: Add a friend, who logs in with their key
+        run: |
+          sudo ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend.pub")"
+          sudo ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend.pub")"                    # again: the key is not added twice
+          test "$(sudo wc -l < /home/friend/.ssh/authorized_keys)" = 1
+          sudo apt-get install -y -q openssh-server
+          sudo systemctl start ssh
+          ssh -i "$RUNNER_TEMP/friend" -o BatchMode=yes -o StrictHostKeyChecking=accept-new friend@127.0.0.1 'id -nG' | grep -qw s3sentinel
+          if ssh -i "$RUNNER_TEMP/friend" -o BatchMode=yes friend@127.0.0.1 'sudo -n true'; then exit 1; fi   # no sudo for friends
+      - name: Shared datasets - anyone can add, only the owner can delete
+        run: |
+          sudo useradd -m other && sudo usermod -aG s3sentinel other
+          echo '{"probe": 1}' | sudo -u friend tee /srv/s3sentinel/data/probe.json > /dev/null
+          sudo -u other cat /srv/s3sentinel/data/probe.json
+          if sudo -u other rm -f /srv/s3sentinel/data/probe.json; then exit 1; fi
+          test -f /srv/s3sentinel/data/probe.json
+      - name: The friend sets up a working copy
+        run: |
+          sudo cp -r "$GITHUB_WORKSPACE" /home/friend/s3-sentinel
+          sudo chown -R friend:friend /home/friend/s3-sentinel
+          sudo -u friend -H /home/friend/s3-sentinel/scripts/setup_dev.sh
+          sudo -u friend test -L /home/friend/s3-sentinel/raw
+          sudo -u friend cat /home/friend/s3-sentinel/raw/probe.json
+      - name: The console starts on Linux and says plainly when Tailscale is missing
+        run: |
+          sudo -u friend -H bash -c 'cd ~/s3-sentinel && ./start_console.sh --port 8799 > /tmp/console.log 2>&1 &'
+          for i in $(seq 90); do curl -fsS --max-time 60 http://127.0.0.1:8799/api/status -o /tmp/status.json && break; sleep 1; done
+          python3 - <<'EOF'
+          import json
+          s = json.load(open("/tmp/status.json"))
+          assert s["access"]["mode"] == "local" and s["trash"] == "the webapp/deleted_reports folder", s["access"]
+          assert [m["key"] for m in s["models"] if m["recommended"]] == ["universal_v2"]
+          print("console ok:", len(s["models"]), "models,", len(s["reports"]), "reports")
+          EOF
+          if sudo -u friend -H bash -c 'cd ~/s3-sentinel && ./start_console.sh --tailscale' 2> /tmp/ts.txt; then exit 1; fi
+          grep -q "Tailscale is not connected" /tmp/ts.txt
+      - name: Console log
+        if: always()
+        run: cat /tmp/console.log || true

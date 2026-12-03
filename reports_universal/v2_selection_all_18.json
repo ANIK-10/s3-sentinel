@@ -1,0 +1,3116 @@
+{
+ "q0.5 al0.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.024886877828054297,
+   "cold": 0.19583333333333333,
+   "after40": 0.34673366834170855,
+   "test": 0.21505376344086022,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.010487459053626845
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.8281088946825926,
+   "lab": 0.9365,
+   "lab_new": 0.9048,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.10138683118861193,
+  "DET": 0.8248506213182923,
+  "user1": 26,
+  "test_fp": 186,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    32,
+    36
+   ],
+   "cp_recursive": [
+    27,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    33,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    22,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    6,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.8484848484848485
+ },
+ "q0.5 al0.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.02262443438914027,
+   "cold": 0.11666666666666667,
+   "after40": 0.2663316582914573,
+   "test": 0.11559139784946236,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.007770743775398454
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7720851270235858,
+   "lab": 0.918,
+   "lab_new": 0.8095,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.06838555606042965,
+  "DET": 0.8005900830812914,
+  "user1": 26,
+  "test_fp": 112,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    31,
+    36
+   ],
+   "cp_recursive": [
+    22,
+    36
+   ],
+   "enumerate": [
+    35,
+    36
+   ],
+   "fast_threads": [
+    31,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    21,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    23,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    4,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.7755102040816326
+ },
+ "q0.5 al0.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.02262443438914027,
+   "cold": 0.07083333333333333,
+   "after40": 0.1708542713567839,
+   "test": 0.0739247311827957,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.006005009468494469
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.717455890377736,
+   "lab": 0.8862,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.04529266590523249,
+  "DET": 0.78711447784617,
+  "user1": 26,
+  "test_fp": 81,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    30,
+    36
+   ],
+   "cp_recursive": [
+    21,
+    36
+   ],
+   "enumerate": [
+    33,
+    36
+   ],
+   "fast_threads": [
+    29,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    33,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    18,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    22,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.6836734693877551
+ },
+ "q0.5 al2.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.25565610859728505,
+   "cold": 0.425,
+   "after40": 0.22613065326633167,
+   "test": 0.3293010752688172,
+   "bots": 0.0196078431372549,
+   "lab": 0.0,
+   "virtual": 0.01006476165598064
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.925,
+   "virtual": 0.8971684957254593,
+   "lab": 0.9577,
+   "lab_new": 0.9286,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.1604824986796227,
+  "DET": 0.8447162786101305,
+  "user1": 26,
+  "test_fp": 271,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    31,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    36,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    18,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    36,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    9,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.9848484848484849
+ },
+ "q0.5 al2.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.19683257918552036,
+   "cold": 0.38333333333333336,
+   "after40": 0.135678391959799,
+   "test": 0.3172043010752688,
+   "bots": 0.0196078431372549,
+   "lab": 0.0,
+   "virtual": 0.007221288071905564
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.925,
+   "virtual": 0.8666707087855454,
+   "lab": 0.9259,
+   "lab_new": 0.9286,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.13474716053429928,
+  "DET": 0.8358165947615713,
+  "user1": 26,
+  "test_fp": 262,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    32,
+    36
+   ],
+   "cp_recursive": [
+    30,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    35,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    15,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    32,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    9,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.9727891156462585
+ },
+ "q0.5 al2.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.04751131221719457,
+   "cold": 0.26666666666666666,
+   "after40": 0.05527638190954774,
+   "test": 0.25806451612903225,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.004676109201472396
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7834839022615655,
+   "lab": 0.8386,
+   "lab_new": 0.9286,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.08128681670440323,
+  "DET": 0.8078899081152885,
+  "user1": 26,
+  "test_fp": 218,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    31,
+    36
+   ],
+   "cp_recursive": [
+    29,
+    36
+   ],
+   "enumerate": [
+    23,
+    36
+   ],
+   "fast_threads": [
+    31,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    32,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    10,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    28,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    9,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.9267161410018553
+ },
+ "q0.7 al0.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.15577889447236182,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.0133326934403645
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.797065421694052,
+   "lab": 0.9577,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.02612715154947127,
+  "DET": 0.8087015537485007,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0004,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    1,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    26,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    15,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.6388373531230674
+ },
+ "q0.7 al0.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.06030150753768844,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.007404532786279973
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7397683865882496,
+   "lab": 0.9392,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.013451458100876532,
+  "DET": 0.7978734058762432,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0004,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    1,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    32,
+    36
+   ],
+   "cp_recursive": [
+    23,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    13,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.5813234384662956
+ },
+ "q0.7 al0.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.010050251256281407,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.00460071917182427
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.6733159522221549,
+   "lab": 0.9021,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.00680707436389369,
+  "DET": 0.7830802009668013,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    30,
+    36
+   ],
+   "cp_recursive": [
+    22,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    32,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    10,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    26,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.4836116264687693
+ },
+ "q0.7 al2.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.05527638190954774,
+   "test": 0.0013440860215053765,
+   "bots": 0.0196078431372549,
+   "lab": 0.0003,
+   "virtual": 0.010231500001678337
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.8189534954223003,
+   "lab": 0.9603,
+   "lab_new": 0.9286,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.0156526686914406,
+  "DET": 0.8303427071382508,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0015,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    4,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    35,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    36,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    15,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    36,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    9,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.7056277056277056
+ },
+ "q0.7 al2.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.035175879396984924,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.006047474958615962
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7941550961013764,
+   "lab": 0.9471,
+   "lab_new": 0.9048,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.010141122354830591,
+  "DET": 0.8215143643781185,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0008,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    2,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    30,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    36,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    12,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    36,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    6,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.6805813234384663
+ },
+ "q0.7 al2.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.0,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.0032106683878454557
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7617777238828594,
+   "lab": 0.9312,
+   "lab_new": 0.881,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.0053895366088611615,
+  "DET": 0.8112175969183305,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0004,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    1,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    32,
+    36
+   ],
+   "cp_recursive": [
+    26,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    36,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    11,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    35,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    3,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    9,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    9,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.6620284477427335
+ },
+ "q0.85 al0.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.18592964824120603,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.0117907825533096
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7305523555447766,
+   "lab": 0.9497,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.029703256909694935,
+  "DET": 0.7980568300128901,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0004,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    1,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    26,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    12,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.383426097711812
+ },
+ "q0.85 al0.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.12060301507537688,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.005430666094125151
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.6928393864063542,
+   "lab": 0.9471,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.020729913206568234,
+  "DET": 0.7922978344216869,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    25,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    12,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.32560296846011133
+ },
+ "q0.85 al0.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.04522613065326633,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0,
+   "virtual": 0.0035286803814486563
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.6283878008852241,
+   "lab": 0.8995,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.011070054439719854,
+  "DET": 0.7762904650615254,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    0,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    32,
+    36
+   ],
+   "cp_recursive": [
+    22,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    32,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    5,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    28,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.2541743970315399
+ },
+ "q0.85 al2.0 b1.0": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.04522613065326633,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0003,
+   "virtual": 0.01092649473562035
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7397683865882496,
+   "lab": 0.9471,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.012032281233991315,
+  "DET": 0.7990019773048147,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0019,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    5,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    34,
+    36
+   ],
+   "cp_recursive": [
+    26,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    11,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    36,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.4390847247990105
+ },
+ "q0.85 al2.0 b0.5": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.0,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0003,
+   "virtual": 0.005789438832003568
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.7161826229309404,
+   "lab": 0.9365,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.005736882914380926,
+  "DET": 0.794118296782342,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0015,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    4,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    33,
+    36
+   ],
+   "cp_recursive": [
+    25,
+    36
+   ],
+   "enumerate": [
+    36,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    36,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    36,
+    36
+   ],
+   "slow_drip": [
+    10,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.41249226963512675
+ },
+ "q0.85 al2.0 b0.25": {
+  "fa": {
+   "ariel": 0.01809954751131222,
+   "ariel_new": 0.020361990950226245,
+   "cold": 0.0,
+   "after40": 0.0,
+   "test": 0.0013440860215053765,
+   "bots": 0.0,
+   "lab": 0.0001,
+   "virtual": 0.003163980972538985
+  },
+  "det": {
+   "ariel": 0.875,
+   "ariel_new": 0.875,
+   "test": 0.9,
+   "virtual": 0.6781664948766143,
+   "lab": 0.9101,
+   "lab_new": 0.8016,
+   "small": 0.45454545454545453
+  },
+  "FA": 0.005383700681947853,
+  "DET": 0.7849159927745812,
+  "user1": 26,
+  "test_fp": 27,
+  "lab_pooled": 0.0004,
+  "lab_user": {
+   "admin": [
+    0,
+    6
+   ],
+   "analyst": [
+    0,
+    40
+   ],
+   "backup": [
+    0,
+    3
+   ],
+   "cleanup": [
+    0,
+    14
+   ],
+   "deploy": [
+    0,
+    9
+   ],
+   "etl": [
+    0,
+    132
+   ],
+   "webapp": [
+    1,
+    2567
+   ]
+  },
+  "lab_attack": {
+   "copy_out": [
+    33,
+    36
+   ],
+   "cp_recursive": [
+    24,
+    36
+   ],
+   "enumerate": [
+    35,
+    36
+   ],
+   "fast_threads": [
+    34,
+    36
+   ],
+   "lifecycle_nuke": [
+    36,
+    36
+   ],
+   "mv_bucket": [
+    34,
+    36
+   ],
+   "policy_backdoor": [
+    36,
+    36
+   ],
+   "ransom_classic": [
+    36,
+    36
+   ],
+   "rm_recursive": [
+    35,
+    36
+   ],
+   "slow_drip": [
+    5,
+    36
+   ],
+   "ssec_inplace": [
+    36,
+    36
+   ],
+   "suspend_then_delete": [
+    36,
+    36
+   ],
+   "sync_down": [
+    30,
+    36
+   ],
+   "version_wipe": [
+    35,
+    36
+   ]
+  },
+  "lab_attack_new": {
+   "copy_out": [
+    9,
+    9
+   ],
+   "cp_recursive": [
+    1,
+    9
+   ],
+   "enumerate": [
+    9,
+    9
+   ],
+   "fast_threads": [
+    7,
+    9
+   ],
+   "lifecycle_nuke": [
+    9,
+    9
+   ],
+   "mv_bucket": [
+    9,
+    9
+   ],
+   "policy_backdoor": [
+    9,
+    9
+   ],
+   "ransom_classic": [
+    9,
+    9
+   ],
+   "rm_recursive": [
+    9,
+    9
+   ],
+   "slow_drip": [
+    0,
+    9
+   ],
+   "ssec_inplace": [
+    9,
+    9
+   ],
+   "suspend_then_delete": [
+    9,
+    9
+   ],
+   "sync_down": [
+    3,
+    9
+   ],
+   "version_wipe": [
+    9,
+    9
+   ]
+  },
+  "virtual_new": 0.3722943722943723
+ }
+}

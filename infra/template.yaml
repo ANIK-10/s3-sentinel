@@ -1,0 +1,124 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: S3 Sentinel - blue boxes only (model bucket, ML Scoring Lambda, Risk Decision). Reuses your existing DynamoDB table and SNS topic.
+
+Parameters:
+  ActivityTableName: {Type: String, Description: "Existing DynamoDB activity-window table (PK principal S, SK window_start N)"}
+  ActivityTableWindowIndex: {Type: String, Default: by_window, Description: "GSI: PK win (S), SK principal (S)"}
+  AlertTopicArn: {Type: String, Description: "Existing SNS topic for security alerts"}
+  ModelVersion: {Type: String, Description: "Folder under models/ in the model bucket, e.g. v1"}
+  ExpectedManifestSha256: {Type: String, AllowedPattern: '[0-9a-f]{64}', Description: "Printed by training; Lambda refuses any other manifest"}
+  BudgetPct: {Type: String, Default: 'model', AllowedValues: ['model', '0.1', '0.25', '0.5', '1', '2', '3', '5', '10']}
+  SettleSeconds: {Type: Number, Default: 120, Description: "Wait this long after a window closes for late CloudTrail events. MEASURE your delivery delay and tune."}
+  TrainerPrincipalArn: {Type: String, Default: '', Description: "IAM role/user allowed to upload models (everyone else is denied writes). Leave empty only for dev."}
+
+Conditions:
+  LockWrites: !Not [!Equals [!Ref TrainerPrincipalArn, '']]
+
+Resources:
+  ModelBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      VersioningConfiguration: {Status: Enabled}
+      BucketEncryption:
+        ServerSideEncryptionConfiguration: [{ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}}]
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      OwnershipControls: {Rules: [{ObjectOwnership: BucketOwnerEnforced}]}
+
+  ModelBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ModelBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt ModelBucket.Arn, !Sub '${ModelBucket.Arn}/*']
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+          - !If
+            - LockWrites
+            - Sid: OnlyTrainerMayWriteModels
+              Effect: Deny
+              Principal: '*'
+              Action: ['s3:PutObject', 's3:DeleteObject', 's3:DeleteObjectVersion']
+              Resource: !Sub '${ModelBucket.Arn}/models/*'
+              Condition: {ArnNotEquals: {'aws:PrincipalArn': !Ref TrainerPrincipalArn}}
+            - !Ref AWS::NoValue
+
+  ScoringLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-ml-scoring', RetentionInDays: 30}
+
+  MlScoringFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-ml-scoring'
+      CodeUri: ../build/lambda/
+      Handler: lambda_fn.ml_scoring_handler.lambda_handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 256
+      Timeout: 60
+      ReservedConcurrentExecutions: 1          # one scorer at a time => no duplicate alerts
+      LoggingConfig: {LogGroup: !Ref ScoringLogGroup}
+      Environment:
+        Variables:
+          MODEL_BUCKET: !Ref ModelBucket
+          MODEL_PREFIX: models
+          MODEL_VERSION: !Ref ModelVersion
+          EXPECTED_MANIFEST_SHA256: !Ref ExpectedManifestSha256
+          REQUIRE_PINNED_HASH: '1'
+          ACTIVITY_TABLE: !Ref ActivityTableName
+          WINDOW_INDEX: !Ref ActivityTableWindowIndex
+          SNS_TOPIC_ARN: !Ref AlertTopicArn
+          BUDGET_PCT: !Ref BudgetPct
+          SETTLE_SECONDS: !Ref SettleSeconds
+          LOOKBACK_WINDOWS: '3'
+          COOLDOWN_SECONDS: '600'
+          ALERT_MIN_RISK: medium
+          INCLUDE_RULE_ONLY: '0'
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource:
+                - !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ActivityTableName}'
+                - !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ActivityTableName}/index/${ActivityTableWindowIndex}'
+            - Effect: Allow
+              Action: dynamodb:UpdateItem       # writes only ml_* result attributes
+              Resource: !Sub 'arn:${AWS::Partition}:dynamodb:${AWS::Region}:${AWS::AccountId}:table/${ActivityTableName}'
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub '${ModelBucket.Arn}/models/*'
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref AlertTopicArn
+      Events:
+        EveryMinute:
+          Type: ScheduleV2
+          Properties: {ScheduleExpression: 'rate(1 minute)'}
+
+  ScorerErrorAlarm:        # a silent failure of a security control is itself an incident
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: S3 Sentinel ML Scoring Lambda is failing (model hash mismatch, DynamoDB, or code error)
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref MlScoringFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopicArn]
+
+Outputs:
+  ModelBucketName: {Value: !Ref ModelBucket, Description: "Upload artifacts to s3://<bucket>/models/<ModelVersion>/{manifest.json,model.npz}"}
+  FunctionName: {Value: !Ref MlScoringFunction}

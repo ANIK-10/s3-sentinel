@@ -1,0 +1,6 @@
+-r requirements-train.txt
+moto[dynamodb,s3,sns,sqs]>=5
+boto3>=1.34
+cfn-lint
+pytest>=8
+reportlab>=4

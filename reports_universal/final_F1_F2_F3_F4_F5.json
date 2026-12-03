@@ -1,0 +1,891 @@
+{
+ "F1": {
+  "aws_s3_bucket_deleted": [
+   {
+    "name": "An S3 Bucket was deleted",
+    "expected": true,
+    "flags": [
+     "bucket_deleted"
+    ]
+   },
+   {
+    "name": "S3 Bucket Deletion Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "An S3 Object Deleted",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_bucket_policy_modified": [
+   {
+    "name": "S3 Bucket Policy Modified",
+    "expected": true,
+    "flags": []
+   },
+   {
+    "name": "S3 Bucket Policy Modified Error Response",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "S3 Bucket Policy Not Modified",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_copy_object_cross_account_kms": [
+   {
+    "name": "In-Place Copy with KMS Key Change",
+    "expected": true,
+    "flags": [
+     "foreign_kms"
+    ]
+   },
+   {
+    "name": "Copy with Same Account Owner",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_copy_object_to_external_account_bucket": [
+   {
+    "name": "S3 CopyObject to External Account Bucket",
+    "expected": true,
+    "flags": [
+     "foreign_copy"
+    ]
+   },
+   {
+    "name": "S3 CopyObject Same Account",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_copy_object_with_client_side_encryption": [
+   {
+    "name": "CopyObject with client-side encryption",
+    "expected": true,
+    "flags": [
+     "ssec_copy"
+    ]
+   },
+   {
+    "name": "CopyObject without client-side encryption",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_delete_bucket_encryption": [
+   {
+    "name": "Bucket Encryption Deleted Successfully",
+    "expected": true,
+    "flags": [
+     "encryption_off"
+    ]
+   },
+   {
+    "name": "Bucket Encryption Deletion Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Different S3 Event",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Non-S3 Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_delete_bucket_replication": [
+   {
+    "name": "Bucket Replication Deleted Successfully",
+    "expected": true,
+    "flags": [
+     "replication_changed"
+    ]
+   },
+   {
+    "name": "Bucket Replication Deletion Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Different S3 Event",
+    "expected": false,
+    "flags": [
+     "replication_changed"
+    ]
+   },
+   {
+    "name": "Non-S3 Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_delete_object": [
+   {
+    "name": "DeleteObject",
+    "expected": true,
+    "flags": []
+   },
+   {
+    "name": "Other Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_delete_objects": [
+   {
+    "name": "DeleteObjects",
+    "expected": true,
+    "flags": []
+   },
+   {
+    "name": "Other Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_delete_public_access_block": [
+   {
+    "name": "Public Access Block Deleted Successfully",
+    "expected": true,
+    "flags": [
+     "block_public_off"
+    ]
+   },
+   {
+    "name": "Public Access Block Deletion Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Different S3 Event",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Non-S3 Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_disable_bucket_logging": [
+   {
+    "name": "Bucket Logging Disabled Successfully",
+    "expected": true,
+    "flags": [
+     "logging_off"
+    ]
+   },
+   {
+    "name": "Bucket Logging Disabled - Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Bucket Logging Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Logging Field Missing",
+    "expected": false,
+    "flags": [
+     "logging_off"
+    ]
+   }
+  ],
+  "aws_s3_disable_mfa_delete": [
+   {
+    "name": "MFA Delete Disabled Successfully",
+    "expected": true,
+    "flags": [
+     "mfa_delete_off"
+    ]
+   },
+   {
+    "name": "MFA Delete Disabled - Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "MFA Delete Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Different S3 Event",
+    "expected": false,
+    "flags": [
+     "encryption_off"
+    ]
+   },
+   {
+    "name": "Non-S3 Event",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "MFA Delete Field Missing",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_ransomware_note_upload": [
+   {
+    "name": "Ransomware Note - HOW_TO_DECRYPT_FILES.txt",
+    "expected": true,
+    "flags": [
+     "ransom_note"
+    ]
+   },
+   {
+    "name": "Normal File Upload - quarterly_report.pdf",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_security_control_disabling": [
+   {
+    "name": "Match - Bucket Logging Disabled",
+    "expected": true,
+    "flags": [
+     "logging_off"
+    ]
+   },
+   {
+    "name": "Match - Versioning Suspended",
+    "expected": true,
+    "flags": [
+     "versioning_off"
+    ]
+   },
+   {
+    "name": "Match - Versioning Disabled (alternate status value)",
+    "expected": true,
+    "flags": [
+     "versioning_off"
+    ]
+   },
+   {
+    "name": "Match - MFA Delete Disabled",
+    "expected": true,
+    "flags": [
+     "mfa_delete_off"
+    ]
+   },
+   {
+    "name": "Match - Versioning Suspended and MFA Delete Disabled in Single Call",
+    "expected": true,
+    "flags": [
+     "mfa_delete_off",
+     "versioning_off"
+    ]
+   },
+   {
+    "name": "No Match - Bucket Logging Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "No Match - Versioning Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "No Match - MFA Delete Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "No Match - Failed API Call (Access Denied)",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "No Match - Non-S3 Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_s3_suspend_versioning": [
+   {
+    "name": "Versioning Suspended Successfully",
+    "expected": true,
+    "flags": [
+     "versioning_off"
+    ]
+   },
+   {
+    "name": "Versioning Disabled Successfully",
+    "expected": true,
+    "flags": [
+     "versioning_off"
+    ]
+   },
+   {
+    "name": "Versioning Change Failed",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Versioning Enabled",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Different S3 Event",
+    "expected": false,
+    "flags": [
+     "encryption_off"
+    ]
+   },
+   {
+    "name": "Non-S3 Event",
+    "expected": false,
+    "flags": []
+   }
+  ],
+  "aws_vpce_s3_external_ip": [
+   {
+    "name": "External IP Access",
+    "expected": true,
+    "flags": []
+   },
+   {
+    "name": "Internal IP Access",
+    "expected": false,
+    "flags": []
+   },
+   {
+    "name": "Not S3 Service",
+    "expected": false,
+    "flags": []
+   }
+  ]
+ },
+ "F2": {
+  "attack_steps": [
+   {
+    "call": "PutBucketTagging",
+    "at": "2023-07-10T11:59:58Z",
+    "flags": [],
+    "flagged": false
+   },
+   {
+    "call": "PutBucketPolicy",
+    "at": "2023-07-10T11:59:58Z",
+    "flags": [],
+    "flagged": false
+   },
+   {
+    "call": "PutBucketTagging",
+    "at": "2023-07-10T12:00:24Z",
+    "flags": [],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketPolicy",
+    "at": "2023-07-10T12:00:25Z",
+    "flags": [],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketLifecycle",
+    "at": "2023-07-10T12:00:35Z",
+    "flags": [
+     "fast_expiry"
+    ],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketTagging",
+    "at": "2023-07-10T12:25:25Z",
+    "flags": [],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketTagging",
+    "at": "2023-07-10T12:22:35Z",
+    "flags": [],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketPolicy",
+    "at": "2023-07-10T12:22:41Z",
+    "flags": [
+     "external_policy"
+    ],
+    "flagged": true
+   },
+   {
+    "call": "PutBucketTagging",
+    "at": "2023-07-10T12:26:38Z",
+    "flags": [],
+    "flagged": true
+   }
+  ],
+  "normal_windows": 6,
+  "normal_flagged": 4,
+  "flagged": [
+   {
+    "principal": "arn:aws:iam::123837392027:user/bert-jan",
+    "at": "2023-07-10T12:07:00",
+    "risk": "high",
+    "ml": true,
+    "rule": true,
+    "p": 0.978
+   },
+   {
+    "principal": "arn:aws:iam::123837392027:user/bert-jan",
+    "at": "2023-07-10T12:08:00",
+    "risk": "high",
+    "ml": true,
+    "rule": true,
+    "p": 0.977
+   },
+   {
+    "principal": "arn:aws:iam::123837392027:user/bert-jan",
+    "at": "2023-07-10T12:28:00",
+    "risk": "high",
+    "ml": true,
+    "rule": true,
+    "p": 0.987
+   },
+   {
+    "principal": "arn:aws:iam::123837392027:user/bert-jan",
+    "at": "2023-07-10T12:29:00",
+    "risk": "high",
+    "ml": true,
+    "rule": true,
+    "p": 0.987
+   }
+  ]
+ },
+ "F3": {
+  "learned_windows": 42,
+  "attack_windows": 1,
+  "attack_flagged": 1,
+  "attack": [
+   {
+    "principal": "arn:aws:iam::622676721278:user/bstoll",
+    "at": "2018-08-20T13:01:00",
+    "risk": "high",
+    "ml": true,
+    "rule": true,
+    "p": 0.992
+   }
+  ],
+  "anonymous_windows": 7,
+  "anonymous_flagged": 7,
+  "normal_windows": 102,
+  "normal_flagged": 5,
+  "flagged": [
+   {
+    "principal": "a345db8d9554ba26398b2ca10581de88777e2b61",
+    "at": "2018-08-20T14:09:00",
+    "risk": "medium",
+    "ml": true,
+    "rule": false,
+    "p": 0.671
+   },
+   {
+    "principal": "a345db8d9554ba26398b2ca10581de88777e2b61",
+    "at": "2018-08-20T14:10:00",
+    "risk": "medium",
+    "ml": true,
+    "rule": false,
+    "p": 0.674
+   },
+   {
+    "principal": "a345db8d9554ba26398b2ca10581de88777e2b61",
+    "at": "2018-08-20T14:12:00",
+    "risk": "high",
+    "ml": true,
+    "rule": false,
+    "p": 0.692
+   },
+   {
+    "principal": "a345db8d9554ba26398b2ca10581de88777e2b61",
+    "at": "2018-08-20T14:13:00",
+    "risk": "high",
+    "ml": true,
+    "rule": false,
+    "p": 0.703
+   },
+   {
+    "principal": "a345db8d9554ba26398b2ca10581de88777e2b61",
+    "at": "2018-08-20T14:16:00",
+    "risk": "medium",
+    "ml": true,
+    "rule": false,
+    "p": 0.665
+   }
+  ]
+ },
+ "F4": {
+  "learned_windows": 1060,
+  "windows": 3089,
+  "delivery_windows": 3089,
+  "scored_windows": 0,
+  "flagged": 0,
+  "flagged_list": [],
+  "model_alone_on_delivery": 765,
+  "owner_bulk_download": {
+   "windows": 2,
+   "flagged": 2
+  }
+ },
+ "F5": {
+  "learned_windows": 3690,
+  "normal_windows": 851,
+  "normal_flagged": 0,
+  "by_user": {
+   "arn:aws:iam::111122223333:user/admin": [
+    0,
+    2
+   ],
+   "arn:aws:iam::111122223333:user/analyst": [
+    0,
+    11
+   ],
+   "arn:aws:iam::111122223333:user/backup": [
+    0,
+    2
+   ],
+   "arn:aws:iam::111122223333:user/cleanup": [
+    0,
+    4
+   ],
+   "arn:aws:iam::111122223333:user/deploy": [
+    0,
+    3
+   ],
+   "arn:aws:iam::111122223333:user/etl": [
+    0,
+    45
+   ],
+   "arn:aws:iam::111122223333:user/webapp": [
+    0,
+    784
+   ]
+  },
+  "attacks": {
+   "copy_out": {
+    "known": [
+     4,
+     9
+    ],
+    "new": [
+     2,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": [
+     [
+      "333:user/etl",
+      158,
+      null
+     ],
+     [
+      ":user/deploy",
+      158,
+      null
+     ],
+     [
+      "ser/intruder",
+      158,
+      null
+     ],
+     [
+      ":user/webapp",
+      222,
+      null
+     ],
+     [
+      "333:user/etl",
+      222,
+      null
+     ],
+     [
+      ":user/backup",
+      292,
+      null
+     ]
+    ]
+   },
+   "cp_recursive": {
+    "known": [
+     8,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": [
+     [
+      "333:user/etl",
+      252,
+      null
+     ]
+    ]
+   },
+   "enumerate": {
+    "known": [
+     1,
+     9
+    ],
+    "new": [
+     0,
+     3
+    ],
+    "median_minutes": 2.0,
+    "missed": [
+     [
+      "user/analyst",
+      145,
+      null
+     ],
+     [
+      ":user/backup",
+      145,
+      null
+     ],
+     [
+      "333:user/etl",
+      145,
+      null
+     ],
+     [
+      "ser/intruder",
+      145,
+      null
+     ],
+     [
+      ":user/backup",
+      145,
+      null
+     ],
+     [
+      "333:user/etl",
+      145,
+      null
+     ]
+    ]
+   },
+   "fast_threads": {
+    "known": [
+     6,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": [
+     [
+      "333:user/etl",
+      484,
+      null
+     ],
+     [
+      "333:user/etl",
+      638,
+      null
+     ],
+     [
+      ":user/webapp",
+      408,
+      null
+     ]
+    ]
+   },
+   "lifecycle_nuke": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "mv_bucket": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "policy_backdoor": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "ransom_classic": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "rm_recursive": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "slow_drip": {
+    "known": [
+     6,
+     9
+    ],
+    "new": [
+     0,
+     3
+    ],
+    "median_minutes": 2.0,
+    "missed": [
+     [
+      "333:user/etl",
+      108,
+      null
+     ],
+     [
+      "ser/intruder",
+      108,
+      null
+     ],
+     [
+      ":user/webapp",
+      103,
+      null
+     ],
+     [
+      "333:user/etl",
+      103,
+      null
+     ],
+     [
+      "ser/intruder",
+      103,
+      null
+     ],
+     [
+      "ser/intruder",
+      105,
+      null
+     ]
+    ]
+   },
+   "ssec_inplace": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "suspend_then_delete": {
+    "known": [
+     9,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": []
+   },
+   "sync_down": {
+    "known": [
+     7,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": [
+     [
+      ":user/webapp",
+      379,
+      null
+     ],
+     [
+      "333:user/etl",
+      379,
+      null
+     ]
+    ]
+   },
+   "version_wipe": {
+    "known": [
+     8,
+     9
+    ],
+    "new": [
+     3,
+     3
+    ],
+    "median_minutes": 1.0,
+    "missed": [
+     [
+      "user/cleanup",
+      168,
+      null
+     ]
+    ]
+   }
+  },
+  "total_known": [
+   103,
+   126
+  ],
+  "total_new": [
+   35,
+   42
+  ]
+ }
+}

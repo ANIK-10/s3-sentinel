@@ -1,0 +1,1 @@
+76b8dc18866d7d55a66889985fdcfc442d54a99f14eec9655c7de44fc0ed94c6  all files of raw/redteam_lab_f6, sorted by name, before scoring

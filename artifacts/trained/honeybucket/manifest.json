@@ -1,0 +1,316 @@
+{
+ "anonymous_ok": false,
+ "baselines": {
+  "global": [
+   0.6931471805599453,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "habits": {
+   "global": {
+    "mad": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "med": [
+     0.0,
+     0.6931471805599453,
+     0.0,
+     0.6931471805599453
+    ],
+    "mix": [
+     0.011904761904761904,
+     0.0,
+     0.0,
+     0.4557823129251701,
+     0.532312925170068,
+     0.0
+    ],
+    "share": [
+     0.015254237288135594,
+     0.001694915254237288,
+     0.001694915254237288,
+     0.4661016949152542,
+     0.5406779661016949,
+     0.001694915254237288,
+     0.001694915254237288
+    ]
+   },
+   "principal": {
+    "anonymous": {
+     "mad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "med": [
+      0.0,
+      0.6931471805599453,
+      0.0,
+      0.6931471805599453
+     ],
+     "mix": [
+      0.0,
+      0.0,
+      0.0,
+      0.447841726618705,
+      0.552158273381295,
+      0.0
+     ],
+     "share": [
+      0.0017921146953405018,
+      0.0017921146953405018,
+      0.0017921146953405018,
+      0.45698924731182794,
+      0.5609318996415771,
+      0.0017921146953405018,
+      0.0017921146953405018
+     ]
+    }
+   },
+   "ptype": {}
+  },
+  "hours": {
+   "anonymous": [
+    6,
+    7,
+    5,
+    15,
+    3,
+    1,
+    4,
+    14,
+    31,
+    36,
+    18,
+    5,
+    12,
+    6,
+    39,
+    8,
+    5,
+    6,
+    29,
+    6,
+    10,
+    5,
+    5,
+    2
+   ]
+  },
+  "principal": {
+   "anonymous": [
+    0.6931471805599453,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ptype": {}
+ },
+ "contract_version": "1.2",
+ "default_budget_pct": 1.0,
+ "feat_mad": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "feat_med": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.4390681003584229,
+  0.0,
+  0.0,
+  0.447841726618705,
+  0.3104202301428532,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  1.0
+ ],
+ "features": [
+  "z_total",
+  "z_put",
+  "z_get",
+  "z_delete",
+  "nov_put",
+  "nov_get",
+  "nov_delete",
+  "nov_list",
+  "nov_recon",
+  "nov_admin",
+  "nov_denied",
+  "mix_shift",
+  "mix_shift_vol",
+  "z_list",
+  "z_recon",
+  "z_keys",
+  "z_buckets",
+  "seq_read_write",
+  "seq_read_delete",
+  "seq_look_then_act",
+  "seq_admin_then_act",
+  "pressure_t15",
+  "sse_c_ratio",
+  "denied_ratio",
+  "put_ratio",
+  "get_ratio",
+  "delete_ratio",
+  "recon_ratio"
+ ],
+ "model_sha256": "394793a38f73a7a3ff9896a8c2237402d65f8b0a747f1809904d672d4209e9e9",
+ "model_version": "honeybucket",
+ "quality": {
+  "active_days": 218,
+  "anonymous_benign_windows": 0,
+  "attack": 294,
+  "bad_records": 0,
+  "benign": 0,
+  "blind_to": [
+   "get_count",
+   "put_count",
+   "delete_count"
+  ],
+  "clock_stable": true,
+  "counters": {
+   "admin_count": 0,
+   "delete_count": 0,
+   "delete_version_count": 0,
+   "denied_count": 0,
+   "get_count": 0,
+   "list_count": 138,
+   "put_count": 4,
+   "recon_count": 159,
+   "sse_c_count": 0,
+   "total": 301
+  },
+  "deployable": false,
+  "duplicates": 0,
+  "fittable": true,
+  "identity_stable": false,
+  "principals": 8,
+  "ptypes": {
+   "anonymous": 278,
+   "external": 16
+  },
+  "reasons": [
+   "attack-only data: there is no normal behaviour in it to learn"
+  ],
+  "records": 301,
+  "role": "attack",
+  "s3_events": 301,
+  "simulation_valid": false,
+  "trained_by": "training/pipeline.py",
+  "unreadable_lines": 0,
+  "verdict": "ATTACK_ONLY",
+  "weekdays": 7,
+  "windows": 294
+ },
+ "raw_med": {
+  "bucket_diversity": 1.0,
+  "delete_count": 0.0,
+  "delete_ratio": 0.0,
+  "delete_version_count": 0.0,
+  "denied_count": 0.0,
+  "get_count": 0.0,
+  "get_ratio": 0.0,
+  "key_diversity": 0.0,
+  "list_count": 0.0,
+  "put_count": 0.0,
+  "put_ratio": 0.0,
+  "recon_count": 1.0,
+  "recon_ratio": 1.0,
+  "sse_c_ratio": 0.0,
+  "total": 1.0,
+  "unique_buckets": 1.0,
+  "unique_keys": 0.0
+ },
+ "rule_limits": {
+  "admin_count": 5.0,
+  "delete_count": 25.0,
+  "delete_version_count": 10.0,
+  "get_count": 25.0,
+  "list_count": 25.0,
+  "put_count": 25.0,
+  "recon_count": 25.0,
+  "sse_c_count": 0.0,
+  "total": 50.0
+ },
+ "thresholds": {
+  "0.1": 0.7617334438435187,
+  "0.25": 0.7573690980898475,
+  "0.5": 0.7523979449051842,
+  "1": 0.7523979449051842,
+  "10": 0.4783786766971716,
+  "2": 0.7443362918206022,
+  "3": 0.7443362918206022,
+  "5": 0.6010711590039786
+ },
+ "training": {
+  "first_window": 1581391980,
+  "last_window": 1645205640,
+  "max_numpy_vs_sklearn_diff": 5.551115123125783e-17,
+  "numpy": "2.5.5",
+  "principals": 8,
+  "python": "3.13.2",
+  "recipe": "behaviour",
+  "sklearn": "1.9.1",
+  "source": "honeybucket",
+  "trim": 0.0,
+  "windows": 294
+ }
+}

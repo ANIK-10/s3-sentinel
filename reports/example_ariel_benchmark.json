@@ -1,0 +1,369 @@
+{
+ "dataset": "ariel_cloud_log_sampling",
+ "train_windows": 398,
+ "test_windows": 264,
+ "simulated_test": {
+  "episodes": 120,
+  "attack_windows": 1451
+ },
+ "models": {
+  "iforest": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 451,
+   "precision": 0.976,
+   "recall": 0.303,
+   "fpr": 0.0417,
+   "episodes": 120,
+   "episode_recall": 0.525,
+   "first_window_recall": 0.433,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "unsupervised"
+  },
+  "lof": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 31,
+   "precision": 0.677,
+   "recall": 0.014,
+   "fpr": 0.0379,
+   "episodes": 120,
+   "episode_recall": 0.058,
+   "first_window_recall": 0.05,
+   "median_delay_windows": 0.0,
+   "deployable": false,
+   "kind": "unsupervised"
+  },
+  "ocsvm": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 945,
+   "precision": 0.992,
+   "recall": 0.646,
+   "fpr": 0.0303,
+   "episodes": 120,
+   "episode_recall": 0.825,
+   "first_window_recall": 0.775,
+   "median_delay_windows": 0.0,
+   "deployable": false,
+   "kind": "unsupervised"
+  },
+  "maxz": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1384,
+   "precision": 0.992,
+   "recall": 0.946,
+   "fpr": 0.0417,
+   "episodes": 120,
+   "episode_recall": 0.992,
+   "first_window_recall": 0.992,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "unsupervised"
+  },
+  "rules only": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 613,
+   "precision": 0.989,
+   "recall": 0.418,
+   "fpr": 0.0265,
+   "episodes": 120,
+   "episode_recall": 0.725,
+   "first_window_recall": 0.683,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "rules"
+  },
+  "stage2-logistic": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1081,
+   "precision": 0.981,
+   "recall": 0.731,
+   "fpr": 0.0758,
+   "episodes": 120,
+   "episode_recall": 0.917,
+   "first_window_recall": 0.8,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "supervised(simulated)"
+  },
+  "two-stage (logistic) Risk Decision": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1123,
+   "precision": 0.979,
+   "recall": 0.757,
+   "fpr": 0.0909,
+   "episodes": 120,
+   "episode_recall": 0.917,
+   "first_window_recall": 0.817,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "deployed"
+  },
+  "stage2-forest": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1079,
+   "precision": 0.995,
+   "recall": 0.74,
+   "fpr": 0.0189,
+   "episodes": 120,
+   "episode_recall": 0.958,
+   "first_window_recall": 0.683,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "supervised(simulated)"
+  },
+  "two-stage (forest) Risk Decision": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1101,
+   "precision": 0.99,
+   "recall": 0.751,
+   "fpr": 0.0417,
+   "episodes": 120,
+   "episode_recall": 0.958,
+   "first_window_recall": 0.733,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "deployed"
+  },
+  "stage1 only (iforest) Risk Decision": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 594,
+   "precision": 0.981,
+   "recall": 0.402,
+   "fpr": 0.0417,
+   "episodes": 120,
+   "episode_recall": 0.625,
+   "first_window_recall": 0.567,
+   "median_delay_windows": 0.0,
+   "deployable": true,
+   "kind": "deployed (v1)"
+  },
+  "hgb (research only)": {
+   "windows": 1715,
+   "attack_windows": 1451,
+   "flagged": 1058,
+   "precision": 0.993,
+   "recall": 0.724,
+   "fpr": 0.0265,
+   "episodes": 120,
+   "episode_recall": 0.833,
+   "first_window_recall": 0.458,
+   "median_delay_windows": 0.0,
+   "deployable": false,
+   "kind": "supervised(simulated)"
+  }
+ },
+ "warnings": [],
+ "by_scenario": {
+  "anonymous_exfil": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "exfil_then_delete": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "get_put_delete": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "kms_reencrypt": {
+   "stage1_only": 0.7,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "low_and_slow_copy": {
+   "stage1_only": 0.4,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 0.2
+  },
+  "low_and_slow_delete": {
+   "stage1_only": 0.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "low_and_slow_sse_c": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "mass_delete": {
+   "stage1_only": 0.4,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "recon_probe": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "sse_c_overwrite": {
+   "stage1_only": 1.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 1.0
+  },
+  "sub_baseline_copy": {
+   "stage1_only": 0.0,
+   "two-stage (logistic)": 0.0,
+   "two-stage (forest)": 0.5,
+   "first_window_two-stage": 0.0
+  },
+  "sub_baseline_delete": {
+   "stage1_only": 0.0,
+   "two-stage (logistic)": 1.0,
+   "two-stage (forest)": 1.0,
+   "first_window_two-stage": 0.6
+  }
+ },
+ "leave_one_scenario_out": {
+  "anonymous_exfil": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "exfil_then_delete": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "get_put_delete": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "kms_reencrypt": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "low_and_slow_copy": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "low_and_slow_delete": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "low_and_slow_sse_c": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "mass_delete": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "recon_probe": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "sse_c_overwrite": {
+   "two-stage (logistic) unseen": 1.0,
+   "two-stage (forest) unseen": 1.0
+  },
+  "sub_baseline_copy": {
+   "two-stage (logistic) unseen": 0.0,
+   "two-stage (forest) unseen": 0.0
+  },
+  "sub_baseline_delete": {
+   "two-stage (logistic) unseen": 0.6,
+   "two-stage (forest) unseen": 0.3
+  }
+ },
+ "real_labels": {
+  "test_windows": 812,
+  "attack_windows": 40,
+  "models": {
+   "stage1 only (iforest) alert": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 60,
+    "precision": 0.567,
+    "recall": 0.85,
+    "fpr": 0.0337
+   },
+   "rules only": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 26,
+    "precision": 0.808,
+    "recall": 0.525,
+    "fpr": 0.0065
+   },
+   "lof": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "fpr": 0.0
+   },
+   "ocsvm": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 30,
+    "precision": 0.633,
+    "recall": 0.475,
+    "fpr": 0.0142
+   },
+   "maxz": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 251,
+    "precision": 0.1,
+    "recall": 0.625,
+    "fpr": 0.2927
+   },
+   "stage2-logistic alert": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 3,
+    "precision": 0.667,
+    "recall": 0.05,
+    "fpr": 0.0013
+   },
+   "two-stage (logistic) Risk Decision": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 62,
+    "precision": 0.581,
+    "recall": 0.9,
+    "fpr": 0.0337
+   },
+   "stage2-forest alert": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "fpr": 0.0
+   },
+   "two-stage (forest) Risk Decision": {
+    "windows": 812,
+    "attack_windows": 40,
+    "flagged": 62,
+    "precision": 0.581,
+    "recall": 0.9,
+    "fpr": 0.0337
+   }
+  }
+ },
+ "seconds": 195.0
+}
