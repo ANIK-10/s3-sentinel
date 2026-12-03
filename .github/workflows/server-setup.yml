@@ -30,7 +30,7 @@ jobs:
         run: |
           sudo ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend.pub")"
           sudo ./scripts/add_friend.sh friend "$(cat "$RUNNER_TEMP/friend.pub")"                    # again: the key is not added twice
-          test "$(sudo wc -l < /home/friend/.ssh/authorized_keys)" = 1
+          test "$(sudo cat /home/friend/.ssh/authorized_keys | wc -l)" = 1
           sudo apt-get install -y -q openssh-server
           sudo systemctl start ssh
           ssh -i "$RUNNER_TEMP/friend" -o BatchMode=yes -o StrictHostKeyChecking=accept-new friend@127.0.0.1 'id -nG' | grep -qw s3sentinel

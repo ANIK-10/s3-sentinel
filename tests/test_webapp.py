@@ -292,9 +292,9 @@ def test_tailscale_mode_finds_its_address_and_says_plainly_when_tailscale_is_mis
 def test_on_linux_a_deleted_report_goes_to_a_folder_it_can_be_restored_from(tmp_path, monkeypatch):
     monkeypatch.setattr(S, "TRASH_DIR", str(tmp_path / "deleted_reports"))
     for i in range(3):
-        (tmp_path / "A.pdf").write_bytes(b"%PDF-1.4 copy %d" % i)
+        (tmp_path / "A.pdf").write_bytes(b"%PDF-1.4 copy " + str(i).encode())
         S.recycle(str(tmp_path / "A.pdf"))
         assert not (tmp_path / "A.pdf").exists()
     kept = sorted(os.listdir(tmp_path / "deleted_reports"))
     assert len(kept) == 3 and "A.pdf" in kept and all(k.endswith(".pdf") for k in kept)      # same name again: every copy is kept
-    assert sorted((tmp_path / "deleted_reports" / k).read_bytes() for k in kept) == [b"%PDF-1.4 copy %d" % i for i in range(3)]
+    assert sorted((tmp_path / "deleted_reports" / k).read_bytes() for k in kept) == [b"%PDF-1.4 copy " + str(i).encode() for i in range(3)]
