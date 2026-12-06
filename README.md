@@ -22,6 +22,13 @@ and everyone trains on their own computer. **docs/SERVER.md** is the step up, on
 one place (`/srv/s3sentinel/data`), and only devices in the group's Tailscale network can reach it, including the console
 (`./start_console.sh --tailscale`). The scripts it uses are tested on a fresh Ubuntu machine by the **server setup** check.
 
+**Google Colab** (6 December 2026), for anyone whose computer is slow or cannot install Python:
+[open notebooks/train_in_colab.ipynb in Colab](https://colab.research.google.com/github/ANIK-10/s3-sentinel/blob/main/notebooks/train_in_colab.ipynb)
+(the first time, Colab asks to be allowed to read your private GitHub repositories). It downloads the code with a read-only token
+kept in Colab's Secrets, takes the datasets file from your Google Drive, runs one job (`tests`, `benchmark` or `universal`) and saves
+the log, `run_info.json` (commit, package versions, time) and the reports to your Drive. It never pushes anything. The steps after
+downloading the code are in `scripts/colab_run.py` (also usable on any computer) and tested in `tests/test_colab_run.py`.
+
 ## Local console: a website on this computer (3 December 2026)
 Double-click `start_console.bat`, or run `.venv\Scripts\python webapp\server.py --open`, then open **http://127.0.0.1:8765**.
 
@@ -316,6 +323,9 @@ silently wrong vector.
 * Contract 1.4: folders fold dates and IDs together; presigned requests counted from CloudTrail and access logs; places written within the key cap;
   older models score identically; the where-features never call a stranger new; laboratory attacks land in the victim's own folders; v3 scores the same
   through the Lambda's own store as in training.
+* Colab notebook: the datasets file is unpacked only into `raw/` (an absolute path, `..` or a link refuses the whole file before anything
+  is written) and only when its SHA-256 matches; every job runs files that exist; a run keeps its full log and records commit, package
+  versions and time; the notebook is committed without outputs or tokens, its cells are plain Python, and its job list matches the helper.
 
 ## Measured
 * Lambda package: **58 MB** (numpy). scikit-learn+pandas would be **260 MB** (> 250 MB limit) - hence numpy-only scoring.

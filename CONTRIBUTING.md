@@ -15,6 +15,11 @@ the console and how decisions are made). This page is for everyone who changes t
 ## Where to work
 **On your own computer** (the usual way). See "On your own laptop" below, then get the datasets (see Datasets).
 
+**On Google Colab** (no installation; good for a slow computer): open
+https://colab.research.google.com/github/ANIK-10/s3-sentinel/blob/main/notebooks/train_in_colab.ipynb and follow its first
+cell (a read-only GitHub token in Colab's Secrets, the datasets file in your Google Drive, then *Run all*). Results are saved to your
+Drive; to change code, still use a branch and a pull request from a computer (below).
+
 **On a shared server, if the group has one (the datasets are already there).** In VS Code, install the *Remote - SSH* extension, then
 "Connect to Host" `yourname@<server name>`. In its terminal, once:
 ```
