@@ -46,6 +46,7 @@ function whatHappened(c) {
 }
 
 async function api(path, opts = {}) {
+  if (window.SENTINEL_STATIC) return window.SENTINEL_STATIC(path, opts);   // the public demo site: no server, recorded answers (pages/pages.js)
   const o = { ...opts, headers: { ...(opts.headers || {}) } };
   if (o.method && o.method !== "GET") o.headers["X-Sentinel"] = "1";
   if (o.json !== undefined) { o.body = JSON.stringify(o.json); o.headers["Content-Type"] = "application/json"; delete o.json; }
@@ -220,12 +221,15 @@ function renderOverview() {
   const start = $("#ov-start");
   const step = (n, title, ...kids) => el("div", { class: "card step" }, el("span", { class: "stepnum", "aria-hidden": "true", text: n.padStart(2, "0") }), el("h2", { text: title }), ...kids);
   start.replaceChildren(
-    step("1", "See it on recorded data", el("p", { class: "muted small", text: "Run a model over a recorded company or a real account and see every alert explained." }),
+    step("1", "See it on recorded data", el("p", { class: "muted small", text: s.site ? "Run a model over a recorded company and see every alert explained."
+      : "Run a model over a recorded company or a real account and see every alert explained." }),
       el("button", { class: "btn", type: "button", text: "Analyse a demo", onclick: () => go("analyse") })),
     step("2", "Watch it work live", el("p", { class: "muted small", text: "Replay two days of activity through the Lambda's own code and watch the alerts arrive." }),
       el("button", { class: "btn", type: "button", text: "Open the live monitor", onclick: () => go("live") })),
-    step("3", "Try your own logs", el("p", { class: "muted small", text: "Upload CloudTrail S3 data events or S3 access logs. They are read here and never sent anywhere." }),
-      el("button", { class: "btn ghost", type: "button", text: "Upload logs", onclick: () => { go("analyse"); $("#an-source").value = "upload"; onSource(); } })));
+    s.site ? step("3", "Your own logs", el("p", { class: "muted small", text: "This public demo only shows recorded data. Your own logs are analysed by the console "
+      + "running on your own computer, so they never leave it." }))
+      : step("3", "Try your own logs", el("p", { class: "muted small", text: "Upload CloudTrail S3 data events or S3 access logs. They are read here and never sent anywhere." }),
+        el("button", { class: "btn ghost", type: "button", text: "Upload logs", onclick: () => { go("analyse"); $("#an-source").value = "upload"; onSource(); } })));
   start.classList.toggle("g3", !s.datasets);            // three cards in a row; with the datasets card, two by two
   start.classList.toggle("g2", !!s.datasets);
   if (s.datasets) {
@@ -347,7 +351,7 @@ function sourceOptions() {
   const sel = $("#an-source"), keep = sel.value;
   const opts = state.status.demos.map((d) => el("option", { value: "demo:" + d.key, text: d.name }));
   for (const u of state.status.uploads) opts.push(el("option", { value: "upload:" + u.token, text: `Uploaded earlier: ${u.files.slice(0, 2).join(", ")}${u.files.length > 2 ? "…" : ""}` }));
-  opts.push(el("option", { value: "upload", text: "Upload new log files…" }));
+  if (!state.status.site) opts.push(el("option", { value: "upload", text: "Upload new log files…" }));
   sel.replaceChildren(...opts);
   if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
 }
@@ -552,7 +556,7 @@ function renderIncidents(v) {
   if (!incs.length) return;
   const frag = document.createDocumentFragment();
   for (const inc of [...incs].reverse()) {           // newest first
-    const waiting = inc.actions.some((a) => a.status === "waiting" && a.calls.length);
+    const waiting = !state.status.site && inc.actions.some((a) => a.status === "waiting" && a.calls.length);   // a recording cannot be approved
     const acts = el("ul", { class: "acts" }, ...inc.actions.map((a) => el("li", { class: a.status },
       el("span", { class: "dot" }), el("div", { class: "t" }, a.title, el("span", { class: "tag", text: ACT_STATE[a.status] || a.status })),
       el("div", { class: "d", text: [a.why, a.manual, a.status !== "done" ? a.note : "", a.status === "done" && a.done_at ? `in effect from ${when(a.done_at, false)} UTC` : ""].filter(Boolean).join(" · ") }))));
@@ -594,11 +598,12 @@ function renderUndo(panel, n, d) {
   if (!d.available) { panel.replaceChildren(el("div", { class: "muted small", text: d.reason })); return; }
   const s = d.summary, c = d.counts || {};
   const back = (c["copy back"] || 0) + (c.undelete || 0), lost = (c.lost || 0) + (c["not versioned"] || 0);
-  const kids = [el("div", { class: "grid g4" },
+  const kids = d.note ? [el("div", { class: "notice small mb10", text: d.note })] : [];
+  kids.push(el("div", { class: "grid g4" },
     tile("Files damaged", int(d.damaged), "deleted, overwritten or re-encrypted"),
     tile("Put back", int(back), !d.ok ? "some could not be put back" : back ? "checked: the same content as before the attack" : "nothing to put back"),
     tile("Need a backup", int(lost), lost ? "every earlier version was destroyed" : "none"),
-    tile("Possibly stolen", int(s.exposed_files), s.exposed_bytes ? bytes(s.exposed_bytes) + " read" : "files read"))];
+    tile("Possibly stolen", int(s.exposed_files), s.exposed_bytes ? bytes(s.exposed_bytes) + " read" : "files read")));
   if (d.without) {
     const saved = [d.without.damaged - d.damaged > 0 ? `${int(d.without.damaged - d.damaged)} files from damage` : "",
       d.without.lost - lost > 0 ? `${int(d.without.lost - lost)} from being lost for good` : "",
@@ -615,7 +620,7 @@ function renderUndo(panel, n, d) {
       el("div", { class: "tablewrap scroll" }, el("table", {}, el("tr", {}, el("th", { text: "File" }), el("th", { text: "What happened" }), el("th", { text: "Undo" })),
         ...d.files.map((f) => el("tr", {}, el("td", { class: "mono breakall", text: `${f.bucket}/${f.key}` }), el("td", { text: f.did.join(", ") }), el("td", { text: FILE_PLAN[f.status] || f.status }))))));
   }
-  kids.push(el("div", { class: "row mt12" }, el("a", { class: "btn ghost sm", href: `/api/live/${state.live}/incident/${n}/plan.json`, download: `undo-plan-incident-${n}.json`, text: "Download the plan (JSON)" }),
+  kids.push(el("div", { class: "row mt12" }, el("a", { class: "btn ghost sm", href: d.plan_url || `/api/live/${state.live}/incident/${n}/plan.json`, download: `undo-plan-incident-${n}.json`, text: "Download the plan (JSON)" }),
     el("span", { class: "small muted", text: `In AWS: python scripts/respond.py restore --plan undo-plan-incident-${n}.json (a dry run), then add --execute.` })));
   panel.replaceChildren(...kids);
 }
@@ -643,6 +648,26 @@ function renderAccess() {
   if (acc.mode === "internet" && !acc.internet && acc.tunnel === "starting" && (state.accessTries = (state.accessTries || 0) + 1) <= 30)
     setTimeout(async () => { try { state.status.access = (await api("/api/status")).access; } catch (e) { /* try again next time */ } renderAccess(); }, 2000);
 }
+// the public demo site (GitHub Pages, scripts/build_pages.py): the same page, worded for recorded results; what needs a server is left out
+function renderSite() {
+  const site = state.status.site;
+  if (!site) return;
+  document.title = "S3 Sentinel · demo";
+  $("#scope").textContent = "Demo · recorded data";
+  $("#scope").title = "A public demo: every result was worked out in advance with the console's own code";
+  $("#view-overview .lead").textContent = "This demo shows the S3 Sentinel console on recorded data. The results were worked out in advance with the "
+    + "same detection code as the AWS Lambdas: it learns how each user and application normally uses S3, then raises an alert when something "
+    + "behaves like an attack. Nothing here contacts AWS, and nothing you do is sent anywhere.";
+  $("#ov-runs").textContent = "GitHub Pages";
+  $("#ov-runs-s").textContent = `A public demo, built ${site.built}${site.commit ? " from commit " + site.commit : ""}. It never contacts AWS.`;
+  $("#view-live .lead").append(" On this demo site you watch a recording of that replay, made with the same code.");
+  $("#lv-mode").querySelector('option[value="approve"]')?.remove();      // approving needs a running replay to act on
+  document.querySelector('nav.tabs button[data-view="reports"]')?.remove();
+  $("#view-reports")?.remove();
+  $("#foot-where").textContent = location.host;
+  $("#foot-note").textContent = "a demo with recorded results; nothing is sent anywhere";
+  document.querySelector("footer").firstChild.textContent = "S3 Sentinel demo · contract ";
+}
 async function load() {
   state.status = await api("/api/status");
   $("#contract").textContent = "contract " + state.status.contract;
@@ -652,6 +677,7 @@ async function load() {
   $("#lv-demo").replaceChildren(...state.status.demos.map((d) => el("option", { value: d.key, text: d.name })));
   sourceOptions(); onSource();
   renderOverview(); renderModels(); renderReports();
+  renderSite();
 }
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();

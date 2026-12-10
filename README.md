@@ -45,6 +45,13 @@ Safety: it listens on 127.0.0.1 only and answers only to `127.0.0.1` and `localh
 `X-Sentinel: 1`, which a page on another site cannot send; a strict content security policy; uploads up to 300 MB stay in `webapp/uploads` until you remove
 them (Reports tab). Nothing contacts AWS. This runs the models, it does not protect an account: for that, the Lambdas must be deployed to AWS.
 
+**Public demo site** (GitHub Pages, https://anik-10.github.io/s3-sentinel/, the `gh-pages` branch):
+`python scripts/build_pages.py ../s3-sentinel-pages --url https://anik-10.github.io/s3-sentinel/ --forbid FILE` builds the console's own page with
+the laboratory and BOTSv3 demos worked out in advance (each live replay recorded minute by minute), and `pages/pages.js` answers the page's requests
+from those files; commit that folder and push it as `gh-pages`. Uploads, reports and "Ask me first" need a server and are left out. The build refuses
+any AWS account number that is not in the demo data, and every string in `FILE` (your account ID, bucket names: keep that file out of git).
+ArielCyber is left out: its repository has no licence.
+
 Reports tab: **Delete** moves a PDF to the Windows Recycle Bin (restore it from there; on Linux or macOS, which the console also runs
 on with `./start_console.sh`, it goes into `webapp/deleted_reports/`, not in git). **Schedule delete** picks a date and time on the device you are
 using; the plan is kept in `webapp/scheduled_deletes.json` (not in git), the console checks every 30 seconds, and a time that passes while the
@@ -329,6 +336,8 @@ silently wrong vector.
 * Response (docs/RESPONSE.md, `tests/test_response.py`): the right block per identity, guardrails, every action undone exactly on emulated
   AWS, the undo plan putting files back on emulated S3 and in the simulated account alike, every laboratory attack undone or reported lost,
   the Response Lambda's audit trail, hourly limit and single-use approval links, the template valid.
+* Demo site (`tests/test_pages.py`): `pages/pages.js` plays a recording back exactly as the console showed it, mid-way and at the end, and pauses,
+  resumes and stops; the site runs the console's own `app.js`; the build refuses a forbidden string or a foreign AWS account and then writes nothing.
 * Colab notebook: the datasets file is unpacked only into `raw/` (an absolute path, `..` or a link refuses the whole file before anything
   is written) and only when its SHA-256 matches; every job runs files that exist; a run keeps its full log and records commit, package
   versions and time; the notebook is committed without outputs or tokens, its cells are plain Python, and its job list matches the helper.
