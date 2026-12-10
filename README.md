@@ -1,10 +1,11 @@
 # S3 Sentinel · demo
 
 A public demo of the S3 Sentinel console: behaviour-based detection of attacks on Amazon S3 (data theft, ransomware, sabotage).
-Open it at **https://anik-10.github.io/**.
+Open it at **https://anik-10.github.io/s3-sentinel/**.
 
 Every result here was worked out in advance with the console's own code, the same detection code as the AWS Lambdas, and the page plays
-it back. Nothing here contacts AWS, and nothing you do on the page is sent anywhere. The project's source code is not in this repository.
+it back. Nothing here contacts AWS, and nothing you do on the page is sent anywhere. These files are the built site only, made by
+`scripts/build_pages.py` in the S3 Sentinel project: change the project, then build again, rather than editing them.
 
 ## The data
 

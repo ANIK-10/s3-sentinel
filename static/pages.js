@@ -3,7 +3,7 @@
 // by scripts/build_pages.py with the console's own code (webapp/engine.py): analyses as they came out, live replays as recordings, one
 // frame per simulated minute, played back at the chosen speed. app.js calls window.SENTINEL_STATIC instead of fetch when it exists.
 (() => {
-  const ROOT = "/data/";
+  const ROOT = "data/";                 // relative: the site may live in a folder (a project site, github.io/s3-sentinel/)
   const files = new Map();
   const load = (p) => {
     if (!files.has(p)) files.set(p, fetch(ROOT + p).then((r) => { if (!r.ok) throw new Error(`this demo has no ${p} (${r.status})`); return r.json(); }));
