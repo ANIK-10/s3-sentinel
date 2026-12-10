@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Sentinel · demo</title>
+<meta name="description" content="S3 Sentinel: behaviour-based detection of attacks on Amazon S3. A demo on recorded data.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/pages.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="rail" aria-hidden="true"></div>
+<header class="top">
+  <div class="bar">
+    <div class="brand" title="S3 Sentinel · anomaly detection for Amazon S3">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path class="logo-shield" d="M16 2 4 7v8c0 7.2 5 13.2 12 15 7-1.8 12-7.8 12-15V7z"/><path class="logo-tick" d="m10.5 16 4 4 7-8"/></svg>
+      S3 Sentinel
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Console sections">
+      <button role="tab" data-view="overview" aria-selected="true">Overview</button>
+      <button role="tab" data-view="analyse" aria-selected="false">Analyse logs</button>
+      <button role="tab" data-view="live" aria-selected="false">Live monitor</button>
+      <button role="tab" data-view="models" aria-selected="false">Models</button>
+      <button role="tab" data-view="reports" aria-selected="false">Reports</button>
+    </nav>
+    <span class="spacer"></span>
+    <span class="pill" id="scope">Demo · recorded data</span>
+    <span class="pill" id="contract">contract</span>
+    <button class="iconbtn" id="sound" type="button" aria-pressed="true" aria-label="Click sounds" title="Click sounds">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+      Sound</button>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark" title="Switch light or dark">
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      Theme</button>
+  </div>
+</header>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Behaviour-based detection for Amazon S3</span>
+        <h1>Watching your S3 buckets. <span class="soft">Theft, ransomware and sabotage, caught by how they behave.</span></h1>
+        <p class="lead">This console runs the same detection code as the AWS Lambdas, here on your computer. It learns how each user and application normally
+          uses S3, then raises an alert when something behaves like an attack. Nothing is sent to AWS or anywhere else.</p>
+      </div>
+      <svg class="drawing" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="td-fade-g"><stop offset="0.55" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <mask id="td-fade"><rect width="320" height="320" fill="url(#td-fade-g)"/></mask>
+        </defs>
+        <path class="td-grid" mask="url(#td-fade)" d="M0 60H320M0 106H320M0 214H320M0 260H320M60 0V320M106 0V320M214 0V320M260 0V320"/>
+        <path class="td-fill" d="M160 60A100 100 0 1 1 61.52 142.64L106.82 150.62A54 54 0 1 0 160 106Z"/>
+        <circle class="td-circle" cx="160" cy="160" r="100"/>
+        <circle class="td-circle" cx="160" cy="160" r="54"/>
+        <path class="td-dim" d="M105 60H215M105 260H215M60 105V215M260 105V215M135 106H185M135 214H185M106 135V185M214 135V185"/>
+        <g class="td-dot">
+          <circle cx="105" cy="60" r="3"/><circle cx="215" cy="60" r="3"/><circle cx="105" cy="260" r="3"/><circle cx="215" cy="260" r="3"/>
+          <circle cx="60" cy="105" r="3"/><circle cx="60" cy="215" r="3"/><circle cx="260" cy="105" r="3"/><circle cx="260" cy="215" r="3"/>
+          <circle cx="135" cy="106" r="2"/><circle cx="185" cy="106" r="2"/><circle cx="135" cy="214" r="2"/><circle cx="185" cy="214" r="2"/>
+          <circle cx="106" cy="135" r="2"/><circle cx="106" cy="185" r="2"/><circle cx="214" cy="135" r="2"/><circle cx="214" cy="185" r="2"/>
+        </g>
+        <g class="td-sq">
+          <rect x="157" y="57" width="6" height="6"/><rect x="157" y="257" width="6" height="6"/><rect x="57" y="157" width="6" height="6"/><rect x="257" y="157" width="6" height="6"/>
+          <rect x="158" y="104" width="4" height="4"/><rect x="158" y="212" width="4" height="4"/><rect x="104" y="158" width="4" height="4"/><rect x="212" y="158" width="4" height="4"/>
+        </g>
+        <g transform="translate(131.2 131.2) scale(1.8)"><path class="td-shield" d="M16 2 4 7v8c0 7.2 5 13.2 12 15 7-1.8 12-7.8 12-15V7z"/><path class="td-tick" d="m10.5 16 4 4 7-8"/></g>
+        <text class="td-label" x="66" y="300">FIG. 1 · S3 SENTINEL</text>
+      </svg>
+    </div>
+    <div class="grid g3">
+      <div class="tile"><div class="k">Recommended model</div><div class="v" id="ov-model">–</div><div class="s" id="ov-model-s"></div></div>
+      <div class="tile"><div class="k">Ready to protect a real account?</div><div class="v">Not yet</div><div class="s">Needs 14+ days of your own logs, then a report that says "Deployable: yes".</div></div>
+      <div class="tile"><div class="k">Runs on</div><div class="v" id="ov-runs">127.0.0.1</div><div class="s" id="ov-runs-s">No AWS account is contacted. Uploaded logs stay on this computer.</div></div>
+    </div>
+    <div class="mt12 grid g3" id="ov-start"></div>
+    <div class="mt12 card">
+      <h2>How the models did on the last test</h2>
+      <p class="mtn4 muted small">Laboratory F7: one simulated company, 16 everyday users, 17 attack types recorded with real tools; mean of 10 seeds. A laboratory, not real people.</p>
+      <div class="tablewrap"><table id="ov-table"></table></div>
+    </div>
+  </section>
+
+  <!-- ANALYSE -->
+  <section class="view" id="view-analyse">
+    <h1>Analyse logs</h1>
+    <p class="lead">Pick a model and some logs. The model learns everyone's habits from the earlier part, then scores the later part minute by minute,
+      exactly as it would in AWS.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label for="an-model">Model</label><select id="an-model"></select></div>
+        <div class="field"><label for="an-source">Logs</label><select id="an-source"></select></div>
+        <div class="field hidden" id="an-frac-field"><label for="an-frac">Learning period: the first <span id="an-frac-v">70%</span> of the activity</label>
+          <input type="range" id="an-frac" min="20" max="90" step="5" value="70"></div>
+        <button class="btn" id="an-run" type="button">Analyse</button>
+      </div>
+      <div id="an-upload" class="mt14 hidden">
+        <div class="drop" id="an-drop">Drop CloudTrail or S3 access-log files here (.json, .jsonl, .gz, .zip, .log), or
+          <label class="inline ml6 btn ghost" for="an-files">choose files</label>
+          <input type="file" id="an-files" multiple class="hidden"></div>
+        <div class="mt8 small muted" id="an-upload-s"></div>
+      </div>
+      <div id="an-progress" class="hidden"><div class="progress"><div id="an-bar"></div></div><div class="mt6 small muted" id="an-msg"></div></div>
+      <div id="an-error" class="mt12 notice err hidden"></div>
+    </div>
+    <div id="an-results" class="hidden">
+      <div class="card"><div id="an-source-line" class="small"></div><div id="an-quality" class="mt4 small muted"></div></div>
+      <div class="mt12 grid g4" id="an-tiles"></div>
+      <div class="card"><h2>Activity and alerts, per hour (UTC)</h2><div id="an-chart"></div><details class="mt8 small"><summary>Show as a table</summary><div class="tablewrap scroll"><table id="an-chart-table"></table></div></details></div>
+      <div class="card hidden" id="an-attacks-card"><h2>The attacks in this data, and whether each was caught</h2><div class="tablewrap scroll"><table id="an-attacks"></table></div></div>
+      <div class="card"><h2>Alerts</h2>
+        <div class="mb10 row">
+          <div class="field"><label for="an-risk">Risk</label><select id="an-risk"><option value="">All</option><option value="high">High</option><option value="medium">Medium</option></select></div>
+          <div class="field"><label for="an-q">Search user or reason</label><input type="search" id="an-q" placeholder="e.g. analyst, deletes"></div>
+          <div class="small muted" id="an-alerts-n"></div>
+        </div>
+        <div class="tablewrap scroll"><table id="an-alerts"></table></div>
+      </div>
+      <div class="card"><h2>Users</h2><div class="tablewrap scroll"><table id="an-users"></table></div></div>
+    </div>
+  </section>
+
+  <!-- LIVE -->
+  <section class="view" id="view-live">
+    <h1>Live monitor</h1>
+    <p class="lead">A replay through the scoring Lambda's own code: each minute of activity arrives, is scored, and an alert appears when the Lambda would
+      publish one. Here an in-memory table stands in for DynamoDB and this page for the SNS notification.</p>
+    <div class="card">
+      <div class="row">
+        <div class="field"><label for="lv-model">Model</label><select id="lv-model"></select></div>
+        <div class="field"><label for="lv-demo">Activity to replay</label><select id="lv-demo"></select></div>
+        <div class="field"><label for="lv-speed">Speed</label><select id="lv-speed"><option value="10">10 minutes per second</option><option value="60" selected>1 hour per second</option><option value="240">4 hours per second</option><option value="1000">As fast as possible</option></select></div>
+        <div class="field"><label for="lv-mode">When an alert fires</label><select id="lv-mode"><option value="suggest">Suggest actions</option><option value="approve">Ask me first</option><option value="auto" selected>Act automatically</option></select></div>
+        <button class="btn" id="lv-start" type="button">Start</button>
+        <button class="btn ghost" id="lv-pause" type="button" disabled>Pause</button>
+        <button class="btn ghost" id="lv-stop" type="button" disabled>Stop</button>
+      </div>
+      <div id="lv-error" class="mt12 notice err hidden"></div>
+    </div>
+    <div id="lv-panel" class="hidden">
+      <div class="mt12 grid g4">
+        <div class="tile"><div class="k">Simulated time (UTC)</div><div class="clock" id="lv-clock">–</div><div class="progress"><div id="lv-bar"></div></div><div class="s" id="lv-state"></div></div>
+        <div class="tile"><div class="k">Minutes of activity scored</div><div class="v num" id="lv-windows">0</div><div class="s">one per user per active minute</div></div>
+        <div class="tile"><div class="k">Alerts sent</div><div class="v num" id="lv-sent">0</div><div class="s" id="lv-flagged">0 minutes flagged</div></div>
+        <div class="tile"><div class="k">Attack minutes caught</div><div class="v num" id="lv-attack">–</div><div class="s">known only because this is recorded data</div></div>
+      </div>
+      <div class="mt12 grid g2">
+        <div class="card"><h2>Activity and flagged minutes, per 10 minutes</h2><div id="lv-chart"></div></div>
+        <div class="card"><h2>Alerts, newest first</h2><div class="feed" id="lv-feed"><div class="muted small">No alert yet.</div></div></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>Incidents and response</h2><span class="small muted" id="lv-inc-s"></span></div>
+        <div id="lv-inc"><div class="muted small">No incident yet. Each identity that raises an alert gets one: what was blocked, what it would have done, and how to undo the damage.</div></div>
+        <p class="mt12 small muted" id="lv-inc-note">Simulated: blocks and restores happen in a copy of the account kept in memory; no AWS account is contacted. Deployed in AWS, the Response Lambda starts in "Suggest actions" until you choose another mode.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS -->
+  <section class="view" id="view-models">
+    <h1>Models</h1>
+    <p class="lead">All of them are universal models: trained once on many accounts, then fitted to an account by learning its users' habits.
+      None has been tested on the everyday traffic of real people yet.</p>
+    <div class="grid g3" id="md-cards"></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section class="view" id="view-reports">
+    <h1>Reports</h1>
+    <p class="lead">Every report written so far, newest first. They open in a new tab. Delete moves a report to the Recycle Bin of the computer
+      running the console (on a Linux server, its webapp/deleted_reports folder), where it can be restored; Schedule delete does the same at a
+      time you choose.</p>
+    <div class="notice hidden mb10" id="rp-msg" role="status"></div>
+    <div class="card"><div class="tablewrap"><table id="rp-table"></table></div></div>
+    <div class="card" id="up-card"><h2>Your uploaded logs</h2><div id="up-list" class="small"></div>
+      <button class="mt10 btn ghost" id="up-clear" type="button">Remove all uploaded files</button></div>
+  </section>
+</main>
+<footer>S3 Sentinel local console · contract <span id="foot-contract"></span> · served from <span id="foot-where">127.0.0.1</span> · <span id="foot-note">nothing leaves this computer</span></footer>
+<div class="tooltip hidden" id="tip" role="status"></div>
+</body>
+</html>
