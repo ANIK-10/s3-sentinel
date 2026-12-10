@@ -29,7 +29,7 @@ DEMOS = {
     "bots": dict(name="BOTSv3 (simulated company day)", note="Splunk's company day: a bucket is opened to the public in the afternoon.", kind="staged"),
 }
 _lock = threading.Lock()
-_models, _demos = {}, {}
+_models, _demos, _records = {}, {}, {}
 
 
 # ---- models -------------------------------------------------------------------------------------------------------------------------
@@ -102,17 +102,21 @@ def _demo_lab(seed=3):
     kinds = sorted(k for kind, k in runs if kind == "attack")
     slot = (2 * E.DAY - 3 * 3600) // len(kinds)
     where = {(i["principal"], int(i["window_start"])): i for i in fut}
+    raw = []
     for n, k in enumerate(kinds):
         intruder = n % 3 == 2
         who = L.ARN("intruder") if intruder else learned[(n * 5) % len(learned)]
         mode = ("other", "fresh")[n % 2] if intruder else ("own", "other")[n % 2]
         run = L.aimed(runs[("attack", k)][n % len(runs[("attack", k)])], who.split("/")[-1], mode, home, rng2)
-        seq = R.tidy(E.frame(E.shift(run, int(L.BASE + 8 * E.DAY + 3600 + n * slot), who)))
+        rec = E.shift(run, int(L.BASE + 8 * E.DAY + 3600 + n * slot), who)
+        seq = R.tidy(E.frame(rec))
         if not seq:
             continue
+        raw += rec
         atk, _ = U.place(seq, who, "iamuser", seq[0]["window_start"], ix, who in learned)
         for w in atk:
             where[(w["principal"], int(w["window_start"]))] = dict(w, attack_name=k, aim=mode)
+    _records["lab"] = raw
     return past, _sorted(where.values())
 
 
@@ -136,6 +140,12 @@ def demo(key):
         if key not in _demos:
             _demos[key] = {"lab": _demo_lab, "ariel": _demo_ariel, "bots": _demo_bots}[key]()
         return _demos[key]
+
+
+def records(key):
+    """The CloudTrail records behind a demo's attacks, where it keeps them (the laboratory does; the others have counters only)."""
+    demo(key)
+    return _records.get(key, [])
 
 
 def demos_info():
@@ -163,17 +173,69 @@ def uploaded(folder, learn_fraction=0.7):
     past, fut = [i for i in items if i["window_start"] < cut], [i for i in items if i["window_start"] >= cut]
     if not fut:
         raise ValueError("nothing left to score after the learning period")
-    return past, fut, dict(verdict=q.get("verdict"), reasons=q.get("reasons") or [], s3_events=st.get("s3_events"), duplicates=st.get("duplicates"),
+    return past, fut, dict(console_check(q, past), s3_events=st.get("s3_events"), duplicates=st.get("duplicates"),
                            active_days=q.get("active_days"), principals=q.get("principals"))
 
 
+QUICK_MINUTES = 60          # the console's data check: about an hour of activity to learn from
+
+
+def console_check(q, past):
+    """The console's own data check. training/quality.py (frozen, used by training/personal.py before a model is deployed) wants
+    2,000 normal minutes over 14 days and all 7 weekdays; the console wants about an hour, and only notes how few days it saw.
+    q: training/quality.py audit of the upload (for what the logs never contain); past: the learning period's windows."""
+    learn = [i for i in past if int(i.get("label", 0) or 0) == 0]
+    days = {int(i["window_start"]) // 86400 for i in learn}
+    weekdays = {(d + 3) % 7 for d in days}
+    why = []
+    if len(learn) < QUICK_MINUTES:
+        why.append(f"learned from only {len(learn)} minute{'s' * (len(learn) != 1)} of activity (want {QUICK_MINUTES}+, about an hour)")
+    if q.get("blind_to"):
+        why.append("normal data never contains " + ", ".join(q["blind_to"]) + " (S3 data events off?)")
+    notes = []
+    if learn and (len(days) < 14 or len(weekdays) < 7):
+        notes.append(f"the learning period covers {len(days)} day{'s' * (len(days) != 1)} and {len(weekdays)} of 7 weekdays, "
+                     "so weekly habits (weekends, Monday mornings) are not learned yet")
+    return dict(verdict="READY" if not why else "EXPERIMENTAL" if learn else "TOO_SMALL", reasons=why, notes=notes,
+                minimum_minutes=QUICK_MINUTES)
+
+
 # ---- analysis -----------------------------------------------------------------------------------------------------------------------
+MIN_LEARN = 1               # Analyse logs learns from as little as one minute of activity
+FROZEN_MIN = 30             # training/universal.py personalise refuses fewer windows; it is frozen, so below that the console fits itself
+
+
+def _personalise_small(m0, items):
+    """training/universal.py personalise, step for step, without its 30-window floor (none of its steps needs it). With this little
+    history it keeps the universal alert thresholds, exactly as personalise does below 300 out-of-sample windows.
+    tests/test_webapp.py checks that both give the same manifest where both run."""
+    items = sorted((i for i in items if i.get("label", 0) != 1), key=lambda i: i["window_start"])
+    m = dict(m0, model_version="local", personalised=True)
+    m["baselines"] = U.learn(items, m0["population"])
+    m["rule_limits"] = {c: float(max(f, max(float(i.get(c, 0) or 0) for i in items))) for c, f in C.RULE_FLOORS.items()}
+    m["anonymous_ok"] = False                                          # personalise's default: anonymous access always alerts
+    seen = {}
+    for i in items:
+        for f in i.get("flags") or ():
+            seen.setdefault(f, {}).setdefault(i["principal"], set()).add(int(i["window_start"]) // 86400)
+    m["flags_normal"] = {f: sorted(p for p, d in v.items() if len(d) >= 3) for f, v in seen.items() if f in U.FLAGS}
+    m["raw_med"] = {r: float(np.median([U.raw_value(i, r) for i in items])) for r in set(C.RAW_LABEL.values())}
+    held = len(items) - int(len(items) * 0.7)
+    m["training"] = dict(m0["training"], source="unspecified", windows=len(items), principals=len({i["principal"] for i in items}),
+                         first_window=int(items[0]["window_start"]), last_window=int(items[-1]["window_start"]),
+                         calibration=f"{held} out-of-sample windows: too few to calibrate, universal thresholds kept")
+    m["quality"] = {"verdict": "UNCHECKED", "deployable": False}
+    return m
+
+
 def fit(model_key, past):
     m0, arrays = model(model_key)
     learn = [i for i in past if int(i.get("label", 0) or 0) == 0]
-    if len(learn) < 30:
-        raise ValueError(f"only {len(learn)} windows in the learning period: at least 30 are needed")
-    return Artifact.from_arrays(U.personalise(m0, arrays, learn, "local"), arrays)
+    if len(learn) < MIN_LEARN:
+        raise ValueError("nothing to learn from: the learning period has no activity in it (at least 1 minute is needed). "
+                         "Choose a longer learning period, or upload logs that cover more than one minute.")
+    m = U.personalise(m0, arrays, learn, "local") if len(learn) >= FROZEN_MIN else _personalise_small(m0, learn)
+    return Artifact.from_arrays(m, arrays)
 
 
 def _counters(i):
@@ -262,28 +324,52 @@ def summarise(model_key, art, past, rows, source, learned):
 
 
 # ---- live replay through the Lambda's own code ----------------------------------------------------------------------------------------
+RESPONSE_MODES = {"suggest": "Suggest actions", "approve": "Ask me first", "auto": "Act automatically"}
+SETTLE_DEFAULT = 120                        # SettleSeconds in infra/template.yaml: the console shows the default deployment
+
+
 class Live:
     """The later windows arrive minute by minute; each minute is scored by lambda_fn.ml_scoring_handler.score_window against an
-    in-memory table (instead of DynamoDB); what it would publish to SNS is kept in a list."""
+    in-memory table (instead of DynamoDB); what it would publish to SNS is kept in a list.
 
-    def __init__(self, model_key, demo_key, speed=60):
+    Response (sentinel_response): every alert opens or updates an incident for its identity, with the containment actions the Response
+    Lambda would take in the chosen mode, carried out against a simulated account. Once an identity is blocked, its later activity is
+    refused: those minutes never reach the scorer. A block takes effect `reaction` seconds after the alert's minute began (the scorer
+    waits SettleSeconds, 120 by default, for late CloudTrail events, then runs once a minute), or one minute after a person approves it."""
+
+    def __init__(self, model_key, demo_key, speed=60, mode="suggest"):
         from lambda_fn import ml_scoring_handler as H
         from lambda_fn.store import LocalStore
+        from sentinel_core.events import parse_ts
+        from sentinel_core.identity import classify
+        if mode not in RESPONSE_MODES:
+            raise ValueError(f"unknown response mode {mode!r}")
         past, fut = demo(demo_key)
-        self.H, self.model_key, self.demo_key = H, model_key, demo_key
+        self.H, self.model_key, self.demo_key, self.mode = H, model_key, demo_key, mode
         self.art = fit(model_key, past)
         t0 = min(int(i["window_start"]) for i in fut)
         self.store = LocalStore([i for i in past if int(i["window_start"]) < t0][-6000:])
         self.by_min = collections.defaultdict(list)
         for i in fut:
             self.by_min[int(i["window_start"])].append(i)
+        self.records = collections.defaultdict(list)          # principal -> [(time, CloudTrail record)]
+        for r in records(demo_key):
+            self.records[classify(r.get("userIdentity") or {})[1]].append((parse_ts(r["eventTime"]), r))
+        for v in self.records.values():
+            v.sort(key=lambda x: x[0])
         self.first, self.last = t0, max(self.by_min)
         self.now, self.speed, self.state = t0, float(speed), "running"
         self.lock = threading.Lock()
         self.alerts, self.minutes = [], []          # published alerts; per 10 minutes: [start, windows, flagged]
-        self.totals = dict(windows=0, flagged=0, published=0, attack_windows=0, attack_flagged=0)
+        self.incidents = {}                         # principal -> incident
+        self.totals = dict(windows=0, flagged=0, published=0, attack_windows=0, attack_flagged=0, refused=0, refused_attack=0)
+        self.reaction = C.WINDOW_SECONDS + SETTLE_DEFAULT + C.WINDOW_SECONDS   # not SETTLE_SECONDS: tests and shells may set it
         self.thread = threading.Thread(target=self.run, daemon=True)
         self.thread.start()
+
+    def _blocked(self, principal, ws):
+        inc = self.incidents.get(principal)
+        return inc is not None and inc["blocked_at"] is not None and ws >= inc["blocked_at"]
 
     def run(self):
         cfg = self.H.cfg()
@@ -293,9 +379,19 @@ class Live:
                 time.sleep(0.1)
                 continue
             ws = self.now
-            for i in self.by_min.get(ws, ()):
-                self.store.items[(i["principal"], ws)] = dict(i)
-                label[(i["principal"], ws)] = (int(i.get("label", 0) or 0), i.get("attack_name"))
+            with self.lock:
+                for i in self.by_min.get(ws, ()):
+                    lab = int(i.get("label", 0) or 0)
+                    if self._blocked(i["principal"], ws):              # refused by the deny policy: AWS never carries these out
+                        inc = self.incidents[i["principal"]]
+                        inc["refused_windows"] += 1
+                        inc["refused_requests"] += int(float(i.get("total", 0) or 0))
+                        inc["refused_attack"] += lab == 1
+                        self.totals["refused"] += 1
+                        self.totals["refused_attack"] += lab == 1
+                        continue
+                    self.store.items[(i["principal"], ws)] = dict(i)
+                    label[(i["principal"], ws)] = (lab, i.get("attack_name"))
             out = []
             res = self.H.score_window(self.store, self.art, ws, cfg, out.append)
             with self.lock:
@@ -312,14 +408,95 @@ class Live:
                     self.minutes[-1][2] += flagged
                 for r in out:
                     lab, name = label.get((r["principal"], ws), (0, None))
-                    self.alerts.append(dict(t=ws, principal=r["principal"], risk=r["risk"], reasons=r["reasons"], s2=r.get("s2_prob"), label=lab,
-                                            attack_name=name, counters={k: v for k, v in r["counters"].items() if v}))
+                    a = dict(t=ws, principal=r["principal"], risk=r["risk"], reasons=r["reasons"], s2=r.get("s2_prob"), label=lab,
+                             attack_name=name, counters={k: v for k, v in r["counters"].items() if v})
+                    a["incident"] = self._respond(dict(a, flags=self.store.items[(r["principal"], ws)].get("flags") or []), ws)
+                    self.alerts.append(a)
                     self.totals["published"] += 1
                 self.now = ws + 60
             time.sleep(1.0 / max(self.speed, 1.0))
         with self.lock:
             if self.state != "stopped":
                 self.state = "finished"
+
+    # ---- response ----
+    def _respond(self, alert, ws):
+        """Open or update the identity's incident; carry out what the mode allows (in the simulated account). Under self.lock."""
+        from sentinel_response import playbook as P
+        p = alert["principal"]
+        inc = self.incidents.get(p)
+        if inc is None:
+            inc = self.incidents[p] = dict(n=len(self.incidents) + 1, principal=p, opened=ws, last=ws, risk=alert["risk"], alerts=0, attack=None,
+                                           label=0, actions=[], blocked_at=None, blocked_by=None, refused_windows=0, refused_requests=0,
+                                           refused_attack=0)
+        inc["last"], inc["alerts"] = ws, inc["alerts"] + 1
+        if ("none", "low", "medium", "high").index(alert["risk"]) > ("none", "low", "medium", "high").index(inc["risk"]):
+            inc["risk"] = alert["risk"]
+        if alert.get("label") == 1:
+            inc["label"], inc["attack"] = 1, alert.get("attack_name") or inc["attack"]
+        recs = [r for t, r in self.records.get(p, ()) if ws - 900 <= t < ws + 60]
+        have = {(a["id"], a["target"]): a for a in inc["actions"]}
+        for a in P.guard(P.contain(alert, recs, now=ws), alert, self.mode):
+            old = have.get((a["id"], a["target"]))
+            if old is not None and not (old["status"] == "waiting" and a["status"] == "run"):
+                continue
+            if a["status"] == "run":
+                self._carry_out(inc, a, ws + self.reaction, "automatic")
+            if old is None:
+                inc["actions"].append(a)
+            else:
+                old.update(a)
+        return inc["n"]
+
+    def _carry_out(self, inc, a, at, by):
+        a["status"], a["note"], a["done_at"] = "done", "carried out in the simulated account" + (" when you approved it" if by == "you" else ""), at
+        if a["id"] in ("block_user", "revoke_sessions") and (inc["blocked_at"] is None or at < inc["blocked_at"]):
+            inc["blocked_at"], inc["blocked_by"] = at, by
+
+    def _incident(self, n):
+        inc = next((v for v in self.incidents.values() if v["n"] == int(n)), None)
+        if inc is None:
+            raise KeyError("no such incident")
+        return inc
+
+    def approve(self, n):
+        """A person approves the incident's waiting actions: they take effect at the next simulated minute."""
+        with self.lock:
+            inc = self._incident(n)
+            at = self.now + C.WINDOW_SECONDS
+            done = 0
+            for a in inc["actions"]:
+                if a["status"] == "waiting" and a["calls"]:
+                    self._carry_out(inc, a, at, "you")
+                    done += 1
+            return done
+
+    def restore(self, n):
+        """The undo plan for an incident, carried out on a simulated copy of the account, and what the block saved."""
+        from sentinel_response import restore as R, sim
+        with self.lock:
+            inc = dict(self._incident(n))
+            recs = [r for t, r in self.records.get(inc["principal"], ()) if t < self.now]
+        if not recs:
+            return dict(available=False, reason="This replay keeps only per-minute counters for this identity, not its CloudTrail records. "
+                                                "The undo plan needs the records: run scripts/respond.py plan on your trail logs.")
+        got = sim.simulate(recs, inc["principal"], block_at=inc["blocked_at"])
+        if not got.get("plan"):
+            return dict(available=False, reason=got.get("reason") or "nothing to plan")
+        free = sim.simulate(recs, inc["principal"]) if inc["blocked_at"] else got
+        plan, steps = got["plan"], got["steps"]
+        counts = collections.Counter(x["status"] for x in steps)
+        paused = [a.get("done_at") for a in inc["actions"] if a["id"] == "pause_lifecycle" and a["status"] == "done"]
+        return dict(available=True, principal=inc["principal"], as_of=self.now, blocked_at=inc["blocked_at"], plan=plan,
+                    lifecycle_paused_at=min(paused) if paused else None,
+                    summary=plan["summary"], deadline=plan["deadline"], config=plan["config"], exposed=plan["exposed"][:6],
+                    steps=([f"Done: the attacker was blocked at {time.strftime('%H:%M UTC', time.gmtime(inc['blocked_at']))}, so nothing put back is "
+                             "damaged again."] + R.steps_text(plan, steps)[1:] if inc["blocked_at"] else R.steps_text(plan, steps)), counts=dict(counts), files_before=got["files_before"], damaged=got["damaged"],
+                    intact_after=got["intact_after"], refused=got["refused"], requests=got["requests"], ok=got["ok"],
+                    without=dict(damaged=free["damaged"], lost=sum(1 for x in free["steps"] if x["status"] in ("lost", "not versioned")),
+                                 exposed=free["plan"]["summary"]["exposed_files"]) if inc["blocked_at"] else None,
+                    files=[dict(bucket=x["bucket"], key=x["key"], did=x["did"], status=x["status"], note=x["note"]) for x in steps[:40]],
+                    files_total=len(steps))
 
     def control(self, action, speed=None):
         with self.lock:
@@ -330,9 +507,12 @@ class Live:
 
     def view(self, since=0):
         with self.lock:
+            incs = sorted(self.incidents.values(), key=lambda v: v["n"])
             return dict(state=self.state, now=self.now, first=self.first, last=self.last, speed=self.speed, progress=(self.now - self.first) / max(self.last - self.first, 60),
                         totals=dict(self.totals), minutes=[list(m) for m in self.minutes], alerts=self.alerts[since:], alerts_total=len(self.alerts),
-                        model=MODELS[self.model_key]["name"], demo=DEMOS[self.demo_key]["name"])
+                        model=MODELS[self.model_key]["name"], demo=DEMOS[self.demo_key]["name"], mode=self.mode, mode_name=RESPONSE_MODES[self.mode],
+                        reaction=self.reaction, has_records=bool(self.records),
+                        incidents=[dict(v, actions=[dict(a) for a in v["actions"]]) for v in incs])
 
 
 def jsonable(o):

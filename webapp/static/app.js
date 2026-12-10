@@ -2,7 +2,7 @@
 // S3 Sentinel local console. Everything that comes from logs (user names, reasons) is inserted with textContent, never as HTML.
 
 const $ = (s) => document.querySelector(s);
-const state = { status: null, upload: null, job: null, live: null, liveSince: 0, liveTimer: null, results: null };
+const state = { status: null, upload: null, job: null, live: null, liveSince: 0, liveTimer: null, results: null, incSig: "", undo: {}, cmdOpen: new Set() };
 
 // ---------- helpers ----------
 function el(tag, attrs, ...kids) {
@@ -57,45 +57,69 @@ async function api(path, opts = {}) {
 function show(node, on) { node.classList.toggle("hidden", !on); }
 function errorBox(node, msg) { node.textContent = msg || ""; show(node, !!msg); }
 
-// ---------- tooltip ----------
+// ---------- tooltip: built once; its text changes only when the column under the pointer changes, and it moves once per frame ----------
 const tip = $("#tip");
-function tipShow(ev, value, label, color) {
-  tip.replaceChildren(el("div", { class: "tv", text: value }), el("div", {}, color ? el("span", { class: "tk", "data-c": color }) : null, label));
-  const k = tip.querySelector(".tk"); if (k) k.style.background = color;
-  show(tip, true);
-  const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8), y = Math.max(ev.clientY - tip.offsetHeight - 10, 8);
-  tip.style.left = x + "px"; tip.style.top = y + "px";
+const tipV = el("div", { class: "tv" }), tipK = el("span", { class: "tk" }), tipL = document.createTextNode("");
+tip.append(tipV, el("div", {}, tipK, tipL));
+let tipSize = null, tipFrame = 0, tipX = 0, tipY = 0;
+function tipSet(value, label, color) {
+  tipV.textContent = value; tipL.data = label; tipK.style.background = color;
+  show(tip, true); tipSize = null;
 }
-const tipHide = () => show(tip, false);
+function tipMove(ev) {
+  tipX = ev.clientX; tipY = ev.clientY;
+  if (tipFrame) return;
+  tipFrame = requestAnimationFrame(() => {
+    tipFrame = 0;
+    if (!tipSize) tipSize = [tip.offsetWidth, tip.offsetHeight];
+    const x = Math.min(tipX + 14, window.innerWidth - tipSize[0] - 8), y = Math.max(tipY - tipSize[1] - 10, 8);
+    tip.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+  });
+}
+const tipHide = () => { show(tip, false); tipSize = null; };
+const debounce = (fn, ms) => { let h = 0; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
+const isActive = (view) => $("#view-" + view).classList.contains("active");
 
-// ---------- column chart: one series, thin bars, 4px rounded tops, recessive grid, a hover target per column ----------
+// ---------- column chart: one series, thin bars, 4px rounded tops, recessive grid; all bars are one path and one overlay reads the hover ----------
 function niceMax(v) {                            // counts: a top that halves into a whole number
   if (v <= 0) return 2;
   if (v <= 10) return Math.max(2, Math.ceil(v / 2) * 2);
   const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 4, 5, 10]) if (m * p >= v) return m * p; return 10 * p;
 }
-function columnChart(host, data, { value, color, title, height = 130, label, step = 3600, axis = true }) {
-  const W = Math.max(host.clientWidth || 0, 320), H = height, L = 44, R = 8, T = 8, B = axis ? 22 : 8;
+function columnChart(host, data, { value, color, title, height = 130, label, step = 3600, axis = true, width }) {
+  const W = Math.max(width || host.clientWidth || 0, 320), H = height, L = 44, R = 8, T = 8, B = axis ? 22 : 8;
   const pw = W - L - R, ph = H - T - B, n = Math.max(data.length, 1), band = pw / n, bw = Math.max(1, Math.min(24, band - 2));
-  const max = niceMax(Math.max(0, ...data.map(value)));
+  const vals = data.map(value), max = niceMax(Math.max(0, ...vals));
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
   for (const f of [0, 0.5, 1]) {
     const y = T + ph - f * ph;
     svg.append(svgEl("line", { x1: L, x2: W - R, y1: y, y2: y, class: f === 0 ? "baseline" : "gridline" }));
     const tx = svgEl("text", { x: L - 6, y: y + 4, "text-anchor": "end", class: "tick" }); tx.textContent = int(Math.round(max * f)); svg.append(tx);
   }
-  data.forEach((d, i) => {
-    const v = value(d), h = (v / max) * ph, x = L + i * band + (band - bw) / 2, y0 = T + ph, y = y0 - h, r = Math.min(4, bw / 2, h);
-    if (h > 0) {
-      const p = `M${x},${y0} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${y0} Z`;
-      svg.append(svgEl("path", { d: p, fill: color, class: "mark" }));
-    }
-    const hit = svgEl("rect", { x: L + i * band, y: T, width: band, height: ph, fill: "transparent", tabindex: "-1" });
-    const lab = `${label} · ${when(d.t)}${step > 60 ? "–" + when(d.t + step, false) : ""} UTC`;
-    hit.addEventListener("pointermove", (ev) => tipShow(ev, int(v), lab, color));
-    hit.addEventListener("pointerleave", tipHide);
-    svg.append(hit);
+  const hover = svgEl("rect", { x: L, y: T, width: band, height: ph, class: "hoverband", visibility: "hidden" });
+  svg.append(hover);
+  let p = "";
+  vals.forEach((v, i) => {
+    const h = (v / max) * ph, x = L + i * band + (band - bw) / 2, y0 = T + ph, y = y0 - h, r = Math.min(4, bw / 2, h);
+    if (h > 0) p += `M${x.toFixed(1)},${y0} V${(y + r).toFixed(1)} Q${x.toFixed(1)},${y.toFixed(1)} ${(x + r).toFixed(1)},${y.toFixed(1)} H${(x + bw - r).toFixed(1)} `
+      + `Q${(x + bw).toFixed(1)},${y.toFixed(1)} ${(x + bw).toFixed(1)},${(y + r).toFixed(1)} V${y0} Z`;
   });
+  if (p) svg.append(svgEl("path", { d: p, fill: color, class: "mark" }));
+  const hit = svgEl("rect", { x: L, y: T, width: pw, height: ph, fill: "transparent" });
+  let cur = -1;
+  hit.addEventListener("pointermove", (ev) => {
+    const box = svg.getBoundingClientRect(), x = (ev.clientX - box.left) * W / box.width;
+    const i = Math.min(data.length - 1, Math.max(0, Math.floor((x - L) / band)));
+    if (i !== cur && data.length) {
+      cur = i;
+      const d = data[i];
+      hover.setAttribute("x", L + i * band); hover.removeAttribute("visibility");
+      tipSet(int(vals[i]), `${label} · ${when(d.t)}${step > 60 ? "–" + when(d.t + step, false) : ""} UTC`, color);
+    }
+    tipMove(ev);
+  });
+  hit.addEventListener("pointerleave", () => { cur = -1; hover.setAttribute("visibility", "hidden"); tipHide(); });
+  svg.append(hit);
   if (axis && data.length) {                       // day boundaries, at most ~8 labels
     const every = Math.max(1, Math.ceil(data.length / 8));
     let last = null;
@@ -126,12 +150,63 @@ function initTheme() {
     if (state.lastLive) renderLiveChart(state.lastLive);
   });
 }
+
+// ---------- click sounds: a soft "bubble" made in the browser with Web Audio (no sound files); the header switch turns it off ----------
+const sound = { ctx: null, on: localStorage.getItem("sentinel-sound") !== "off", last: 0, idle: 0 };
+async function bubble(pitch = 1, level = 1) {
+  if (!sound.on) return;
+  const now = performance.now();
+  if (now - sound.last < 35) return;                // one sound per click, even if two events fire
+  sound.last = now;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = sound.ctx || (sound.ctx = new Ctx({ latencyHint: "interactive" }));
+    if (ctx.state !== "running") await ctx.resume();
+    const t = ctx.currentTime + 0.004, f = 320 * pitch * (0.95 + Math.random() * 0.1);   // a little variety, so repeats don't sound robotic
+    const osc = ctx.createOscillator(), soft = ctx.createBiquadFilter(), gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(f, t);
+    osc.frequency.exponentialRampToValueAtTime(f * 2.5, t + 0.085);   // the rising "bloop" of a bubble
+    soft.type = "lowpass"; soft.frequency.value = 2200;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.09 * level, t + 0.012);    // a soft start, no click
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+    osc.connect(soft).connect(gain).connect(ctx.destination);
+    osc.start(t); osc.stop(t + 0.18);
+    clearTimeout(sound.idle);                       // let the audio device rest between clicks
+    sound.idle = setTimeout(() => { if (ctx.state === "running") ctx.suspend(); }, 1500);
+  } catch (e) { /* sound is only a nicety */ }
+}
+function soundFor(target) {
+  const t = target.closest("button, a, summary, label.btn");
+  if (!t || t.disabled) return null;
+  if (t.matches("[role=tab]")) return [1.3, 0.75];           // tabs: a lighter, higher bubble
+  if (t.matches(".linkbtn.danger")) return [0.8, 0.8];        // delete: a lower one
+  if (t.matches(".btn:not(.ghost)")) return [1, 1];           // main buttons: the full bubble
+  return [1.15, 0.8];
+}
+function initSound() {
+  const b = $("#sound");
+  const paint = () => { b.setAttribute("aria-pressed", String(sound.on)); b.title = sound.on ? "Click sounds are on" : "Click sounds are off"; };
+  paint();
+  b.addEventListener("click", () => {
+    sound.on = !sound.on;
+    localStorage.setItem("sentinel-sound", sound.on ? "on" : "off");
+    paint();
+    if (sound.on) bubble(1.2);
+  });
+  document.addEventListener("click", (ev) => { if (ev.target.closest("#sound")) return; const s = soundFor(ev.target); if (s) bubble(...s); }, true);
+  document.addEventListener("change", (ev) => { if (ev.target.matches("select")) bubble(0.9, 0.7); }, true);
+}
 function go(view, keepHash) {
   if (!document.getElementById("view-" + view)) view = "overview";
   if (!keepHash && location.hash.slice(1).split("/")[0] !== view) history.replaceState(null, "", "#" + view);
   document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
   document.querySelectorAll("section.view").forEach((s) => s.classList.toggle("active", s.id === "view-" + view));
-  if (view === "analyse" && state.results) renderChart(state.results);
+  tipHide();
+  if (view === "analyse" && state.results) renderChart(state.results);   // charts are drawn only on the visible tab, at its width
+  if (view === "live" && state.lastLive) renderLiveChart(state.lastLive);
 }
 
 // ---------- overview, models, reports ----------
@@ -143,16 +218,19 @@ function renderOverview() {
   $("#ov-model").textContent = rec ? rec.name : "–";
   $("#ov-model-s").textContent = rec ? rec.note : "No model found in artifacts/.";
   const start = $("#ov-start");
+  const step = (n, title, ...kids) => el("div", { class: "card step" }, el("span", { class: "stepnum", "aria-hidden": "true", text: n.padStart(2, "0") }), el("h2", { text: title }), ...kids);
   start.replaceChildren(
-    el("div", { class: "card" }, el("h2", { text: "1. See it on recorded data" }), el("p", { class: "muted small", text: "Run a model over a recorded company or a real account and see every alert explained." }),
+    step("1", "See it on recorded data", el("p", { class: "muted small", text: "Run a model over a recorded company or a real account and see every alert explained." }),
       el("button", { class: "btn", type: "button", text: "Analyse a demo", onclick: () => go("analyse") })),
-    el("div", { class: "card" }, el("h2", { text: "2. Watch it work live" }), el("p", { class: "muted small", text: "Replay two days of activity through the Lambda's own code and watch the alerts arrive." }),
+    step("2", "Watch it work live", el("p", { class: "muted small", text: "Replay two days of activity through the Lambda's own code and watch the alerts arrive." }),
       el("button", { class: "btn", type: "button", text: "Open the live monitor", onclick: () => go("live") })),
-    el("div", { class: "card" }, el("h2", { text: "3. Try your own logs" }), el("p", { class: "muted small", text: "Upload CloudTrail S3 data events or S3 access logs. They are read here and never sent anywhere." }),
+    step("3", "Try your own logs", el("p", { class: "muted small", text: "Upload CloudTrail S3 data events or S3 access logs. They are read here and never sent anywhere." }),
       el("button", { class: "btn ghost", type: "button", text: "Upload logs", onclick: () => { go("analyse"); $("#an-source").value = "upload"; onSource(); } })));
+  start.classList.toggle("g3", !s.datasets);            // three cards in a row; with the datasets card, two by two
+  start.classList.toggle("g2", !!s.datasets);
   if (s.datasets) {
     const mb = Math.round(s.datasets.size / 1048576);
-    start.append(el("div", { class: "card" }, el("h2", { text: "4. Train on your own computer" }),
+    start.append(step("4", "Train on your own computer",
       el("p", { class: "muted small", text: "Every dataset the models were trained and tested on, in one file. Unpack it into the raw folder of your copy of the "
         + "project (CONTRIBUTING.md, \"Datasets\")." }),
       s.datasets.sha256 ? el("p", { class: "muted small mono breakall", text: `SHA-256 ${s.datasets.sha256}` }) : null,
@@ -306,7 +384,7 @@ async function runAnalysis() {
     const { job } = await api("/api/analyse", { method: "POST", json: { model, source, learn_fraction: Number($("#an-frac").value) / 100 } });
     for (;;) {
       const j = await api("/api/jobs/" + job);
-      $("#an-bar").style.width = pct(j.progress, 0);
+      $("#an-bar").style.transform = `scaleX(${Math.min(Math.max(j.progress || 0, 0), 1)})`;
       $("#an-msg").textContent = j.message;
       if (j.status === "done") { state.results = j.result; renderResults(j.result); break; }
       if (j.status === "error") throw new Error(j.error);
@@ -322,8 +400,9 @@ function renderResults(r) {
   $("#an-source-line").replaceChildren(el("b", { text: r.model.name }), ` on ${src.name || "the data"}. Learned the habits of ${int(d.learned_users)} users from ${int(d.learned_windows)} minutes of activity `,
     `(${when(d.learned_from)} to ${when(d.learned_to)} UTC), then scored ${int(s.scored)} minutes (${when(d.scored_from)} to ${when(d.scored_to)} UTC).`);
   const q = src.quality;
-  $("#an-quality").textContent = q ? `Data check: ${q.verdict || "–"}. ${(q.reasons || []).join("; ")}${q.reasons && q.reasons.length ? "." : ""} ` +
-    "A short or thin history gives more false alarms: weeks of logs are needed before trusting the result." : (src.note || "");
+  const sentence = (xs) => (xs && xs.length ? xs.join("; ").replace(/^./, (c) => c.toUpperCase()) + ". " : "");
+  $("#an-quality").textContent = q ? `Data check: ${q.verdict || "–"}. ${sentence(q.reasons)}${q.notes && q.notes.length ? `Note: ${q.notes.join("; ")}. ` : ""}` +
+    "A short history gives more false alarms; days or weeks of logs make the result more trustworthy." : (src.note || "");
   const tiles = [tile("Minutes scored", int(s.scored), `${int(s.users)} users and applications`), tile("Alerts", int(s.flagged), `${int(s.high)} high, ${int(s.medium)} medium`)];
   if (s.labelled) {
     tiles.push(tile("False alarms", `${int(s.false_alarms)} of ${int(s.normal)}`, `${pct(s.false_alarms / Math.max(s.normal, 1))} of normal minutes`));
@@ -334,6 +413,9 @@ function renderResults(r) {
   }
   $("#an-tiles").replaceChildren(...tiles);
   renderChart(r);
+  const ct = $("#an-chart-table");
+  ct.replaceChildren(el("tr", {}, el("th", { text: "Hour (UTC)" }), el("th", { class: "n", text: "Minutes scored" }), el("th", { class: "n", text: "Alerts" }), el("th", { class: "n", text: "Attack minutes" })),
+    ...r.timeline.map((d) => el("tr", {}, el("td", { class: "num", text: when(d.t) }), el("td", { class: "n", text: int(d.windows) }), el("td", { class: "n", text: int(d.flagged) }), el("td", { class: "n", text: int(d.attack) }))));
   // the attacks
   show($("#an-attacks-card"), r.attacks.length > 0);
   const at = $("#an-attacks");
@@ -349,7 +431,7 @@ function renderResults(r) {
   // users
   const ut = $("#an-users"), maxw = Math.max(1, ...r.users.map((u) => u.windows));
   ut.replaceChildren(el("tr", {}, el("th", { text: "User or application" }), el("th", { text: "Known from the learning period" }), el("th", { class: "n", text: "Minutes" }),
-    el("th", { text: "Normal minutes flagged" }), s.labelled ? el("th", { class: "n", text: "Attack minutes flagged" }) : null));
+    el("th", s.labelled ? { text: "Normal minutes flagged" } : { text: "Minutes flagged", title: "These logs have no attack labels, so this counts every alert" }), s.labelled ? el("th", { class: "n", text: "Attack minutes flagged" }) : null));
   for (const u of r.users) {
     const share = u.flagged / Math.max(u.windows - u.attack, 1);
     const bar = el("div", { class: "inbar" }, el("div", { class: "track" }, el("div", { class: "fill bad" })), el("span", { class: "num", text: `${int(u.flagged)} (${pct(share)})` }));
@@ -360,13 +442,11 @@ function renderResults(r) {
   $("#an-results").classList.remove("dim");
 }
 function renderChart(r) {
-  const host = $("#an-chart");
-  host.replaceChildren();
-  columnChart(host, r.timeline, { value: (d) => d.windows, color: css("--series-1"), title: "Minutes of activity scored", label: "minutes scored", axis: false, height: 120 });
-  columnChart(host, r.timeline, { value: (d) => d.flagged, color: css("--critical"), title: "Alerts raised", label: "alerts", height: 110 });
-  const t = $("#an-chart-table");
-  t.replaceChildren(el("tr", {}, el("th", { text: "Hour (UTC)" }), el("th", { class: "n", text: "Minutes scored" }), el("th", { class: "n", text: "Alerts" }), el("th", { class: "n", text: "Attack minutes" })),
-    ...r.timeline.map((d) => el("tr", {}, el("td", { class: "num", text: when(d.t) }), el("td", { class: "n", text: int(d.windows) }), el("td", { class: "n", text: int(d.flagged) }), el("td", { class: "n", text: int(d.attack) }))));
+  if (!isActive("analyse")) return;                  // drawn again when the tab opens
+  const host = $("#an-chart"), width = host.clientWidth, frag = document.createDocumentFragment();
+  columnChart(frag, r.timeline, { value: (d) => d.windows, color: css("--series-1"), title: "Minutes of activity scored", label: "minutes scored", axis: false, height: 120, width });
+  columnChart(frag, r.timeline, { value: (d) => d.flagged, color: css("--critical"), title: "Alerts raised", label: "alerts", height: 110, width });
+  host.replaceChildren(frag);
 }
 function truth(a) {
   if (a.label === 1) return el("span", { class: "badge attack", text: "real attack" + (a.attack_name ? ": " + human(a.attack_name) : "") });
@@ -393,9 +473,10 @@ async function liveStart() {
   errorBox($("#lv-error"), "");
   $("#lv-start").disabled = true;
   try {
-    const { session } = await api("/api/live", { method: "POST", json: { model: $("#lv-model").value, demo: $("#lv-demo").value, speed: Number($("#lv-speed").value) } });
-    state.live = session; state.liveSince = 0;
+    const { session } = await api("/api/live", { method: "POST", json: { model: $("#lv-model").value, demo: $("#lv-demo").value, speed: Number($("#lv-speed").value), mode: $("#lv-mode").value } });
+    state.live = session; state.liveSince = 0; state.incSig = ""; state.undo = {}; state.cmdOpen.clear();
     $("#lv-feed").replaceChildren(el("div", { class: "muted small", text: "Learning the users' habits, then replaying…" }));
+    $("#lv-inc").replaceChildren(el("div", { class: "muted small", text: "No incident yet." })); $("#lv-inc-s").textContent = "";
     show($("#lv-panel"), true);
     $("#lv-pause").disabled = false; $("#lv-stop").disabled = false; $("#lv-pause").textContent = "Pause";
     clearInterval(state.liveTimer);
@@ -408,7 +489,7 @@ async function livePoll() {
   try { v = await api(`/api/live/${state.live}?since=${state.liveSince}`); } catch (e) { errorBox($("#lv-error"), e.message); clearInterval(state.liveTimer); return; }
   state.lastLive = v;
   $("#lv-clock").textContent = when(v.now);
-  $("#lv-bar").style.width = pct(Math.min(v.progress, 1), 1);
+  $("#lv-bar").style.transform = `scaleX(${Math.min(Math.max(v.progress || 0, 0), 1)})`;
   $("#lv-state").textContent = `${v.model} · ${v.demo} · ${v.state}`;
   $("#lv-windows").textContent = int(v.totals.windows);
   $("#lv-sent").textContent = int(v.totals.published);
@@ -417,16 +498,19 @@ async function livePoll() {
   if (v.alerts.length) {
     const feed = $("#lv-feed");
     if (state.liveSince === 0) feed.replaceChildren();
+    const frag = document.createDocumentFragment();     // newest first, added in one go
     for (const a of v.alerts) {
-      feed.prepend(el("div", { class: "alert" },
+      frag.prepend(el("div", { class: "alert " + a.risk },
         el("div", { class: "head" }, el("span", { class: "badge " + a.risk, text: a.risk }), el("span", { class: "who mono", text: shortUser(a.principal), title: a.principal }),
           el("span", { class: "muted small num", text: when(a.t) + " UTC" }), truth(a)),
         el("div", { class: "small muted mt4", text: whatHappened(a.counters) }),
         el("ul", { class: "reasons small mt4" }, ...a.reasons.slice(0, 3).map((x) => el("li", { text: x })))));
     }
+    feed.prepend(frag);
     while (feed.children.length > 250) feed.lastChild.remove();
     state.liveSince += v.alerts.length;
   }
+  renderIncidents(v);
   renderLiveChart(v);
   if (v.state === "finished" || v.state === "stopped") {
     clearInterval(state.liveTimer);
@@ -435,15 +519,105 @@ async function livePoll() {
   }
 }
 function renderLiveChart(v) {
-  const host = $("#lv-chart"), data = v.minutes.map(([t, w, f]) => ({ t, windows: w, flagged: f }));
-  host.replaceChildren();
-  columnChart(host, data, { value: (d) => d.windows, color: css("--series-1"), title: "Minutes of activity scored", label: "minutes scored", axis: false, height: 110, step: 600 });
-  columnChart(host, data, { value: (d) => d.flagged, color: css("--critical"), title: "Minutes flagged", label: "flagged", height: 100, step: 600 });
+  if (!isActive("live")) return;                     // drawn again when the tab opens
+  const host = $("#lv-chart"), width = host.clientWidth, frag = document.createDocumentFragment();
+  const data = v.minutes.map(([t, w, f]) => ({ t, windows: w, flagged: f }));
+  columnChart(frag, data, { value: (d) => d.windows, color: css("--series-1"), title: "Minutes of activity scored", label: "minutes scored", axis: false, height: 110, step: 600, width });
+  columnChart(frag, data, { value: (d) => d.flagged, color: css("--critical"), title: "Minutes flagged", label: "flagged", height: 100, step: 600, width });
+  host.replaceChildren(frag);
 }
 async function liveControl(action) {
   if (!state.live) return;
   try { await api(`/api/live/${state.live}/control`, { method: "POST", json: { action } }); } catch (e) { errorBox($("#lv-error"), e.message); }
   if (action === "pause" || action === "resume") $("#lv-pause").textContent = action === "pause" ? "Resume" : "Pause";
+}
+
+// ---------- incidents and response (simulated: the console never contacts AWS) ----------
+const ACT_STATE = { done: "done", waiting: "waiting for you", suggested: "suggested", skipped: "not done: protected identity", failed: "failed" };
+const FILE_PLAN = { "copy back": "copy the earlier version back", undelete: "remove the delete marker", created: "new file: review, then delete",
+  remove: "delete (new file)", lost: "lost: restore from a backup", "not versioned": "no old versions: restore from a backup",
+  conflict: "changed by someone else since: decide", fine: "already fine", failed: "failed" };
+const bytes = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + " GB" : n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : n >= 1e3 ? Math.round(n / 1e3) + " kB" : int(n) + " bytes");
+function incidentState(inc, mode) {
+  if (inc.blocked_at) return el("span", { class: "state blocked", text: `Blocked ${when(inc.blocked_at, false)} UTC · ${inc.blocked_by === "you" ? "approved by you" : "automatic"}` });
+  if (inc.actions.some((a) => a.status === "waiting")) return el("span", { class: "state waiting", text: "Waiting for you" });
+  return el("span", { class: "state", text: mode === "suggest" ? "Actions suggested" : "Not blocked" });
+}
+function renderIncidents(v) {
+  const incs = v.incidents || [];
+  const sig = JSON.stringify(incs.map((i) => [i.n, i.alerts, i.risk, i.blocked_at, i.refused_windows, i.actions.map((a) => a.status)]));
+  if (sig === state.incSig) return;                  // redrawn only when something changed
+  state.incSig = sig;
+  $("#lv-inc-s").textContent = (incs.length ? `${incs.length} ${incs.length === 1 ? "identity" : "identities"} · ` : "") + v.mode_name;
+  if (!incs.length) return;
+  const frag = document.createDocumentFragment();
+  for (const inc of [...incs].reverse()) {           // newest first
+    const waiting = inc.actions.some((a) => a.status === "waiting" && a.calls.length);
+    const acts = el("ul", { class: "acts" }, ...inc.actions.map((a) => el("li", { class: a.status },
+      el("span", { class: "dot" }), el("div", { class: "t" }, a.title, el("span", { class: "tag", text: ACT_STATE[a.status] || a.status })),
+      el("div", { class: "d", text: [a.why, a.manual, a.status !== "done" ? a.note : "", a.status === "done" && a.done_at ? `in effect from ${when(a.done_at, false)} UTC` : ""].filter(Boolean).join(" · ") }))));
+    const cli = inc.actions.flatMap((a) => [...(a.cli || []).map((c) => `# ${a.title}\n${c}`), ...(a.undo_cli || []).map((c) => `# undo: ${a.title}\n${c}`)]);
+    const cmds = cli.length ? el("details", { class: "cmds small", open: state.cmdOpen.has(inc.n) || null,
+      ontoggle: (e) => { if (e.target.open) state.cmdOpen.add(inc.n); else state.cmdOpen.delete(inc.n); } },
+    el("summary", { text: "The AWS CLI commands, and how to undo each" }), el("pre", { text: cli.join("\n\n") })) : null;
+    const own = inc.refused_windows - inc.refused_attack;
+    const msg = !inc.blocked_at ? "" : !inc.refused_windows ? "Nothing refused yet." :
+      `Refused after the block: ${int(inc.refused_windows)} minutes of activity (${int(inc.refused_requests)} requests)` +
+      (inc.refused_attack ? `: ${int(inc.refused_attack)} of the attacker's` + (own ? `, ${int(own)} of this identity's normal work (it needs new credentials)` : "") :
+        own ? `, all of it this identity's normal work: it needs new credentials` : "") + ".";
+    frag.append(el("div", { class: "incident" },
+      el("div", { class: "head" }, el("span", { class: "badge " + inc.risk, text: inc.risk }), el("span", { class: "who mono", text: shortUser(inc.principal), title: inc.principal }),
+        el("span", { class: "muted small num", text: `since ${when(inc.opened, false)} UTC · ${int(inc.alerts)} ${inc.alerts === 1 ? "alert" : "alerts"}` }),
+        inc.label === 1 ? el("span", { class: "badge attack", text: "real attack" + (inc.attack ? ": " + human(inc.attack) : "") }) : null,
+        el("span", { class: "spacer" }), incidentState(inc, v.mode)),
+      acts, cmds,
+      el("div", { class: "foot" }, el("span", { class: "msg", text: msg }), el("span", { class: "spacer" }),
+        waiting ? el("button", { class: "btn sm", type: "button", text: "Approve", onclick: () => approveIncident(inc.n) }) : null,
+        el("button", { class: "btn ghost sm", type: "button", text: state.undo[inc.n] ? "Refresh undo plan" : "Undo plan", onclick: () => loadUndo(inc.n) })),
+      state.undo[inc.n] || null));
+  }
+  $("#lv-inc").replaceChildren(frag);
+}
+async function approveIncident(n) {
+  try { await api(`/api/live/${state.live}/incident/${n}/approve`, { method: "POST", json: {} }); } catch (e) { errorBox($("#lv-error"), e.message); }
+  livePoll();
+}
+async function loadUndo(n) {
+  const panel = state.undo[n] || el("div", { class: "undo" });
+  state.undo[n] = panel;
+  panel.replaceChildren(el("div", { class: "muted small", text: "Replaying the attack on a copy of the account, then putting the files back…" }));
+  state.incSig = "";
+  if (state.lastLive) renderIncidents(state.lastLive);
+  try { renderUndo(panel, n, await api(`/api/live/${state.live}/incident/${n}/restore`)); } catch (e) { panel.replaceChildren(el("div", { class: "notice err", text: e.message })); }
+}
+function renderUndo(panel, n, d) {
+  if (!d.available) { panel.replaceChildren(el("div", { class: "muted small", text: d.reason })); return; }
+  const s = d.summary, c = d.counts || {};
+  const back = (c["copy back"] || 0) + (c.undelete || 0), lost = (c.lost || 0) + (c["not versioned"] || 0);
+  const kids = [el("div", { class: "grid g4" },
+    tile("Files damaged", int(d.damaged), "deleted, overwritten or re-encrypted"),
+    tile("Put back", int(back), !d.ok ? "some could not be put back" : back ? "checked: the same content as before the attack" : "nothing to put back"),
+    tile("Need a backup", int(lost), lost ? "every earlier version was destroyed" : "none"),
+    tile("Possibly stolen", int(s.exposed_files), s.exposed_bytes ? bytes(s.exposed_bytes) + " read" : "files read"))];
+  if (d.without) {
+    const saved = [d.without.damaged - d.damaged > 0 ? `${int(d.without.damaged - d.damaged)} files from damage` : "",
+      d.without.lost - lost > 0 ? `${int(d.without.lost - lost)} from being lost for good` : "",
+      d.without.exposed - s.exposed_files > 0 ? `${int(d.without.exposed - s.exposed_files)} from being read` : ""].filter(Boolean);
+    kids.push(el("div", { class: "notice ok small", text: saved.length ? `The block saved ${saved.join(", ")} (compared with no block, up to ${when(d.as_of, false)} UTC).`
+      : "The attack had done its damage before the block took effect: the undo plan below puts it right." }));
+  }
+  if (d.deadline) kids.push(el("div", { class: "notice mt8 small" + (d.lifecycle_paused_at ? " ok" : ""), text: `The attacker's lifecycle rule lets S3 delete old versions from ${when(d.deadline)} UTC. ` +
+    (d.lifecycle_paused_at ? `The response switched it off at ${when(d.lifecycle_paused_at, false)} UTC.` : "Switch it off before then.") }));
+  kids.push(el("h3", { text: "What to do, in order" }), el("ol", { class: "steps small" }, ...d.steps.map((t) => el("li", { text: t }))));
+  if (d.config.length) kids.push(el("h3", { text: "Settings the attacker changed" }), el("ul", { class: "reasons small" }, ...d.config.map((x) => el("li", { text: `${when(x.t, false)} UTC · ${x.event} on ${x.bucket}: ${x.what.join("; ") || "-"}` }))));
+  if (d.files.length) {
+    kids.push(el("h3", { text: `Files (${int(d.files_total)})` + (d.files_total > d.files.length ? `, the first ${d.files.length}` : "") }),
+      el("div", { class: "tablewrap scroll" }, el("table", {}, el("tr", {}, el("th", { text: "File" }), el("th", { text: "What happened" }), el("th", { text: "Undo" })),
+        ...d.files.map((f) => el("tr", {}, el("td", { class: "mono breakall", text: `${f.bucket}/${f.key}` }), el("td", { text: f.did.join(", ") }), el("td", { text: FILE_PLAN[f.status] || f.status }))))));
+  }
+  kids.push(el("div", { class: "row mt12" }, el("a", { class: "btn ghost sm", href: `/api/live/${state.live}/incident/${n}/plan.json`, download: `undo-plan-incident-${n}.json`, text: "Download the plan (JSON)" }),
+    el("span", { class: "small muted", text: `In AWS: python scripts/respond.py restore --plan undo-plan-incident-${n}.json (a dry run), then add --execute.` })));
+  panel.replaceChildren(...kids);
 }
 
 // ---------- start ----------
@@ -453,6 +627,7 @@ function renderAccess() {
   const net = acc.via === "tailscale" ? "your Tailscale network" : "your Wi-Fi";
   const where = [acc.share ? net : null, acc.mode === "internet" ? "the internet" : null].filter(Boolean).join(" and ");
   $("#scope").textContent = acc.via === "tailscale" ? `Console · ${net} (with key)` : `Console · this computer and ${where} (with key)`;
+  $("#scope").title = $("#scope").textContent;     // the pill may be cut short on narrow screens
   $("#ov-runs").textContent = location.host;
   const kids = [];
   if (acc.internet) kids.push("From anywhere: ", el("span", { class: "mono breakall", text: acc.internet }), ". ");
@@ -480,12 +655,13 @@ async function load() {
 }
 document.addEventListener("DOMContentLoaded", async () => {
   initTheme();
+  initSound();
   document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => go(b.dataset.view)));
   $("#an-source").addEventListener("change", onSource);
   $("#an-frac").addEventListener("input", () => { $("#an-frac-v").textContent = $("#an-frac").value + "%"; });
   $("#an-run").addEventListener("click", runAnalysis);
   $("#an-risk").addEventListener("change", renderAlerts);
-  $("#an-q").addEventListener("input", renderAlerts);
+  $("#an-q").addEventListener("input", debounce(renderAlerts, 140));   // redraw the table once typing pauses
   $("#an-files").addEventListener("change", (e) => uploadFiles([...e.target.files]));
   const drop = $("#an-drop");
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
@@ -498,15 +674,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!confirm("Remove every uploaded log file from this computer's console folder?")) return;
     await api("/api/uploads", { method: "DELETE" }); state.upload = null; await load();
   });
-  window.addEventListener("resize", () => { if (state.results) renderChart(state.results); if (state.lastLive) renderLiveChart(state.lastLive); });
+  window.addEventListener("resize", debounce(() => { if (state.results) renderChart(state.results); if (state.lastLive) renderLiveChart(state.lastLive); }, 150));
   try { await load(); } catch (e) { document.querySelector("main").prepend(el("div", { class: "notice err", text: "The console could not load: " + e.message })); return; }
   route();
 });
-// links such as #analyse, #analyse/run/universal_v3/demo:lab or #live/run/universal_v3/lab/240 open a tab, and can start a run
+// links such as #analyse, #analyse/run/universal_v3/demo:lab or #live/run/universal_v3/lab/240/auto open a tab, and can start a run
 function route() {
-  const [view, action, model, source, speed] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [view, action, model, source, speed, mode] = decodeURIComponent(location.hash.slice(1)).split("/");
   go(view || "overview", true);
   const pick = (sel, v) => { if (v && [...sel.options].some((o) => o.value === v)) sel.value = v; };
   if (view === "analyse" && action === "run") { pick($("#an-model"), model); pick($("#an-source"), source); onSource(); runAnalysis(); }
-  if (view === "live" && action === "run") { pick($("#lv-model"), model); pick($("#lv-demo"), source); pick($("#lv-speed"), speed); liveStart(); }
+  if (view === "live" && action === "run") { pick($("#lv-model"), model); pick($("#lv-demo"), source); pick($("#lv-speed"), speed); pick($("#lv-mode"), mode); liveStart(); }
 }

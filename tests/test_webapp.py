@@ -83,8 +83,56 @@ def test_uploads_are_checked_and_too_little_history_is_said_plainly(srv):
     assert os.path.exists(os.path.join(S.UPLOADS, tok, "cloudtrail.json.gz"))
     job = json.loads(call(srv + "/api/analyse", "POST", json.dumps({"model": "universal_v2", "source": "upload:" + tok}).encode(), POST)[1])["job"]
     j = wait(srv, job)
-    assert j["status"] in ("done", "error") and (j["status"] == "done" or "at least 30" in j["error"])
+    assert j["status"] in ("done", "error") and (j["status"] == "done" or "nothing to learn from" in j["error"])
     assert call(srv + "/api/uploads", "DELETE", headers={"X-Sentinel": "1"})[0] == 200 and not os.path.exists(os.path.join(S.UPLOADS, tok))
+
+
+def small_upload(folder, minutes, start=1_796_000_000):
+    """A CloudTrail export: an application and a person working for `minutes` minutes (made up, no dataset needed)."""
+    recs = []
+    for m in range(minutes):
+        t = start + 60 * m
+        for who, ops in (("app", ("PutObject", "GetObject") * (1 + m % 3)), ("alice", ("GetObject",) * (m % 4) + ("DeleteObject",) * (m % 5 == 0))):
+            for n, op in enumerate(ops):
+                recs.append({"eventVersion": "1.11", "eventSource": "s3.amazonaws.com", "eventName": op, "eventID": f"{who}-{m}-{n}",
+                             "eventTime": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t + n)), "awsRegion": "us-east-1",
+                             "userIdentity": {"type": "AssumedRole", "arn": f"arn:aws:sts::111122223333:assumed-role/{who}/s", "accountId": "111122223333"},
+                             "requestParameters": {"bucketName": "data", "key": f"{who}/f{(m * 7 + n) % 23}.csv"}})
+    os.makedirs(folder, exist_ok=True)
+    with open(os.path.join(folder, "trail.json"), "w", encoding="utf-8") as f:
+        json.dump({"Records": recs}, f)
+    return folder
+
+
+def test_the_consoles_small_fit_is_the_frozen_one_without_its_floor(tmp_path):
+    """Below 30 learned minutes the console fits by itself (training/universal.py is frozen and refuses): where both run, they agree."""
+    from training import realdata as R, universal as U
+    from training.logs import load_events
+    from training.windows import build_items
+    items = R.tidy(build_items(load_events([small_upload(str(tmp_path / "logs"), 40)])))
+    assert 30 <= len(items) < 300                                       # both run, and neither tunes the alert lines
+    m0, arrays = G.model("universal_v2")
+    same = lambda a, b: json.dumps(a, sort_keys=True, default=str) == json.dumps(b, sort_keys=True, default=str)
+    assert same(G._personalise_small(m0, items), U.personalise(m0, arrays, items, "local"))
+
+
+def test_one_minute_of_activity_is_enough_to_learn(tmp_path):
+    past, fut, q = G.uploaded(small_upload(str(tmp_path / "logs"), 2), 0.5)
+    assert len({i["window_start"] for i in past}) == 1 and fut                  # the first minute is learned, the second scored
+    r = G.analyse("universal_v2", past, fut, source="tiny")
+    assert r["data"]["learned_windows"] == len(past) and r["summary"]["scored"] == len(fut)
+    assert q["verdict"] == "EXPERIMENTAL" and "about an hour" in q["reasons"][0]
+    assert G.fit("universal_v2", past[:1]).m["training"]["windows"] == 1           # a single window (one user, one minute) is enough
+    with pytest.raises(ValueError, match="nothing to learn from"):
+        G.fit("universal_v2", [])
+
+
+def test_the_data_check_wants_about_an_hour_and_only_notes_the_days(tmp_path):
+    past, fut, q = G.uploaded(small_upload(str(tmp_path / "hour"), 100), 0.7)      # about 70 minutes learned
+    assert len(past) >= G.QUICK_MINUTES and q["verdict"] == "READY" and q["reasons"] == []
+    assert q["notes"] and "1 day and 1 of 7 weekdays" in q["notes"][0]
+    past, fut, q = G.uploaded(small_upload(str(tmp_path / "short"), 30), 0.7)
+    assert q["verdict"] == "EXPERIMENTAL" and "want 60+" in q["reasons"][0]
 
 
 @needs_bots
@@ -96,6 +144,30 @@ def test_live_replay_runs_the_lambda_and_agrees_with_the_batch_scores():
     r = G.analyse("universal_v2", past, fut)
     assert v["state"] == "finished" and v["totals"]["windows"] == r["summary"]["scored"]
     assert v["totals"]["flagged"] == r["summary"]["flagged"] and v["totals"]["published"] >= 1
+
+
+@pytest.mark.skipif(not os.path.isdir(os.path.join(ROOT, "raw", "redteam_lab_f7")), reason="laboratory F7 not downloaded")
+def test_live_response_blocks_refuses_and_plans_the_undo(srv):
+    assert call(srv + "/api/live", "POST", json.dumps({"model": "universal_v2", "demo": "lab", "mode": "yolo"}).encode(), POST)[0] == 400
+    sid = json.loads(call(srv + "/api/live", "POST", json.dumps({"model": "universal_v2", "demo": "lab", "speed": 2000, "mode": "auto"}).encode(), POST)[1])["session"]
+    inc = None
+    for _ in range(300):                                   # until the first identity is blocked and its block has refused something
+        v = json.loads(call(f"{srv}/api/live/{sid}")[1])
+        inc = next((i for i in v["incidents"] if i["blocked_at"] and i["refused_windows"]), None)
+        if inc or v["state"] != "running":
+            break
+        time.sleep(0.2)
+    call(f"{srv}/api/live/{sid}/control", "POST", b'{"action": "pause"}', POST)
+    assert inc and inc["blocked_by"] == "automatic" and [a["status"] for a in inc["actions"] if a["id"] == "block_user"] == ["done"]
+    assert v["mode"] == "auto" and v["totals"]["refused"] >= inc["refused_windows"] and v["reaction"] == 240
+    d = json.loads(call(f"{srv}/api/live/{sid}/incident/{inc['n']}/restore")[1])
+    assert d["available"] and d["ok"] and d["intact_after"] == d["files_before"] and "plan" not in d
+    code, body, h = call(f"{srv}/api/live/{sid}/incident/{inc['n']}/plan.json")
+    assert code == 200 and "attachment" in h["Content-Disposition"] and json.loads(body)["principal"] == inc["principal"]
+    assert call(f"{srv}/api/live/{sid}/incident/999/restore")[0] == 404
+    assert call(f"{srv}/api/live/{sid}/incident/999/approve", "POST", b"{}", POST)[0] == 404
+    assert call(f"{srv}/api/live/{sid}/incident/{inc['n']}/approve", "POST", b"{}", {"Content-Type": "application/json"})[0] == 403   # not from its page
+    call(f"{srv}/api/live/{sid}/control", "POST", b'{"action": "stop"}', POST)
 
 
 def raw(port, path, headers=None, method="GET", body=None):

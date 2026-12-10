@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: S3 Sentinel - blue boxes only (model bucket, ML Scoring Lambda, Risk Decision). Reuses your existing DynamoDB table and SNS topic.
+Description: S3 Sentinel - model bucket, ML Scoring Lambda, Risk Decision, and the Response Lambda (containment). Reuses your existing DynamoDB table and SNS topic.
 
 Parameters:
   ActivityTableName: {Type: String, Description: "Existing DynamoDB activity-window table (PK principal S, SK window_start N)"}
@@ -11,9 +11,18 @@ Parameters:
   BudgetPct: {Type: String, Default: 'model', AllowedValues: ['model', '0.1', '0.25', '0.5', '1', '2', '3', '5', '10']}
   SettleSeconds: {Type: Number, Default: 120, Description: "Wait this long after a window closes for late CloudTrail events. MEASURE your delivery delay and tune."}
   TrainerPrincipalArn: {Type: String, Default: '', Description: "IAM role/user allowed to upload models (everyone else is denied writes). Leave empty only for dev."}
+  ResponseMode:
+    Type: String
+    Default: suggest
+    AllowedValues: [suggest, approve, auto]
+    Description: "suggest: e-mail the actions and commands, change nothing. approve: e-mail a single-use approval link per action. auto: act within the guardrails (high risk or a risky change, never a protected identity, an hourly limit)."
+  ProtectedPrincipals: {Type: String, Default: '', Description: "Comma-separated identities never blocked automatically, wildcards allowed, e.g. arn:aws:iam::*:user/breakglass,*:assumed-role/Admin"}
+  AllowRoleBlocking: {Type: String, Default: 'false', AllowedValues: ['true', 'false'], Description: "auto mode: may it revoke role sessions without approval (applications using the role fail until they renew credentials)"}
+  MaxAutoActionsPerHour: {Type: Number, Default: 10, MinValue: 0, MaxValue: 100}
 
 Conditions:
   LockWrites: !Not [!Equals [!Ref TrainerPrincipalArn, '']]
+  CanAct: !Not [!Equals [!Ref ResponseMode, suggest]]      # in suggest mode the Response Lambda gets no permission to change anything
 
 Resources:
   ModelBucket:
@@ -119,6 +128,115 @@ Resources:
       TreatMissingData: notBreaching
       AlarmActions: [!Ref AlertTopicArn]
 
+  # ---- Response: containment actions for each alert (sentinel_response, lambda_response) ----
+  ResponseTable:              # audit trail of every action (with its undo), approval tokens (hashed), hourly limit
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: pk, AttributeType: S}]
+      KeySchema: [{AttributeName: pk, KeyType: HASH}]
+      TimeToLiveSpecification: {AttributeName: expires_at, Enabled: true}
+      PointInTimeRecoverySpecification: {PointInTimeRecoveryEnabled: true}
+      SSESpecification: {SSEEnabled: true}
+
+  ResponseLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-response', RetentionInDays: 90}
+
+  ResponseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-response'
+      CodeUri: ../build/lambda/
+      Handler: lambda_response.handler.lambda_handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 256
+      Timeout: 60
+      LoggingConfig: {LogGroup: !Ref ResponseLogGroup}
+      Environment:
+        Variables:
+          RESPONSE_MODE: !Ref ResponseMode
+          RESPONSE_TABLE: !Ref ResponseTable
+          SNS_TOPIC_ARN: !Ref AlertTopicArn
+          PROTECTED_PRINCIPALS: !Ref ProtectedPrincipals
+          ALLOW_ROLE_BLOCKING: !Ref AllowRoleBlocking
+          MAX_AUTO_PER_HOUR: !Ref MaxAutoActionsPerHour
+          APPROVAL_MINUTES: '30'
+          LOOKBACK_SECONDS: '900'
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem, dynamodb:UpdateItem]
+              Resource: !GetAtt ResponseTable.Arn
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref AlertTopicArn
+            - Effect: Allow
+              Action: cloudtrail:LookupEvents
+              Resource: '*'
+            - Effect: Allow
+              Action: lambda:GetFunctionUrlConfig
+              Resource: !Sub 'arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:${AWS::StackName}-response'
+            - !If
+              - CanAct
+              - Effect: Allow                 # block an identity: an inline deny policy named S3SentinelQuarantine, or its access key off
+                Action: [iam:PutUserPolicy, iam:DeleteUserPolicy, iam:UpdateAccessKey, iam:PutRolePolicy, iam:DeleteRolePolicy]
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:user/*'
+                  - !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:role/*'
+              - !Ref AWS::NoValue
+            - !If
+              - CanAct
+              - Effect: Allow                 # bucket fixes: one policy statement, lifecycle rules, versioning, Block Public Access
+                Action: [s3:GetBucketPolicy, s3:PutBucketPolicy, s3:DeleteBucketPolicy, s3:GetLifecycleConfiguration, s3:PutLifecycleConfiguration,
+                         s3:GetBucketPublicAccessBlock, s3:PutBucketPublicAccessBlock, s3:GetBucketVersioning, s3:PutBucketVersioning]
+                Resource: !Sub 'arn:${AWS::Partition}:s3:::*'
+              - !Ref AWS::NoValue
+      Events:
+        Alerts:
+          Type: SNS
+          Properties:
+            Topic: !Ref AlertTopicArn
+            FilterPolicyScope: MessageBody
+            FilterPolicy: {model_version: [{exists: true}]}     # only the ML Scoring Lambda's alerts, not this function's own messages
+
+  ResponseUrl:                # approval links (approve and auto modes). Each link works once, for 30 minutes, and only through its button.
+    Type: AWS::Lambda::Url
+    Condition: CanAct
+    Properties:
+      TargetFunctionArn: !GetAtt ResponseFunction.Arn
+      AuthType: NONE
+
+  ResponseUrlPermission:
+    Type: AWS::Lambda::Permission
+    Condition: CanAct
+    Properties:
+      FunctionName: !Ref ResponseFunction
+      Action: lambda:InvokeFunctionUrl
+      Principal: '*'
+      FunctionUrlAuthType: NONE
+
+  ResponseErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: S3 Sentinel Response Lambda is failing (containment actions may not have run)
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions: [{Name: FunctionName, Value: !Ref ResponseFunction}]
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: [!Ref AlertTopicArn]
+
 Outputs:
   ModelBucketName: {Value: !Ref ModelBucket, Description: "Upload artifacts to s3://<bucket>/models/<ModelVersion>/{manifest.json,model.npz}"}
   FunctionName: {Value: !Ref MlScoringFunction}
+  ResponseFunctionName: {Value: !Ref ResponseFunction}
+  ResponseTableName: {Value: !Ref ResponseTable, Description: "Every containment action, with its undo"}

@@ -7,6 +7,7 @@
 | NEW: ML Scoring Lambda (Isolation Forest -> anomaly score) | `lambda_fn/ml_scoring_handler.py` + `sentinel_core/iforest.py` (numpy only) |
 | Risk Decision (rules + ML) | `sentinel_core/risk.py` |
 | "Feature extraction requires additional implementation" | `sentinel_core/events.py` (for the EXISTING Behaviour Detector Lambda) + `sentinel_core/contract.py` |
+| Response: block the attacker, undo the damage | `sentinel_response/` + `lambda_response/handler.py` (Response Lambda) + `scripts/respond.py`: **docs/RESPONSE.md** |
 
 ## The one idea that prevents the classic failure
 `sentinel_core/contract.py` is the **feature contract**. The existing Lambda writes exactly those counters to DynamoDB;
@@ -36,10 +37,10 @@ Double-click `start_console.bat`, or run `.venv\Scripts\python webapp\server.py 
 |---|---|
 | Overview | The recommended model, whether anything is ready to deploy (not yet), and how every model did on the last test |
 | Analyse logs | A model learns every user's habits from the first part of some logs and scores the rest exactly as the Lambda would: alerts with their reasons, per hour, per user, and for recorded data whether each attack was caught. Use a demo (test company F7, ArielCyber, BOTSv3) or upload your own CloudTrail S3 data events or S3 access logs |
-| Live monitor | Replays two days minute by minute through the scoring Lambda's own `score_window`; an in-memory table stands in for DynamoDB and the page for SNS |
+| Live monitor | Replays two days minute by minute through the scoring Lambda's own `score_window`; an in-memory table stands in for DynamoDB and the page for SNS. **When an alert fires** chooses the response (suggest, ask me first, act automatically): each attacker's incident shows what was blocked, what was refused afterwards, and an **Undo plan** carried out on a simulated copy of the account (docs/RESPONSE.md) |
 | Models, Reports | What each model was trained on and how it was tested; every PDF report, to open, delete, or delete at a chosen time |
 
-Links open a tab and can start a run: `#analyse/run/universal_v3/demo:lab`, `#live/run/universal_v2/ariel/240`.
+Links open a tab and can start a run: `#analyse/run/universal_v3/demo:lab`, `#live/run/universal_v2/ariel/240`, `#live/run/universal_v2/lab/1000/auto`.
 Safety: it listens on 127.0.0.1 only and answers only to `127.0.0.1` and `localhost`; every request that changes something needs the header
 `X-Sentinel: 1`, which a page on another site cannot send; a strict content security policy; uploads up to 300 MB stay in `webapp/uploads` until you remove
 them (Reports tab). Nothing contacts AWS. This runs the models, it does not protect an account: for that, the Lambdas must be deployed to AWS.
@@ -117,6 +118,8 @@ cannot reach it, and the key is still needed. It works while this laptop is on a
 4. **Build + deploy**: `./scripts/build_lambda.sh` then `sam deploy --guided` (parameters in `infra/template.yaml`;
    set `ExpectedManifestSha256` to the value from step 2, and `TrainerPrincipalArn` to your trainer role).
 5. **Verify**: invoke once (`aws lambda invoke ... --payload '{}'`), check CloudWatch logs for `model_loaded` and `scored`.
+6. **Response** (optional): the same deploy adds the Response Lambda in `suggest` mode, which changes nothing and e-mails the actions.
+   Switch to `approve` or `auto` (parameter `ResponseMode`) only after reading docs/RESPONSE.md.
 
 ## How decisions are made
 * ML: alert when score >= threshold for the chosen **alert budget** (`BUDGET_PCT`, % of normal windows allowed to alert; thresholds are stored in the manifest;
@@ -323,6 +326,9 @@ silently wrong vector.
 * Contract 1.4: folders fold dates and IDs together; presigned requests counted from CloudTrail and access logs; places written within the key cap;
   older models score identically; the where-features never call a stranger new; laboratory attacks land in the victim's own folders; v3 scores the same
   through the Lambda's own store as in training.
+* Response (docs/RESPONSE.md, `tests/test_response.py`): the right block per identity, guardrails, every action undone exactly on emulated
+  AWS, the undo plan putting files back on emulated S3 and in the simulated account alike, every laboratory attack undone or reported lost,
+  the Response Lambda's audit trail, hourly limit and single-use approval links, the template valid.
 * Colab notebook: the datasets file is unpacked only into `raw/` (an absolute path, `..` or a link refuses the whole file before anything
   is written) and only when its SHA-256 matches; every job runs files that exist; a run keeps its full log and records commit, package
   versions and time; the notebook is committed without outputs or tokens, its cells are plain Python, and its job list matches the helper.

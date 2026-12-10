@@ -505,6 +505,22 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 if not job:
                     return self._err(404, "no such job")
                 return self._send(200, {k: v for k, v in job.items() if k != "started"})
+            m = re.fullmatch(r"/api/live/([0-9a-f]{12})/incident/(\d{1,4})/(restore|plan\.json)", p)
+            if m:
+                live = LIVE.get(m.group(1))
+                if not live:
+                    return self._err(404, "no such session")
+                try:
+                    got = live.restore(int(m.group(2)))
+                except KeyError:
+                    return self._err(404, "no such incident")
+                if m.group(3) == "restore":
+                    return self._send(200, G.jsonable({k: v for k, v in got.items() if k != "plan"}))
+                if not got.get("available"):
+                    return self._err(409, got.get("reason") or "no plan")
+                body = json.dumps(G.jsonable(got["plan"]), indent=1).encode()
+                return self._send(200, body, "application/json; charset=utf-8",
+                                  {"Content-Disposition": f'attachment; filename="undo-plan-incident-{int(m.group(2))}.json"'})
             if p.startswith("/api/live/"):
                 live = LIVE.get(p[len("/api/live/"):])
                 if not live:
@@ -568,13 +584,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     return self._err(400, "the learning period must be between 20% and 90% of the logs")
                 return self._send(200, dict(job=start_job(analysis, model, str(body.get("source") or ""), frac)))
             if p == "/api/live":
-                model, demo = body.get("model"), body.get("demo")
+                model, demo, mode = body.get("model"), body.get("demo"), body.get("mode") or "suggest"
                 if model not in G.MODELS or demo not in G.DEMOS:
                     return self._err(400, "choose a model and a demo")
+                if mode not in G.RESPONSE_MODES:
+                    return self._err(400, "choose what happens when an alert fires")
                 with LOCK:
                     for s in LIVE.values():
                         s.control("stop")
-                live = G.Live(model, demo, float(body.get("speed") or 60))
+                live = G.Live(model, demo, float(body.get("speed") or 60), mode)
                 sid = uuid.uuid4().hex[:12]
                 with LOCK:
                     LIVE[sid] = live
@@ -582,6 +600,15 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if p == "/api/reports/schedule":
                 at = schedule_delete(str(body.get("folder") or ""), str(body.get("name") or ""), body.get("at"))
                 return self._send(200, dict(ok=True, delete_at=at))
+            m = re.fullmatch(r"/api/live/([0-9a-f]{12})/incident/(\d{1,4})/approve", p)
+            if m:
+                live = LIVE.get(m.group(1))
+                if not live:
+                    return self._err(404, "no such session")
+                try:
+                    return self._send(200, dict(ok=True, approved=live.approve(int(m.group(2)))))
+                except KeyError:
+                    return self._err(404, "no such incident")
             m = re.fullmatch(r"/api/live/([0-9a-f]{12})/control", p)
             if m:
                 live = LIVE.get(m.group(1))
